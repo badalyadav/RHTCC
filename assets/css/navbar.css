@@ -4,6 +4,20 @@
   --nav-maroon: #681f2b;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+.banner,
+.page-hero {
+  view-transition-name: temple-hero;
+}
+
+::view-transition-group(temple-hero) {
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .nav {
   position: sticky;
   top: 0;
@@ -28,15 +42,15 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   color: var(--nav-maroon);
   font-family: 'Marcellus', serif;
   line-height: 1;
 }
 
 .brand img {
-  width: 80px;
-  height: 80px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
 }
 
@@ -50,7 +64,7 @@
 .nav-brand-name b {
   color: var(--nav-maroon);
   font-family: 'Cinzel', 'Marcellus', serif;
-  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
   font-weight: 600;
   line-height: 1.04;
 }
@@ -59,7 +73,7 @@
   margin-top: 4px;
   color: var(--saffron);
   font-family: 'Poppins', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 2.5px;
   line-height: 1;
@@ -71,7 +85,7 @@
   padding-left: 0;
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.5vw, 22px);
+  gap: clamp(12px, 1.25vw, 18px);
 }
 
 .nav-links a {
@@ -80,7 +94,7 @@
   background: transparent;
   border: 0;
   border-radius: 0;
-  font-size: 1.1875rem;
+  font-size: 0.96rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -92,6 +106,19 @@
 }
 
 .nav-links a::after { display: none; }
+
+.nav-links a:last-child {
+  padding: 9px 16px;
+  color: #fff;
+  background: #d86122;
+  border-radius: 4px;
+}
+
+.nav-links a:last-child:hover,
+.nav-links a:last-child[aria-current='page'] {
+  color: #fff;
+  background: #b94d16;
+}
 
 .nav-toggle {
   display: none;
@@ -130,10 +157,18 @@
   .nav-links.open a:last-child { border-bottom: 0; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 600px) {
   .nav-inner { min-height: 82px; gap: 8px; }
   .brand { gap: 8px; }
   .brand img { width: 59.4px; height: 59.4px; }
   .nav-brand-name b { font-size: 1.05rem; }
   .nav-brand-name small { font-size: 0.74rem; letter-spacing: 1.8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(temple-hero),
+  ::view-transition-old(temple-hero),
+  ::view-transition-new(temple-hero) {
+    animation-duration: 1ms;
+  }
 }
