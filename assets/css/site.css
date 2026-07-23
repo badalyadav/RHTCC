@@ -32,6 +32,11 @@ h1, h2, h3, h4 { color: var(--indigo); font-family: 'Marcellus', serif; line-hei
 a { color: inherit; text-decoration: none; }
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
 
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
 .nav {
   position: sticky;
   top: 0;
@@ -118,7 +123,10 @@ section:nth-of-type(even) { background: #fffaf3; }
 .value-item p { margin-top: 3px; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 
 .btn {
-  display: inline-block;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px 22px;
   border: 2px solid transparent;
   border-radius: 6px;
@@ -307,19 +315,41 @@ footer p { font-size: 0.88rem; }
 }
 
 @media (max-width: 640px) {
-  section { padding: 58px 0; }
-  .page-hero { padding: 64px 0 56px; }
+  .container { padding-right: 18px; padding-left: 18px; }
+  section { padding: 50px 0; }
+  .page-hero { padding: 54px 0 48px; }
+  .page-hero h1 { font-size: clamp(2rem, 11vw, 3rem); }
+  .page-hero p { font-size: 1rem; }
+  input, select, textarea { min-height: 48px; padding: 13px 14px; font-size: 1rem; }
+  textarea { min-height: 132px; }
+  .form-shell { padding: 24px 18px; }
+  .actions, .cta-actions, .page-hero .hero-actions { align-items: stretch; flex-direction: column; }
+  .actions .btn, .cta-actions .btn, .page-hero .hero-actions .btn { width: 100%; }
   .hours-list p { grid-template-columns: 1fr; gap: 1px; }
-  .visit-map, .visit-map iframe { min-height: 360px; }
+  .visit-map, .visit-map iframe { min-height: 300px; }
   .grid-2, .grid-3, .grid-4, .deity-grid, .form-grid { grid-template-columns: 1fr; }
   .mission-vision > article { padding: 28px 0; }
   .mission-vision > article + article { border-top: 1px solid var(--line); border-left: 0; }
   .offerings-list p { grid-template-columns: 1fr; gap: 4px; }
-  .profile { grid-template-columns: 118px minmax(0, 1fr); }
-  .profile img { min-height: 270px; }
+  .profile { grid-template-columns: 108px minmax(0, 1fr); }
+  .profile img { min-height: 240px; }
   .profile-copy { padding: 22px 18px; }
   .cta-inner { align-items: flex-start; flex-direction: column; }
   .footer-grid { grid-template-columns: 1fr; }
   .brand span { font-size: 1rem; }
   .brand img { width: 52px; height: 52px; }
+  .schedule { -webkit-overflow-scrolling: touch; }
+  .schedule table { min-width: 560px; }
+  .visit-row > div, .profile-copy, .card { min-width: 0; }
+  .visit-row a, .card a, footer a { overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

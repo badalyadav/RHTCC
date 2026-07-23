@@ -46,6 +46,11 @@ h1, h2, h3, .display {
 
 a { color: inherit; text-decoration: none; }
 
+:where(a, button):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
 .container {
   width: 100%;
   max-width: var(--maxw);
@@ -751,8 +756,9 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .values-heading { padding: 20px; }
   .values-list { padding-right: 20px; padding-left: 20px; }
   .values-list::before { left: 40px; }
-  section { padding: 54px 0; }
-  .events { padding: 54px 0; }
+  .container { padding-right: 18px; padding-left: 18px; }
+  section { padding: 50px 0; }
+  .events { padding: 50px 0; }
   .next-event { margin-top: 0; padding: 0; }
   .next-event-card {
     grid-template-columns: 76px minmax(0, 1fr);
@@ -768,8 +774,8 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .next-event-action { grid-column: 1 / -1; width: 100%; text-align: center; }
   .service-item { padding: 26px 22px; }
   .service-number { margin-bottom: 18px; }
-  .priest-card { grid-template-columns: 116px minmax(0, 1fr); }
-  .priest-photo { min-height: 250px; }
+  .priest-card { grid-template-columns: 108px minmax(0, 1fr); }
+  .priest-photo { min-height: 230px; }
   .priest-copy { padding: 22px 18px; }
   .priest-copy h3 { font-size: 1.1rem; }
   .support-actions .btn { width: 100%; text-align: center; }
@@ -778,8 +784,30 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .event-card { flex-basis: 100%; }
   .deities-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .week .day { grid-template-columns: 1fr; gap: 3px; }
-  .panel { padding: 26px 22px; }
+  .week .dtime { margin-top: 2px; }
+  .aarti-slot { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 4px 14px; }
+  .aarti-slot .ic { grid-row: 1 / 3; }
+  .aarti-slot .tm { margin-left: 0; }
+  .panel { padding: 24px 18px; }
+  .services-action { display: grid; gap: 12px; }
+  .services-action .btn { width: 100%; }
   .brand .brand-text b { font-size: 1.45rem; }
   .brand .brand-text small { font-size: 0.75rem; letter-spacing: 2px; }
   .brand img { width: 60px; height: 60px; }
+}
+
+@media (max-width: 420px) {
+  .next-event-card { grid-template-columns: 64px minmax(0, 1fr); padding-right: 18px; padding-left: 18px; }
+  .next-event-date { width: 62px; }
+  .deities-grid { grid-template-columns: 1fr; }
+  .deity-thumb { aspect-ratio: 5 / 6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

@@ -152,9 +152,16 @@
 @media (max-width: 640px) {
   .schedule-heading { margin-bottom: 28px; }
   .weekly-panel, .daily-panel { padding: 22px 18px; }
-  .week-row { grid-template-columns: 88px minmax(0, 1fr); gap: 8px 12px; }
-  .week-row time { grid-column: 2; }
+  .week-row { grid-template-columns: 1fr auto; align-items: start; gap: 3px 12px; }
+  .day-name { grid-column: 1 / -1; font-size: 0.9rem; }
+  .week-row time { grid-column: 2; grid-row: 2; }
   .aarti-time { grid-template-columns: 38px minmax(0, 1fr); }
   .aarti-time strong { grid-column: 2; }
   .event-body { grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding: 20px 16px; }
+}
+
+@media (max-width: 380px) {
+  .panel-heading { align-items: flex-start; }
+  .event-body { grid-template-columns: 58px minmax(0, 1fr); gap: 13px; padding-right: 14px; padding-left: 14px; }
+  .program-event time strong { font-size: 1.55rem; }
 }
