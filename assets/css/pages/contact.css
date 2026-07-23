@@ -1,0 +1,26 @@
+.contact-hero { padding-bottom: 64px; }
+.contact-section { background: linear-gradient(145deg, #fffaf3, #fdefd8); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(36px, 6vw, 72px);
+  align-items: start;
+}
+.contact-intro h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); }
+.contact-intro > p { margin-top: 14px; color: var(--muted); }
+.contact-direct { display: grid; gap: 16px; margin-top: 30px; }
+.contact-direct > div { display: flex; gap: 13px; align-items: center; }
+.contact-direct svg { width: 22px; height: 22px; color: var(--saffron); }
+.contact-direct span { display: grid; }
+.contact-direct strong { color: var(--indigo); font-size: 0.82rem; }
+.contact-direct a { color: var(--teal); font-size: 0.92rem; font-weight: 600; }
+.contact-form { max-width: none; }
+.contact-form textarea { min-height: 170px; }
+.contact-submit { display: inline-flex; gap: 9px; align-items: center; }
+.contact-submit svg { width: 18px; height: 18px; }
+.contact-submit:disabled { opacity: 0.58; cursor: not-allowed; }
+
+@media (max-width: 760px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-intro { max-width: 620px; }
+}

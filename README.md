@@ -30,8 +30,28 @@ Major events should use `events/<event-name>/index.html`, with their media under
 See [docs/WEBSITE_MAP.md](docs/WEBSITE_MAP.md) for the current and proposed page
 flow, planned form destinations, and link consistency rules.
 
-Open `index.html` directly in a browser to view the site; no build step is
-required.
+No build step is required. The site can be opened directly from `index.html` or
+previewed through a local static server. For example, with Python installed:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
+
+### Update upcoming events
+
+Edit `content/upcoming-events.md`, then update the fallback used when the site
+is opened directly from a `file://` URL:
+
+```powershell
+.\tools\sync-upcoming-events.ps1
+```
+
+Commit both `content/upcoming-events.md` and
+`content/upcoming-events.generated.js`. Hosted pages load the Markdown directly;
+the generated file exists because browsers do not permit a local HTML file to
+fetch another local file.
 
 ## Deployment
 

@@ -50,7 +50,7 @@
       </time>
       <div class="next-event-copy">
         <span class="eyebrow">Next at RHTCC</span>
-        <h1 id="nextEventTitle">Śiva Mahotsava</h1>
+        <h1 id="nextEventTitle">Śrāvaṇa Melā</h1>
         <p>Gather for collective Śiva Mahāpūjā, devotion, culture and a joyful evening with the community.</p>
       </div>
       <a class="btn btn-primary next-event-action" href="events/sravan-mela/index.html">Explore the Melā</a>
@@ -155,34 +155,8 @@
           <div class="divider"></div>
           <p>Celebrate the festivals and special programs happening at our mandir.</p>
         </div>
-        <div class="events-grid">
-          <a class="event-card" href="events/sravan-mela/index.html">
-            <div class="cal">
-              <div class="cal-m">Aug</div>
-              <div class="cal-d">22<small>2026</small></div>
-            </div>
-            <h3>Śrāvaṇa Melā</h3>
-            <p>A festive commu  nity fair with the collective Śiva Mahāpūjā.</p>
-            <span class="elink">View details →</span>
-          </a>
-          <div class="event-card">
-            <div class="cal">
-              <div class="cal-m">Sep</div>
-              <div class="cal-d">4<small>2026</small></div>
-            </div>
-            <h3>Kṛṣṇa Janmāṣṭamī</h3>
-            <p>Celebrating the birth of Lord Kṛṣṇa with bhajans &amp; prasāda.</p>
-            <span class="badge">Details soon</span>
-          </div>
-          <div class="event-card">
-            <div class="cal">
-              <div class="cal-m">Sep</div>
-              <div class="cal-d">14<small>2026</small></div>
-            </div>
-            <h3>Gaṇeśa Caturthī</h3>
-            <p>Welcoming Śrī Gaṇeśa with pūjā, ārtī and festivities.</p>
-            <span class="badge">Details soon</span>
-          </div>
+        <div class="events-grid" data-events-source="content/upcoming-events.md" data-events-layout="home">
+          <div class="events-coming-soon"><h3>Coming soon</h3><p>Upcoming event details will be posted here.</p></div>
         </div>
         <div class="events-foot">
           <a href="programs-events.html" class="btn btn-primary">View All Programs &amp; Events</a>
@@ -222,7 +196,7 @@
         </div>
         <div class="services-action">
           <a class="btn btn-outline" href="puja-services.html">Explore Pūjā Services</a>
-          <a class="btn btn-primary" href="request.html#puja-request">Request a Pūjā</a>
+          <a class="btn btn-primary" href="contact.html?topic=puja">Request a Pūjā</a>
         </div>
       </div>
     </section>
@@ -255,7 +229,7 @@
             </div>
           </article>
         </div>
-        <p class="priests-note"><a class="welcome-link" href="temple.html#priests">Read about our Ācāryas</a> &nbsp;·&nbsp; <a class="welcome-link" href="request.html#puja-request">Request a pūjā</a></p>
+        <p class="priests-note"><a class="welcome-link" href="temple.html#priests">Read about our Ācāryas</a> &nbsp;·&nbsp; <a class="welcome-link" href="contact.html?topic=puja">Request a pūjā</a></p>
       </div>
     </section>
 
@@ -297,7 +271,7 @@
               </div>
               <div class="visit-cta">
                 <a href="visit-support.html" class="btn btn-primary">Plan Your Visit</a>
-                <a href="request.html#contact-request" class="btn btn-ghost">Contact Form</a>
+                <a href="contact.html?topic=general" class="btn btn-ghost">Contact Form</a>
               </div>
             </div>
             <div class="map-wrap">
@@ -322,7 +296,7 @@
             <p>Donations, event sponsorships and volunteer time help sustain worship, celebrations and community programs throughout the year. RHTCC is a registered 501(c)(3) nonprofit, and eligible donations are tax-deductible as permitted by law.</p>
             <div class="support-actions">
               <a class="btn btn-primary" href="donate.html">Ways to Support</a>
-              <a class="btn btn-ghost" href="request.html#volunteer-interest">Volunteer</a>
+              <a class="btn btn-ghost" href="contact.html?topic=volunteer">Volunteer</a>
             </div>
           </div>
         </div>
@@ -347,5 +321,7 @@
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="content/upcoming-events.generated.js"></script>
+  <script src="assets/js/pages/upcoming-events.js"></script>
 </body>
 </html>
