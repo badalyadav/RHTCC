@@ -11,8 +11,560 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../../assets/css/pages/sravan-mela.css" />
-  <link rel="stylesheet" href="../../assets/css/navbar.css" />
+  <style>
+    /* ============================================================
+       Color Palette
+       Saffron / Marigold  ->  festive, auspicious
+       Deep Indigo         ->  Lord Shiva, the night sky
+       Temple Teal         ->  Sravan monsoon greenery
+       Cream / Gold        ->  warmth & tradition
+       ============================================================ */
+    :root {
+      --saffron: #E8751A;
+      --marigold: #F6A821;
+      --indigo: #241C4F;
+      --indigo-soft: #38306B;
+      --teal: #0E7C6B;
+      --cream: #FFF7EC;
+      --cream-2: #FDEFD8;
+      --gold: #C9962E;
+      --ink: #2A2340;
+      --muted: #6C6580;
+      --white: #ffffff;
+
+      --shadow-sm: 0 4px 14px rgba(36, 28, 79, 0.08);
+      --shadow-md: 0 14px 40px rgba(36, 28, 79, 0.14);
+      --radius: 18px;
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Marcellus', 'Poppins', serif;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--saffron), var(--marigold));
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(232, 117, 26, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(232, 117, 26, 0.45); }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* ============================================================
+       Top bar
+       ============================================================ */
+    .topbar {
+      background: var(--indigo);
+      color: var(--cream);
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      padding: 12px 16px;
+    }
+    .topbar strong { color: var(--marigold); font-weight: 700; }
+    .topbar .alt-name { color: rgba(255, 247, 236, 0.65); font-style: italic; font-size: 0.95rem; }
+
+    /* ============================================================
+       Navigation
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 247, 236, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 150, 46, 0.25);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Marcellus', serif;
+      font-size: 1.6rem;
+      color: var(--indigo);
+    }
+    .brand .mark {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--marigold));
+      color: #fff; font-size: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand span:last-child { white-space: nowrap; }
+    .nav-links { display: flex; gap: 22px; align-items: center; margin-left: auto; padding-left: 28px; }
+    .nav-links a {
+      font-size: 0.92rem; font-weight: 500; color: var(--ink);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -6px;
+      width: 0; height: 2px; background: var(--saffron);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--indigo); cursor: pointer; }
+
+    /* ============================================================
+       Hero banner
+       ============================================================ */
+    .hero {
+      position: relative;
+      background: var(--indigo);
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      padding: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: auto 0 0 0; height: 60px;
+      z-index: 2;
+      background: var(--cream);
+      clip-path: polygon(0 100%, 100% 100%, 100% 0, 50% 60%, 0 0);
+    }
+    .om {
+      font-size: 2.4rem;
+      color: var(--marigold);
+      margin-bottom: 10px;
+      opacity: 0.95;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 6rem);
+      background: linear-gradient(180deg, #fff 0%, var(--marigold) 130%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 4px;
+    }
+    .hero .sub {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-family: 'Marcellus', serif;
+      color: var(--cream-2);
+      letter-spacing: 2px;
+    }
+    .hero .tag {
+      max-width: 620px; margin: 18px auto 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.02rem;
+    }
+    .hero-cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .month-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 20px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    /* ============================================================
+       Hero carousel
+       ============================================================ */
+    .carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+    }
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8 / 3;
+      /* Keep the wide banner ratio on large screens, but never let the
+         banner get shorter than this on narrow phones — instead of
+         shrinking, we hold the height and crop the left/right edges. */
+      min-height: 300px;
+      object-fit: cover;
+      /* Preserve the top of the artwork so banners aren't cropped from the top */
+      object-position: top center;
+    }
+
+    /* Prev / next arrows */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      background: rgba(36, 28, 79, 0.35);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 1.4rem; line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-btn:hover { background: rgba(232, 117, 26, 0.85); }
+    .carousel-btn:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+    .carousel-btn.prev { left: 18px; }
+    .carousel-btn.next { right: 18px; }
+
+    /* Dot indicators */
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 40px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+    }
+    .carousel-dots button {
+      width: 11px; height: 11px;
+      padding: 0;
+      border: 0; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dots button:hover { background: rgba(255, 255, 255, 0.85); }
+    .carousel-dots button.active {
+      background: var(--marigold);
+      transform: scale(1.25);
+    }
+
+    @media (max-width: 640px) {
+      .carousel-btn { width: 38px; height: 38px; font-size: 1.15rem; }
+      .carousel-btn.prev { left: 10px; }
+      .carousel-btn.next { right: 10px; }
+      .carousel-dots { bottom: 26px; }
+    }
+
+    /* ============================================================
+       Registration notice (stay tuned)
+       ============================================================ */
+    .notice {
+      margin: -40px auto 0;
+      position: relative;
+      z-index: 5;
+      max-width: 960px;
+      background: linear-gradient(135deg, #fff, var(--cream-2));
+      border: 1px solid rgba(201, 150, 46, 0.35);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+    }
+    .notice .bell { font-size: 2rem; }
+    .notice p { margin: 0; font-size: 1.02rem; }
+    .notice strong { color: var(--saffron); }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .pill {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(14, 124, 107, 0.1); color: var(--teal);
+    }
+
+    /* ============================================================
+       Section scaffolding
+       ============================================================ */
+    section { padding: 78px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      color: var(--indigo);
+      margin: 8px 0 12px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    .divider {
+      width: 70px; height: 3px; margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--saffron), var(--marigold));
+      border-radius: 999px;
+    }
+
+    /* About the mela */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .about-copy p { color: #4a4460; margin-bottom: 16px; }
+    .feature-list { list-style: none; margin-top: 22px; display: grid; gap: 14px; }
+    .feature-list li { display: flex; gap: 12px; align-items: flex-start; }
+    .feature-list .ic {
+      flex: none; width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.05rem;
+      background: linear-gradient(135deg, var(--saffron), var(--marigold)); color: #fff;
+    }
+    .about-art {
+      border-radius: 22px;
+      min-height: 340px;
+      background:
+        radial-gradient(400px 200px at 30% 20%, rgba(246,168,33,0.5), transparent 60%),
+        linear-gradient(160deg, var(--teal), var(--indigo));
+      box-shadow: var(--shadow-md);
+      position: relative;
+      display: grid; place-items: center; color: #fff; text-align: center; padding: 30px;
+      overflow: hidden;
+    }
+    .about-art .big { font-size: 3.4rem; }
+    .about-art .cap { font-family: 'Marcellus', serif; font-size: 1.3rem; letter-spacing: 2px; margin-top: 8px; }
+    .about-art small { display: block; opacity: 0.85; margin-top: 6px; }
+
+    /* Mahapuja */
+    .mahapuja {
+      background: linear-gradient(160deg, var(--indigo), var(--indigo-soft));
+      color: #fff;
+    }
+    .mahapuja .section-head h2 { color: #fff; }
+    .mahapuja .section-head p { color: rgba(255,255,255,0.75); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .step:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.1); }
+    .step .num {
+      font-family: 'Marcellus', serif; font-size: 1.6rem; color: var(--marigold); margin-bottom: 8px;
+    }
+    .step h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .step p { color: rgba(255, 255, 255, 0.8); font-size: 0.94rem; }
+    .mahapuja-intro { max-width: 760px; margin: 0 auto 24px; text-align: center; color: rgba(255,255,255,0.85); }
+    .puja-timing { max-width: 760px; margin: 0 auto 40px; text-align: center; font-size: 1.05rem; color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 12px 24px; }
+
+    /* Event details */
+    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .detail-card {
+      background: #fff; border-radius: var(--radius); padding: 30px 26px;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(201, 150, 46, 0.18);
+      text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .detail-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .detail-card .ic { font-size: 1.9rem; margin-bottom: 10px; }
+    .detail-card h3 { color: var(--indigo); font-size: 1.2rem; margin-bottom: 6px; }
+    .detail-card p { color: var(--muted); font-size: 0.96rem; }
+    .detail-card .soon { color: var(--saffron); font-weight: 600; }
+
+    /* Program schedule */
+    .program {
+      margin-top: 40px; background: #fff; border-radius: var(--radius);
+      padding: 34px 30px; box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201, 150, 46, 0.18);
+    }
+    .program h3 {
+      color: var(--indigo); font-size: 1.35rem; text-align: center; margin-bottom: 24px;
+    }
+    .schedule { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+    .schedule .slot {
+      display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: baseline;
+      padding: 18px 0; border-bottom: 1px dashed rgba(201, 150, 46, 0.3);
+    }
+    .schedule .slot:last-child { border-bottom: none; }
+    .schedule .time {
+      color: var(--saffron); font-weight: 700; font-size: 0.98rem; white-space: nowrap;
+    }
+    .schedule .prog { color: var(--indigo); font-size: 1.02rem; font-weight: 500; }
+
+    /* Highlights */
+    .highlights { background: var(--cream-2); }
+    .hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .hl {
+      background: #fff; border-radius: var(--radius); padding: 28px 24px;
+      box-shadow: var(--shadow-sm); border-top: 4px solid var(--saffron);
+    }
+    .hl .ic { font-size: 1.9rem; margin-bottom: 12px; display: block; }
+    .hl h3 { color: var(--indigo); font-size: 1.15rem; margin-bottom: 6px; }
+    .hl p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Get involved */
+    .involve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .involve-card {
+      border-radius: var(--radius); padding: 32px 28px; color: #fff;
+      position: relative; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .involve-card.d { background: linear-gradient(160deg, var(--saffron), #d15f14); }
+    .involve-card.p { background: linear-gradient(160deg, var(--teal), #0a5c50); }
+    .involve-card.v { background: linear-gradient(160deg, var(--indigo-soft), var(--indigo)); }
+    .involve-card .ic { font-size: 2.2rem; margin-bottom: 12px; }
+    .involve-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+    .involve-card p { color: rgba(255, 255, 255, 0.9); font-size: 0.96rem; margin-bottom: 18px; }
+    .involve-card .status {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Sponsorship */
+    .sponsor { background: var(--cream-2); }
+    .sponsor .lead {
+      max-width: 780px; margin: 0 auto 44px; text-align: center;
+      color: #4a4460; font-size: 1.06rem;
+    }
+    .sponsor-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+    .sponsor-copy p { color: #4a4460; margin-bottom: 16px; }
+    .sponsor-copy .why { list-style: none; margin-top: 22px; display: grid; gap: 14px; }
+    .sponsor-copy .why li { display: flex; gap: 12px; align-items: flex-start; }
+    .sponsor-copy .why .ic {
+      flex: none; width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.05rem;
+      background: linear-gradient(135deg, var(--teal), #0a5c50); color: #fff;
+    }
+    .sponsor-cta { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-teal { background: linear-gradient(135deg, var(--teal), #0a5c50); color: #fff; box-shadow: 0 10px 22px rgba(14, 124, 107, 0.32); }
+    .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(14, 124, 107, 0.42); }
+    .btn-outline { background: transparent; color: var(--indigo); border-color: rgba(36, 28, 79, 0.28); }
+    .btn-outline:hover { background: rgba(36, 28, 79, 0.06); }
+    .tier-card {
+      border-radius: 22px; padding: 34px 30px; color: #fff;
+      background:
+        radial-gradient(420px 220px at 75% 15%, rgba(246,168,33,0.45), transparent 60%),
+        linear-gradient(160deg, var(--indigo), var(--indigo-soft));
+      box-shadow: var(--shadow-md);
+    }
+    .tier-card h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .tier-card .tsub { color: rgba(255,255,255,0.78); font-size: 0.96rem; margin-bottom: 22px; }
+    .tier-list { list-style: none; display: grid; gap: 14px; }
+    .tier-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .tier-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .tier-list .name { font-family: 'Marcellus', serif; font-size: 1.12rem; }
+    .tier-list .amt { color: var(--marigold); font-weight: 600; white-space: nowrap; }
+    .tier-note { margin-top: 22px; font-size: 0.86rem; color: rgba(255,255,255,0.7); text-align: center; }
+
+    /* Contact / CTA */
+    .contact { text-align: center; }
+    .contact .box {
+      max-width: 780px; margin: 0 auto;
+      background: linear-gradient(160deg, var(--indigo), var(--indigo-soft));
+      color: #fff; border-radius: 26px; padding: 54px 34px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+    .contact p { color: rgba(255, 255, 255, 0.85); margin-bottom: 26px; }
+    .contact .rows { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .contact .rows a { display: flex; align-items: center; gap: 8px; color: var(--marigold); font-weight: 500; }
+
+    /* Footer */
+    footer {
+      background: #17122e; color: rgba(255, 255, 255, 0.7);
+      padding: 40px 0 26px; text-align: center; font-size: 0.9rem;
+    }
+    footer .fbrand { font-family: 'Marcellus', serif; color: #fff; font-size: 1.2rem; margin-bottom: 6px; }
+    footer .assoc { color: var(--marigold); }
+    footer .fnote { margin-top: 14px; font-size: 0.82rem; opacity: 0.7; }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    /* Tablet & below: collapse the nav links into a hamburger menu */
+    @media (max-width: 860px) {
+      .nav-links { display: none; margin-left: 0; padding-left: 0; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 8px 22px 14px;
+        border-top: 1px solid rgba(201, 150, 46, 0.25);
+        box-shadow: var(--shadow-md);
+        gap: 0;
+      }
+      .nav-links.open a {
+        padding: 14px 4px;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(201, 150, 46, 0.14);
+      }
+      .nav-links.open a:last-child { border-bottom: none; }
+      .nav-links.open a::after { display: none; }
+    }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .sponsor-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .details-grid, .hl-grid, .involve-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .steps, .details-grid, .hl-grid, .involve-grid { grid-template-columns: 1fr; }
+      .sponsor-grid { grid-template-columns: 1fr; }
+      .schedule .slot { grid-template-columns: 1fr; gap: 4px; }
+      section { padding: 56px 0; }
+      .notice { text-align: center; }
+      /* Tighten the header so it fits comfortably on phone screens */
+      .topbar { font-size: 0.82rem; letter-spacing: 0.4px; padding: 10px 14px; }
+      .topbar .alt-name { font-size: 0.76rem; }
+      .nav-inner { padding: 12px 18px; }
+      .brand { font-size: 1.35rem; }
+      .brand .mark { width: 34px; height: 34px; font-size: 1.05rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,18 +576,20 @@
   <!-- ============ NAV ============ -->
   <header class="nav">
     <div class="nav-inner container">
-      <a class="brand" href="../../index.html" aria-label="RHTCC home">
-        <img src="../../assets/images/brand/logo.svg" alt="RHTCC logo" />
-        <span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span>
+      <a class="brand" href="#top">
+        <span class="mark">ॐ</span>
+        <span>Śrāvaṇa&nbsp;Melā</span>
       </a>
-      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="../../temple.html">Temple</a>
-        <a href="../../programs-events.html">Programs &amp; Events</a>
-        <a href="../../puja-services.html">Pūjā Services</a>
-        <a href="../../visit-support.html">Visit</a>
-        <a href="../../donate.html">Support Us</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">The Melā</a>
+        <a href="#mahapuja">Śiva Mahāpūjā</a>
+        <a href="#details">Event Details</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#involve">Get Involved</a>
+        <a href="#sponsor">Sponsorship</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -44,14 +598,15 @@
     <section class="hero" aria-label="Śrāvaṇa Melā highlights">
       <div class="carousel" id="heroCarousel">
         <div class="carousel-track" id="carouselTrack">
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/0.png" alt="Śrāvaṇa Melā — Pray Together. Celebrate Together." loading="eager" fetchpriority="high" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/1.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/2.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/3.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/4.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/5.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/6.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="../../assets/images/events/sravan-mela/banners/7.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/0.png" alt="Śrāvaṇa Melā — Pray Together. Celebrate Together." loading="eager" fetchpriority="high" /></div>
+          <div class="carousel-slide"><img src="images/banner/1.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/2.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/3.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/4.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/5.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/6.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/7.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/9.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
         </div>
         <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous slide">&#10094;</button>
         <button class="carousel-btn next" id="carouselNext" aria-label="Next slide">&#10095;</button>
@@ -64,7 +619,7 @@
       <div class="notice">
         <span class="bell">🔔</span>
         <div>
-          <p><strong>Devotees, Participants &amp; Vendors — stay tuned!</strong> <a href="../../request.html#event-registration">Preview the event registration form.</a></p>
+          <p><strong>Devotees, Participants &amp; Vendors — stay tuned!</strong> Registration will be opening soon.</p>
           <div class="pill-row">
             <span class="pill">Devotees</span>
             <span class="pill">Participants</span>
@@ -274,8 +829,8 @@
               <li><span class="ic">🌸</span><div><strong>Be recognized</strong> — thoughtful acknowledgement for the patronage of your endeavours.</div></li>
             </ul>
             <div class="sponsor-cta">
-              <a href="../../contact.html?topic=sponsorship&amp;event=sravan-mela-2026" class="btn btn-teal">Become a Sponsor</a>
-              <a href="../../contact.html?topic=sponsorship&amp;event=sravan-mela-2026" class="btn btn-outline">Request Sponsorship Kit</a>
+              <a href="mailto:info@rhtcc.org?subject=Sravan%20Mela%202026%20Sponsorship" class="btn btn-teal">Become a Sponsor</a>
+              <a href="mailto:info@rhtcc.org?subject=Sravan%20Mela%202026%20Sponsorship%20Enquiry" class="btn btn-outline">Request Sponsorship Kit</a>
             </div>
           </div>
           <div class="tier-card">
@@ -300,10 +855,10 @@
           <span class="eyebrow" style="color: var(--marigold)">Stay Connected</span>
           <h2>Have Questions? Want to Help?</h2>
           <p>We would love to hear from you. Reach out to learn more, volunteer, or partner with us for Śrāvaṇa Melā 2026.</p>
-          <a href="../../request.html#event-registration" class="btn btn-primary">Event Registration</a>
+          <a href="mailto:info@rhtcc.org" class="btn btn-primary">Contact Us</a>
           <div class="rows">
-            <a href="../../contact.html?topic=volunteer&amp;event=sravan-mela-2026">Volunteer Interest</a>
-            <a href="../../programs-events.html">All RHTCC Programs &amp; Events</a>
+            <a href="mailto:info@rhtcc.org">✉️ info@rhtcc.org</a>
+            <a href="#top">🌐 Redmond Hindu Temple &amp; Culture Center</a>
           </div>
         </div>
       </div>
@@ -320,7 +875,100 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/site.js"></script>
-  <script src="../../assets/js/pages/sravan-mela.js"></script>
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    function closeMenu() {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '☰';
+    }
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.innerHTML = open ? '✕' : '☰';
+    });
+    links.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', closeMenu)
+    );
+    // Tap outside the menu to close it
+    document.addEventListener('click', (e) => {
+      if (links.classList.contains('open') && !links.contains(e.target) && e.target !== toggle) {
+        closeMenu();
+      }
+    });
+
+    // Hero carousel
+    (function () {
+      const root = document.getElementById('heroCarousel');
+      if (!root) return;
+      const track = document.getElementById('carouselTrack');
+      const slides = Array.from(track.children);
+      const dotsWrap = document.getElementById('carouselDots');
+      // Read interval (ms) from `data-interval` on the carousel element, default to 3000ms
+      const AUTOPLAY_MS = parseInt(root.dataset.interval, 10) || 3000;
+      let index = 0;
+      let timer = null;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function update() {
+        track.style.transform = 'translateX(' + (-index * 100) + '%)';
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === index);
+          d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+      }
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        update();
+        restart();
+      }
+      const next = () => goTo(index + 1);
+      const prev = () => goTo(index - 1);
+
+      function start() { timer = setInterval(next, AUTOPLAY_MS); }
+      function stop() { clearInterval(timer); }
+      function restart() { stop(); start(); }
+
+      document.getElementById('carouselNext').addEventListener('click', next);
+      document.getElementById('carouselPrev').addEventListener('click', prev);
+
+      // Pause on hover / focus
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+
+      // Keyboard navigation
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') next();
+        else if (e.key === 'ArrowLeft') prev();
+      });
+
+      // Touch / swipe
+      let startX = 0;
+      root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stop(); }, { passive: true });
+      root.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) (dx < 0 ? next() : prev());
+        start();
+      });
+
+      update();
+      start();
+    })();
+  </script>
 </body>
 </html>
