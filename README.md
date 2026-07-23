@@ -32,9 +32,39 @@ required.
 
 ## Deployment
 
-Pushing to the `main` branch deploys the site through the GitHub Actions
-workflow in `.github/workflows/deploy-pages.yml`. In the repository's GitHub
-Pages settings, set **Source** to **GitHub Actions**.
+The site is deployed automatically to GitHub Pages by the workflow in
+`.github/workflows/deploy-pages.yml`. No local build step is required.
+
+### Publish an update
+
+Commit the website changes and push them to `main`:
+
+```powershell
+git add .
+git commit -m "Describe the website update"
+git push
+```
+
+Each push to `main` starts the **Deploy static site to GitHub Pages** workflow.
+GitHub packages the repository, publishes it to the `github-pages` environment,
+and updates https://badalyadav.github.io/RHTCC/.
+
+### Check or run a deployment
+
+Open the repository's **Actions** tab and select **Deploy static site to GitHub
+Pages**. A green check means the deployment completed; a yellow indicator means
+it is queued or running; a red X means a step failed and its logs should be
+reviewed.
+
+The workflow can also be started manually from that page with **Run workflow**.
+This republishes the current `main` branch without requiring another commit.
+
+### GitHub Pages settings
+
+Under **Settings > Pages**, keep **Source** set to **GitHub Actions**. The
+repository may remain private with GitHub Pro, but the published Pages website
+is public. Do not commit passwords, API keys, private documents, or unpublished
+media that must not be publicly accessible.
 
 All internal links and assets use relative paths so the site works beneath the
 `/RHTCC/` project path of the main `badalyadav.github.io` site.
