@@ -1,0 +1,137 @@
+.program-highlights {
+  background: var(--cream-2);
+}
+
+.schedule-heading { margin-bottom: 38px; }
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.weekly-panel,
+.daily-panel {
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.weekly-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.daily-panel {
+  color: #fff;
+  background: var(--magenta);
+  border-top: 4px solid var(--marigold);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2 { font-size: 1.45rem; }
+.panel-heading p { margin-top: 3px; color: var(--muted); font-size: 0.86rem; }
+.daily-panel .panel-heading h2 { color: #fff; }
+.daily-panel .panel-heading p { color: rgba(255, 255, 255, 0.7); }
+
+.panel-icon,
+.aarti-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--saffron);
+  border-radius: 50%;
+}
+
+.panel-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+}
+
+.daily-panel .panel-icon,
+.aarti-icon {
+  color: var(--marigold);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.panel-icon svg,
+.aarti-icon svg { width: 21px; height: 21px; stroke-width: 1.8; }
+
+.week-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.week-row:last-child { border-bottom: 0; }
+.day-name { color: var(--saffron); font-family: 'Marcellus', serif; }
+.program-name { color: var(--indigo); font-weight: 500; }
+.week-row time { color: var(--saffron); font-weight: 600; white-space: nowrap; }
+
+.aarti-time {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.aarti-icon { width: 40px; height: 40px; }
+.aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; }
+.aarti-time strong { color: var(--marigold); white-space: nowrap; }
+.daily-note { margin-top: 20px; color: rgba(255, 255, 255, 0.72); font-size: 0.84rem; text-align: center; }
+
+.upcoming-events { background: #fffaf3; }
+.event-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+.program-event {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 20px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.program-event.featured-event { border-top-color: var(--saffron); }
+.program-event time { align-self: start; overflow: hidden; text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: 6px; }
+.program-event time span { display: block; padding: 4px; color: #fff; background: var(--saffron); font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.program-event time strong { display: block; padding-top: 5px; color: var(--indigo); font-family: 'Marcellus', serif; font-size: 1.8rem; line-height: 1; }
+.program-event time small { display: block; padding: 3px 4px 7px; color: var(--muted); font-size: 0.62rem; letter-spacing: 1px; }
+.event-type { color: var(--teal); font-size: 0.67rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.featured-event .event-type { color: var(--saffron); }
+.event-copy h3 { margin: 5px 0 9px; font-size: 1.3rem; }
+.event-copy p { color: var(--muted); font-size: 0.88rem; }
+.event-copy .text-link { display: inline-block; margin-top: 14px; font-size: 0.84rem; }
+
+@media (max-width: 960px) {
+  .programs-grid { grid-template-columns: 1fr; }
+  .event-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .schedule-heading { margin-bottom: 28px; }
+  .weekly-panel, .daily-panel { padding: 22px 18px; }
+  .week-row { grid-template-columns: 88px minmax(0, 1fr); gap: 8px 12px; }
+  .week-row time { grid-column: 2; }
+  .aarti-time { grid-template-columns: 38px minmax(0, 1fr); }
+  .aarti-time strong { grid-column: 2; }
+  .program-event { grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding: 20px 16px; }
+}

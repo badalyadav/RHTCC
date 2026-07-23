@@ -27,6 +27,9 @@ images should be grouped by purpose; unfinished source media stays in
 Major events should use `events/<event-name>/index.html`, with their media under
 `assets/images/events/<event-name>/`.
 
+See [docs/WEBSITE_MAP.md](docs/WEBSITE_MAP.md) for the current and proposed page
+flow, planned form destinations, and link consistency rules.
+
 Open `index.html` directly in a browser to view the site; no build step is
 required.
 
