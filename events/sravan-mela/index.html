@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Śrāvaṇa Melā — presented by Redmond Hindu Temple and Culture Center in association with Hindu Prayer Group. A festive melā celebrating the sacred month of Śrāvaṇa, featuring a collective Śiva Mahāpūjā (Sāmūhika Pūjā)." />
   <title>Śrāvaṇa Melā 2026 | Redmond Hindu Temple and Culture Center</title>
+  <link rel="icon" href="../../assets/images/brand/logo.svg" type="image/svg+xml" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +23,7 @@
     :root {
       --saffron: #E8751A;
       --marigold: #F6A821;
+      --magenta: #A61F63;
       --indigo: #241C4F;
       --indigo-soft: #38306B;
       --teal: #0E7C6B;
@@ -31,6 +33,7 @@
       --ink: #2A2340;
       --muted: #6C6580;
       --white: #ffffff;
+      --nav-maroon: #681F2B;
 
       --shadow-sm: 0 4px 14px rgba(36, 28, 79, 0.08);
       --shadow-md: 0 14px 40px rgba(36, 28, 79, 0.14);
@@ -98,21 +101,6 @@
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
     /* ============================================================
-       Top bar
-       ============================================================ */
-    .topbar {
-      background: var(--indigo);
-      color: var(--cream);
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      padding: 12px 16px;
-    }
-    .topbar strong { color: var(--marigold); font-weight: 700; }
-    .topbar .alt-name { color: rgba(255, 247, 236, 0.65); font-style: italic; font-size: 0.95rem; }
-
-    /* ============================================================
        Navigation
        ============================================================ */
     .nav {
@@ -121,7 +109,7 @@
       z-index: 50;
       background: rgba(255, 247, 236, 0.9);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(201, 150, 46, 0.25);
+      border-bottom: 2px solid var(--saffron);
     }
     .nav-inner {
       display: flex;
@@ -135,15 +123,12 @@
       gap: 12px;
       font-family: 'Marcellus', serif;
       font-size: 1.6rem;
-      color: var(--indigo);
+      color: var(--nav-maroon);
     }
-    .brand .mark {
-      width: 40px; height: 40px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--saffron), var(--marigold));
-      color: #fff; font-size: 1.2rem;
-      box-shadow: var(--shadow-sm);
+    .brand img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
     }
     .brand span:last-child { white-space: nowrap; }
     .nav-links { display: flex; gap: 22px; align-items: center; margin-left: auto; padding-left: 28px; }
@@ -157,6 +142,14 @@
       transition: width 0.25s ease;
     }
     .nav-links a:hover::after { width: 100%; }
+    .nav-links a:last-child {
+      padding: 9px 16px;
+      color: #fff;
+      background: #d86122;
+      border-radius: 4px;
+    }
+    .nav-links a:last-child::after { display: none; }
+    .nav-links a:last-child:hover { color: #fff; background: #b94d16; }
     .nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--indigo); cursor: pointer; }
 
     /* ============================================================
@@ -169,13 +162,6 @@
       overflow: hidden;
       text-align: center;
       padding: 0;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; inset: auto 0 0 0; height: 60px;
-      z-index: 2;
-      background: var(--cream);
-      clip-path: polygon(0 100%, 100% 100%, 100% 0, 50% 60%, 0 0);
     }
     .om {
       font-size: 2.4rem;
@@ -230,14 +216,9 @@
     .carousel-slide img {
       display: block;
       width: 100%;
-      aspect-ratio: 8 / 3;
-      /* Keep the wide banner ratio on large screens, but never let the
-         banner get shorter than this on narrow phones — instead of
-         shrinking, we hold the height and crop the left/right edges. */
-      min-height: 300px;
-      object-fit: cover;
-      /* Preserve the top of the artwork so banners aren't cropped from the top */
-      object-position: top center;
+      height: auto;
+      aspect-ratio: 1792 / 608;
+      object-fit: contain;
     }
 
     /* Prev / next arrows */
@@ -297,12 +278,14 @@
        Registration notice (stay tuned)
        ============================================================ */
     .notice {
-      margin: -40px auto 0;
+      margin: -20px auto 0;
       position: relative;
       z-index: 5;
       max-width: 960px;
-      background: linear-gradient(135deg, #fff, var(--cream-2));
-      border: 1px solid rgba(201, 150, 46, 0.35);
+      overflow: hidden;
+      color: var(--white);
+      background: #A61F63;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: var(--radius);
       box-shadow: var(--shadow-md);
       padding: 26px 30px;
@@ -313,14 +296,27 @@
       justify-content: center;
       text-align: center;
     }
+    .notice::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--marigold), #fff2b5, var(--marigold), var(--saffron));
+      background-size: 200% 100%;
+      animation: notice-shimmer 3s linear infinite;
+    }
+    @keyframes notice-shimmer {
+      to { background-position: -200% 0; }
+    }
     .notice .bell { font-size: 2rem; }
     .notice p { margin: 0; font-size: 1.02rem; }
-    .notice strong { color: var(--saffron); }
+    .notice strong { color: var(--white); }
     .pill-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
     .pill {
       font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
       padding: 5px 14px; border-radius: 999px;
-      background: rgba(14, 124, 107, 0.1); color: var(--teal);
+      background: rgba(255, 255, 255, 0.16); color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     /* ============================================================
@@ -349,62 +345,35 @@
       align-items: center;
     }
     .about-copy p { color: #4a4460; margin-bottom: 16px; }
-    .feature-list { list-style: none; margin-top: 22px; display: grid; gap: 14px; }
-    .feature-list li { display: flex; gap: 12px; align-items: flex-start; }
-    .feature-list .ic {
-      flex: none; width: 34px; height: 34px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 1.05rem;
-      background: linear-gradient(135deg, var(--saffron), var(--marigold)); color: #fff;
-    }
     .about-art {
-      border-radius: 22px;
-      min-height: 340px;
-      background:
-        radial-gradient(400px 200px at 30% 20%, rgba(246,168,33,0.5), transparent 60%),
-        linear-gradient(160deg, var(--teal), var(--indigo));
-      box-shadow: var(--shadow-md);
-      position: relative;
-      display: grid; place-items: center; color: #fff; text-align: center; padding: 30px;
+      margin: 0;
       overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(201, 150, 46, 0.25);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
     }
-    .about-art .big { font-size: 3.4rem; }
-    .about-art .cap { font-family: 'Marcellus', serif; font-size: 1.3rem; letter-spacing: 2px; margin-top: 8px; }
-    .about-art small { display: block; opacity: 0.85; margin-top: 6px; }
+    .about-art img { display: block; width: 100%; height: auto; }
 
-    /* Mahapuja */
+    /* Mahapuja and event program */
     .mahapuja {
-      background: linear-gradient(160deg, var(--indigo), var(--indigo-soft));
-      color: #fff;
+      background: var(--cream-2);
+      color: var(--ink);
     }
-    .mahapuja .section-head h2 { color: #fff; }
-    .mahapuja .section-head p { color: rgba(255,255,255,0.75); }
-    .steps {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
-    }
-    .step {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius);
-      padding: 26px 22px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .step:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.1); }
-    .step .num {
-      font-family: 'Marcellus', serif; font-size: 1.6rem; color: var(--marigold); margin-bottom: 8px;
-    }
-    .step h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .step p { color: rgba(255, 255, 255, 0.8); font-size: 0.94rem; }
-    .mahapuja-intro { max-width: 760px; margin: 0 auto 24px; text-align: center; color: rgba(255,255,255,0.85); }
-    .puja-timing { max-width: 760px; margin: 0 auto 40px; text-align: center; font-size: 1.05rem; color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 12px 24px; }
+    .mahapuja .section-head h2 { color: var(--indigo); }
+    .mahapuja .section-head p { color: var(--muted); }
+    .mahapuja-intro { max-width: 760px; margin: 0 auto 24px; text-align: center; color: #4a4460; }
+    .registration-note { max-width: 760px; margin: 0 auto 40px; text-align: center; font-size: 1rem; color: #fff; background: var(--magenta); border: 1px solid rgba(255,224,163,0.32); border-top: 4px solid var(--marigold); border-radius: 8px; box-shadow: var(--shadow-sm); padding: 14px 24px; }
 
     /* Event details */
     .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .detail-card {
-      background: #fff; border-radius: var(--radius); padding: 30px 26px;
-      box-shadow: var(--shadow-sm); border: 1px solid rgba(201, 150, 46, 0.18);
+      background: #fff; border-radius: 8px; padding: 26px 22px;
+      border: 1px solid rgba(201, 150, 46, 0.25); border-top: 3px solid var(--saffron);
+      box-shadow: var(--shadow-sm);
       text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .detail-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .detail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .detail-card .ic { font-size: 1.9rem; margin-bottom: 10px; }
     .detail-card h3 { color: var(--indigo); font-size: 1.2rem; margin-bottom: 6px; }
     .detail-card p { color: var(--muted); font-size: 0.96rem; }
@@ -412,36 +381,33 @@
 
     /* Program schedule */
     .program {
-      margin-top: 40px; background: #fff; border-radius: var(--radius);
-      padding: 34px 30px; box-shadow: var(--shadow-sm);
-      border: 1px solid rgba(201, 150, 46, 0.18);
+      margin-top: 40px; color: #fff; background: var(--magenta); border-radius: 8px;
+      padding: 34px 30px; border: 1px solid rgba(255,224,163,0.32);
+      box-shadow: var(--shadow-md);
     }
     .program h3 {
-      color: var(--indigo); font-size: 1.35rem; text-align: center; margin-bottom: 24px;
+      color: #fff; font-size: 1.35rem; text-align: center; margin-bottom: 24px;
     }
     .schedule { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
     .schedule .slot {
-      display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: baseline;
-      padding: 18px 0; border-bottom: 1px dashed rgba(201, 150, 46, 0.3);
+      display: grid; grid-template-columns: 235px 1fr; gap: 20px; align-items: baseline;
+      padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
     .schedule .slot:last-child { border-bottom: none; }
-    .schedule .time {
-      color: var(--saffron); font-weight: 700; font-size: 0.98rem; white-space: nowrap;
+    .schedule .time { color: #ffd98a; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
+    .schedule .prog { color: #fff; font-size: 1.02rem; font-weight: 500; }
+    .activities-title { color: var(--indigo); font-size: 1.65rem; text-align: center; margin: 48px 0 24px; }
+    .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .activity {
+      overflow: hidden; background: #fff; border: 1px solid rgba(201, 150, 46, 0.25); border-radius: 8px; color: var(--ink); box-shadow: var(--shadow-sm);
     }
-    .schedule .prog { color: var(--indigo); font-size: 1.02rem; font-weight: 500; }
-
-    /* Highlights */
-    .highlights { background: var(--cream-2); }
-    .hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .hl {
-      background: #fff; border-radius: var(--radius); padding: 28px 24px;
-      box-shadow: var(--shadow-sm); border-top: 4px solid var(--saffron);
-    }
-    .hl .ic { font-size: 1.9rem; margin-bottom: 12px; display: block; }
-    .hl h3 { color: var(--indigo); font-size: 1.15rem; margin-bottom: 6px; }
-    .hl p { color: var(--muted); font-size: 0.95rem; }
+    .activity img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .activity-copy { padding: 17px 16px 20px; }
+    .activity h3 { color: var(--indigo); font-size: 1.05rem; margin-bottom: 5px; }
+    .activity p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 
     /* Get involved */
+    #involve { background: #fffaf3; }
     .involve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .involve-card {
       border-radius: var(--radius); padding: 32px 28px; color: #fff;
@@ -496,7 +462,7 @@
     .tier-note { margin-top: 22px; font-size: 0.86rem; color: rgba(255,255,255,0.7); text-align: center; }
 
     /* Contact / CTA */
-    .contact { text-align: center; }
+    .contact { background: #fffaf3; text-align: center; }
     .contact .box {
       max-width: 780px; margin: 0 auto;
       background: linear-gradient(160deg, var(--indigo), var(--indigo-soft));
@@ -548,46 +514,37 @@
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
       .sponsor-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .details-grid, .hl-grid, .involve-grid { grid-template-columns: 1fr 1fr; }
+      .details-grid, .involve-grid { grid-template-columns: 1fr 1fr; }
+      .activity-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .steps, .details-grid, .hl-grid, .involve-grid { grid-template-columns: 1fr; }
+      .details-grid, .involve-grid { grid-template-columns: 1fr; }
+      .activity-grid { grid-template-columns: 1fr; }
       .sponsor-grid { grid-template-columns: 1fr; }
       .schedule .slot { grid-template-columns: 1fr; gap: 4px; }
       section { padding: 56px 0; }
       .notice { text-align: center; }
       /* Tighten the header so it fits comfortably on phone screens */
-      .topbar { font-size: 0.82rem; letter-spacing: 0.4px; padding: 10px 14px; }
-      .topbar .alt-name { font-size: 0.76rem; }
       .nav-inner { padding: 12px 18px; }
       .brand { font-size: 1.35rem; }
-      .brand .mark { width: 34px; height: 34px; font-size: 1.05rem; }
+      .brand img { width: 54px; height: 54px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ============ TOP BAR ============ -->
-  <div class="topbar">
-    Redmond Hindu Temple &amp; Culture Center &nbsp;<span class="alt-name">(Hindu Prayer &amp; Culture Center)</span>&nbsp; · &nbsp;Presents
-  </div>
-
   <!-- ============ NAV ============ -->
   <header class="nav">
     <div class="nav-inner container">
-      <a class="brand" href="#top">
-        <span class="mark">ॐ</span>
+      <a class="brand" href="#top" aria-label="Back to the top of Śrāvaṇa Melā">
+        <img src="../../assets/images/brand/logo.svg" alt="RHTCC logo" />
         <span>Śrāvaṇa&nbsp;Melā</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">The Melā</a>
-        <a href="#mahapuja">Śiva Mahāpūjā</a>
-        <a href="#details">Event Details</a>
-        <a href="#highlights">Highlights</a>
+        <a href="#about">About</a>
+        <a href="#mahapuja">Mahāpūjā &amp; Program</a>
         <a href="#involve">Get Involved</a>
-        <a href="#sponsor">Sponsorship</a>
-        <a href="#contact">Contact</a>
+        <a href="#sponsor">Sponsors</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
@@ -596,17 +553,17 @@
   <!-- ============ HERO ============ -->
   <main id="top">
     <section class="hero" aria-label="Śrāvaṇa Melā highlights">
-      <div class="carousel" id="heroCarousel">
+      <div class="carousel" id="heroCarousel" data-interval="1500">
         <div class="carousel-track" id="carouselTrack">
-          <div class="carousel-slide"><img src="images/banner/0.png" alt="Śrāvaṇa Melā — Pray Together. Celebrate Together." loading="eager" fetchpriority="high" /></div>
-          <div class="carousel-slide"><img src="images/banner/1.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/2.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/3.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/4.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/5.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/6.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/7.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
-          <div class="carousel-slide"><img src="images/banner/9.png" alt="Śrāvaṇa Melā banner" loading="lazy" /></div>
+          <div class="carousel-slide"><img src="images/banner/01-pray-together.png" alt="Śrāvaṇa Melā — Pray Together" loading="eager" fetchpriority="high" /></div>
+          <div class="carousel-slide"><img src="images/banner/02-sing-with-devotion.png" alt="Śrāvaṇa Melā — Sing with Devotion" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/03-swing-into-sawan.png" alt="Śrāvaṇa Melā — Swing into Sawan" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/04-tradition-comes-alive.png" alt="Śrāvaṇa Melā — Where Tradition Comes Alive" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/05-taste-the-mela.png" alt="Śrāvaṇa Melā — Taste the Melā" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/06-explore-the-bazaar.png" alt="Śrāvaṇa Melā — Explore the Bazaar" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/07-play-laugh-repeat.png" alt="Śrāvaṇa Melā — Play, Laugh, Repeat" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/08-make-memories-together.png" alt="Śrāvaṇa Melā — Make Memories Together" loading="eager" /></div>
+          <div class="carousel-slide"><img src="images/banner/09-offer-with-devotion.png" alt="Śrāvaṇa Melā — Offer with Devotion" loading="eager" /></div>
         </div>
         <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous slide">&#10094;</button>
         <button class="carousel-btn next" id="carouselNext" aria-label="Next slide">&#10095;</button>
@@ -642,25 +599,15 @@
           <div class="about-copy">
             <p><strong>Śrāvaṇa Melā</strong> is a vibrant community fair themed around <em>Śrāvaṇa (Shravan) Māsa</em> — the most sacred month in the Hindu calendar, dedicated to Lord Śiva. It is a time of prayer, fasting, gratitude and joyful togetherness.</p>
             <p>Brought to you by the Redmond Hindu Temple and Culture Center (formally the Hindu Prayer &amp; Culture Center), the melā unites families and devotees for a day of spirituality, culture, music, food and festivity — all in one place.</p>
-            <ul class="feature-list">
-              <li><span class="ic">🕉️</span><div><strong>Devotion</strong> — collective prayers and the sacred Śiva Mahāpūjā.</div></li>
-              <li><span class="ic">🎶</span><div><strong>Culture</strong> — bhajanas, performances and community programs.</div></li>
-              <li><span class="ic">🍲</span><div><strong>Flavors</strong> — traditional prasāda, food stalls and festive treats.</div></li>
-              <li><span class="ic">🛍️</span><div><strong>Bazaar</strong> — vendor stalls, handicrafts and pūjā essentials.</div></li>
-            </ul>
           </div>
-          <div class="about-art">
-            <div>
-              <div class="big">🌿🕉️🌿</div>
-              <div class="cap">Śrāvaṇa Māsa</div>
-              <small>The month of Lord Śiva</small>
-            </div>
-          </div>
+          <figure class="about-art">
+            <img src="images/sravan-mela.jpg" width="1499" height="1049" alt="Śiva Liṅga receiving abhiṣeka during the sacred month of Śrāvaṇa" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ SHIV MAHAPUJA ============ -->
+    <!-- ============ MAHAPUJA AND EVENT PROGRAM ============ -->
     <section class="mahapuja" id="mahapuja">
       <div class="container">
         <div class="section-head">
@@ -671,21 +618,9 @@
         <p class="mahapuja-intro">
           The <strong>Sāmūhika Śiva Mahāpūjā</strong> is a grand collective worship of Lord Śiva. Participating families each perform the sacred <strong>Rudrābhiṣeka</strong> in their own personal space, all together in parallel — many hearts united in one collective prayer. We warmly invite families to join; a modest contribution helps us arrange the pūjā essentials for each family.
         </p>
-        <p class="puja-timing">
-          <strong>🕙 Mahāpūjā:</strong> 10:00 AM – 12:00 PM &nbsp;•&nbsp; <strong>🪔 Āratī &amp; Prasāda:</strong> 12:00 PM onwards
+        <p class="registration-note">
+          <strong>Spaces for the Mahāpūjā are limited.</strong> Advance registration will be required; registration details will be announced soon.
         </p>
-      </div>
-    </section>
-
-    <!-- ============ EVENT DETAILS ============ -->
-    <section id="details">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Mark Your Calendar</span>
-          <h2>Event Details</h2>
-          <div class="divider"></div>
-          <p>Join us for a full day of devotion, culture and community.</p>
-        </div>
         <div class="details-grid">
           <div class="detail-card">
             <div class="ic">📅</div>
@@ -696,7 +631,7 @@
           <div class="detail-card">
             <div class="ic">⏰</div>
             <h3>Time</h3>
-            <p class="soon">10 AM &ndash; 8 PM</p>
+            <p class="soon">10 AM &ndash; 6 PM</p>
             <p>Full-day festivities &amp; pūjā</p>
           </div>
           <div class="detail-card">
@@ -708,63 +643,65 @@
         </div>
 
         <div class="program">
-          <h3>Program Details</h3>
+          <h3>At a Glance</h3>
           <div class="schedule">
             <div class="slot">
               <span class="time">10:00 AM &ndash; 12:00 Noon</span>
-              <span class="prog">Sāmūhika Śiva Mahāpūjā</span>
+              <span class="prog">Sāmūhika Śiva Mahāpūjā &mdash; the first gathering of the day</span>
             </div>
             <div class="slot">
-              <span class="time">12:00 &ndash; 12:30 PM</span>
-              <span class="prog">Āratī &amp; Mahāprasāda</span>
+              <span class="time">12:00 PM onwards</span>
+              <span class="prog">Āratī followed by Mahāprasāda</span>
             </div>
             <div class="slot">
-              <span class="time">12:30 &ndash; 8:00 PM</span>
-              <span class="prog">Śrāvaṇa Melā &amp; Cultural Activities</span>
+              <span class="time">After Mahāprasāda &ndash; 6:00 PM</span>
+              <span class="prog">Śrāvaṇa Melā activities, performances, food and bazaar</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ HIGHLIGHTS ============ -->
-    <section class="highlights" id="highlights">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">What to Expect</span>
-          <h2>Melā Highlights</h2>
-          <div class="divider"></div>
-        </div>
-        <div class="hl-grid">
-          <div class="hl">
-            <span class="ic">🙏</span>
-            <h3>Collective Śiva Pūjā</h3>
-            <p>Participate in the grand Sāmūhika Śiva Mahāpūjā alongside the community.</p>
+        <h3 class="activities-title">Activities at the Melā</h3>
+        <div class="activity-grid">
+          <div class="activity">
+            <img src="images/cards/01-cultural-programs.jpg" alt="Classical dance and music performance at the Melā" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Cultural Programs</h3>
+              <p>Bhajanas, devotional music and live performances for all ages.</p>
+            </div>
           </div>
-          <div class="hl">
-            <span class="ic">🎭</span>
-            <h3>Cultural Programs</h3>
-            <p>Bhajanas, devotional music and live cultural performances for all ages.</p>
+          <div class="activity">
+            <img src="images/cards/02-food-prasada.jpg" alt="Family receiving festive vegetarian food and prasāda" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Food &amp; Prasāda</h3>
+              <p>Vegetarian food stalls, festive treats and blessed prasāda.</p>
+            </div>
           </div>
-          <div class="hl">
-            <span class="ic">🍛</span>
-            <h3>Food &amp; Prasāda</h3>
-            <p>Delicious vegetarian food stalls and blessed prasāda throughout the day.</p>
+          <div class="activity">
+            <img src="images/cards/03-explore-bazaar.jpg" alt="Family exploring handicrafts at the Melā bazaar" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Explore the Bazaar</h3>
+              <p>Handicrafts, jewelry, apparel and pūjā essentials from local vendors.</p>
+            </div>
           </div>
-          <div class="hl">
-            <span class="ic">🛍️</span>
-            <h3>Vendor Bazaar</h3>
-            <p>Shop handicrafts, jewelry, apparel and pūjā essentials from local vendors.</p>
+          <div class="activity">
+            <img src="images/cards/04-saawan-jhoola.jpg" alt="A child enjoying a flower-decorated Saawan Jhoola" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Saawan Jhoola</h3>
+              <p>Celebrate the season on a beautifully decorated traditional swing.</p>
+            </div>
           </div>
-          <div class="hl">
-            <span class="ic">🎨</span>
-            <h3>Kids' Corner</h3>
-            <p>Fun activities, games and crafts to keep the little devotees engaged.</p>
+          <div class="activity">
+            <img src="images/cards/05-fun-games.jpg" alt="Children and families playing games at the Melā" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Games</h3>
+              <p>Playful activities and friendly fun for children and families.</p>
+            </div>
           </div>
-          <div class="hl">
-            <span class="ic">🤝</span>
-            <h3>Community &amp; Sevā</h3>
-            <p>Connect, volunteer and be part of a spirit of togetherness and service.</p>
+          <div class="activity">
+            <img src="images/cards/06-photo-stations.jpg" alt="Family posing together at a festive photo station" loading="lazy" />
+            <div class="activity-copy">
+              <h3>Photo Stations</h3>
+              <p>Capture festive family portraits and joyful memories together.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -877,6 +814,14 @@
 
   <script>
     // Mobile nav toggle
+    document.querySelector('.brand').addEventListener('click', (e) => {
+      e.preventDefault();
+      const scrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.scrollingElement.scrollTop = 0;
+      document.documentElement.style.scrollBehavior = scrollBehavior;
+    });
+
     const toggle = document.getElementById('navToggle');
     const links = document.getElementById('navLinks');
     function closeMenu() {
@@ -906,9 +851,10 @@
       if (!root) return;
       const track = document.getElementById('carouselTrack');
       const slides = Array.from(track.children);
+      const images = slides.map(slide => slide.querySelector('img'));
       const dotsWrap = document.getElementById('carouselDots');
-      // Read interval (ms) from `data-interval` on the carousel element, default to 3000ms
-      const AUTOPLAY_MS = parseInt(root.dataset.interval, 10) || 3000;
+      // Read interval (ms) from `data-interval` on the carousel element, default to 1500ms
+      const AUTOPLAY_MS = parseInt(root.dataset.interval, 10) || 1500;
       let index = 0;
       let timer = null;
 
@@ -938,8 +884,14 @@
       const next = () => goTo(index + 1);
       const prev = () => goTo(index - 1);
 
-      function start() { timer = setInterval(next, AUTOPLAY_MS); }
-      function stop() { clearInterval(timer); }
+      function start() {
+        stop();
+        timer = setInterval(next, AUTOPLAY_MS);
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+      }
       function restart() { stop(); start(); }
 
       document.getElementById('carouselNext').addEventListener('click', next);
@@ -963,11 +915,17 @@
       root.addEventListener('touchend', (e) => {
         const dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 40) (dx < 0 ? next() : prev());
-        start();
+        else start();
       });
 
       update();
-      start();
+      Promise.all(images.map(image => {
+        if (image.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+        });
+      })).then(start);
     })();
   </script>
 </body>

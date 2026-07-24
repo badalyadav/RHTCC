@@ -6,7 +6,7 @@ Each event begins with a level-two heading. Keep dates in `YYYY-MM-DD` format. S
 - Date: 2026-08-22
 - Type: Featured Community Celebration
 - Featured: true
-- Image: events/sravan-mela/images/banner/0.png
+- Image: events/sravan-mela/images/banner/01-pray-together.png
 - Image alt: Śrāvaṇa Melā — Pray Together. Celebrate Together.
 - Link: events/sravan-mela/index.html
 - Link text: Explore event details →
