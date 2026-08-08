@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Devanagari:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/pages/home.css" />
   <link rel="stylesheet" href="assets/css/navbar.css" />
 </head>
@@ -40,67 +41,21 @@
     <img src="assets/images/brand/home-banner.png" alt="Redmond Hindu Temple and Culture Center" fetchpriority="high" />
   </section>
 
-  <!-- ============ NEXT EVENT ============ -->
-  <aside class="next-event" aria-labelledby="nextEventTitle">
-    <div class="next-event-card">
-      <time class="next-event-date" datetime="2026-08-22">
-        <span class="month">Aug</span>
-        <span class="day">22</span>
-        <span class="year">2026</span>
-      </time>
-      <div class="next-event-copy">
-        <span class="eyebrow">Next at RHTCC</span>
-        <h1 id="nextEventTitle">Śrāvaṇa Melā</h1>
-        <p>Gather for collective Śiva Mahāpūjā, devotion, culture and a joyful evening with the community.</p>
-      </div>
-      <a class="btn btn-primary next-event-action" href="events/sravan-mela/index.html">Explore the Melā</a>
-    </div>
-  </aside>
-
   <main>
-    <!-- ============ TEMPLE INFORMATION ============ -->
-    <section class="welcome" id="about">
-      <div class="container welcome-layout">
-        <div class="welcome-copy">
-          <h2>Welcome to Redmond Hindu Temple &amp; Culture Center</h2>
-          <p><strong>Redmond Hindu Temple &amp; Culture Center</strong> is a community-driven nonprofit and the Redmond chapter of <a href="https://hinduprayerandculturalcenter.org/" target="_blank" rel="noopener">Hindu Prayer &amp; Culture Center</a>. It is a place where families and devotees come together in prayer, celebration, learning, service and friendship.</p>
-          <p>Rooted in <strong>Sanātana Dharma</strong>, we cherish the many sacred paths through which people seek and experience the Divine. The Vedic wisdom <strong><em>“Ekaṃ sad viprā bahudhā vadanti”</em></strong> reminds us that the One Truth may be known and expressed in many beautiful ways.</p>
-          <p>Inspired by <strong><em>Vasudhaiva Kuṭumbakam</em></strong>—the whole world is one family—we hope to nurture a community filled with devotion, kindness, mutual care and belonging.</p>
-          <p>Whether you come to offer prayers, celebrate a festival, serve the community, learn about our traditions, or simply spend a quiet moment in the presence of the Divine, you are warmly welcome here.</p>
-          <p><strong>Come as you are, pray with an open heart, and become part of our temple family.</strong></p>
-          <a class="welcome-link" href="temple.html">Discover our mission, deities and community →</a>
+    <!-- ============ EVENTS / HIGHLIGHTS ============ -->
+    <section class="events" id="events">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Coming Up</span>
+          <h1>Upcoming Events &amp; Highlights</h1>
+          <div class="divider"></div>
+          <p>See the next festivals and special programs at our mandir, with flyers and full event details when available.</p>
         </div>
-        <div class="welcome-values" aria-labelledby="coreValuesTitle">
-          <div class="values-heading">
-            <span>What guides us</span>
-            <h3 id="coreValuesTitle">Our Core Values</h3>
-          </div>
-          <div class="values-list">
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="flame"></i></span>
-              <div><h4>Devotion <em>Bhakti</em></h4><p>Worship anchored in sincerity, humility and faith.</p></div>
-            </article>
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="flower-2"></i></span>
-              <div><h4>Peace <em>Shanti</em></h4><p>A calm, positive space for spiritual reflection.</p></div>
-            </article>
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span>
-              <div><h4>Service <em>Seva</em></h4><p>Selfless action for the well-being of our community.</p></div>
-            </article>
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
-              <div><h4>Learning <em>Vidya</em></h4><p>Continuous spiritual, cultural and educational growth.</p></div>
-            </article>
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="landmark"></i></span>
-              <div><h4>Culture <em>Sanskriti</em></h4><p>Traditions preserved through festivals, arts, language and heritage.</p></div>
-            </article>
-            <article class="value-item">
-              <span class="value-icon" aria-hidden="true"><i data-lucide="users-round"></i></span>
-              <div><h4>Inclusiveness <em>Respect &amp; Unity</em></h4><p>All devotees welcomed, irrespective of background or community.</p></div>
-            </article>
-          </div>
+        <div class="events-grid" data-events-source="content/upcoming-events.md" data-events-layout="home">
+          <div class="events-coming-soon"><h2>Coming soon</h2><p>Upcoming event details will be posted here.</p></div>
+        </div>
+        <div class="events-foot">
+          <a href="programs-events.html" class="btn btn-primary">View All Programs &amp; Events</a>
         </div>
       </div>
     </section>
@@ -143,23 +98,6 @@
             </div>
             <p class="aarti-note">All devotees are warmly welcome. Darśana daily during temple hours.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EVENTS / HIGHLIGHTS ============ -->
-    <section class="events" id="events">
-      <div class="container">
-        <div class="section-head">
-          <h2>Upcoming Events &amp; Highlights</h2>
-          <div class="divider"></div>
-          <p>Celebrate the festivals and special programs happening at our mandir.</p>
-        </div>
-        <div class="events-grid" data-events-source="content/upcoming-events.md" data-events-layout="home">
-          <div class="events-coming-soon"><h3>Coming soon</h3><p>Upcoming event details will be posted here.</p></div>
-        </div>
-        <div class="events-foot">
-          <a href="programs-events.html" class="btn btn-primary">View All Programs &amp; Events</a>
         </div>
       </div>
     </section>

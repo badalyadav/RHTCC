@@ -36,7 +36,24 @@ const getDateParts = (dateValue) => {
     month: date.toLocaleDateString('en-US', { month: 'short' }),
     day: date.toLocaleDateString('en-US', { day: '2-digit' }),
     year: date.toLocaleDateString('en-US', { year: 'numeric' }),
+    timestamp: date.getTime(),
   };
+};
+
+const getGoogleCalendarUrl = (event, date) => {
+  const startDate = date.datetime.replaceAll('-', '');
+  const end = new Date(`${date.datetime}T00:00:00`);
+  end.setDate(end.getDate() + 1);
+  const endDate = `${end.getFullYear()}${String(end.getMonth() + 1).padStart(2, '0')}${String(end.getDate()).padStart(2, '0')}`;
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: event.title,
+    dates: `${startDate}/${endDate}`,
+    details: event.description,
+    location: 'Redmond Hindu Temple, 18210 Redmond Way, Suite 3, Redmond, WA 98052',
+  });
+
+  return `https://calendar.google.com/calendar/render?${params}`;
 };
 
 const appendTextElement = (parent, tagName, className, text) => {
@@ -48,16 +65,39 @@ const appendTextElement = (parent, tagName, className, text) => {
 };
 
 const renderHomeEvent = (event, date) => {
-  const card = document.createElement(event.link ? 'a' : 'article');
-  card.className = 'event-card';
-  if (event.link) card.href = event.link;
+  const card = document.createElement('article');
+  card.className = `event-card${event.featured === 'true' ? ' featured-home-event' : ''}`;
 
-  const calendar = appendTextElement(card, 'div', 'cal', '');
+  if (event.image) {
+    const image = document.createElement('img');
+    image.className = 'home-event-image';
+    image.src = event.image;
+    image.alt = event['image-alt'] || event.title;
+    image.loading = 'lazy';
+    card.append(image);
+  }
+
+  const body = appendTextElement(card, 'div', 'home-event-body', '');
+
+  const calendar = appendTextElement(body, 'div', 'cal', '');
   appendTextElement(calendar, 'div', 'cal-m', date.month);
   const calendarDay = appendTextElement(calendar, 'div', 'cal-d', date.day);
   appendTextElement(calendarDay, 'small', '', date.year);
-  appendTextElement(card, 'h3', '', event.title);
-  appendTextElement(card, 'span', event.link ? 'elink' : 'badge', event['link-text'] || (event.link ? 'View details →' : 'Coming soon'));
+
+  const copy = appendTextElement(body, 'div', 'home-event-copy', '');
+  appendTextElement(copy, 'span', 'event-type', event.type || 'Special Event');
+  appendTextElement(copy, 'h2', '', event.title);
+  if (event.featured === 'true') appendTextElement(copy, 'p', '', event.description);
+
+  const actions = appendTextElement(copy, 'div', 'home-event-actions', '');
+  if (event.link) {
+    const detailsLink = appendTextElement(actions, 'a', 'elink', event['link-text'] || 'View details →');
+    detailsLink.href = event.link;
+  }
+  const calendarLink = appendTextElement(actions, 'a', 'calendar-link', 'Add to calendar');
+  calendarLink.href = getGoogleCalendarUrl(event, date);
+  calendarLink.target = '_blank';
+  calendarLink.rel = 'noopener';
 
   return card;
 };
@@ -96,6 +136,11 @@ const renderProgramEvent = (event, date) => {
     appendTextElement(copy, 'span', 'event-status', 'Coming soon');
   }
 
+  const calendarLink = appendTextElement(copy, 'a', 'text-link calendar-add', 'Add to calendar');
+  calendarLink.href = getGoogleCalendarUrl(event, date);
+  calendarLink.target = '_blank';
+  calendarLink.rel = 'noopener';
+
   return card;
 };
 
@@ -109,9 +154,12 @@ const renderComingSoon = (container) => {
 const renderEvents = (container, events) => {
   container.replaceChildren();
   const layout = container.dataset.eventsLayout;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const validEvents = events
     .map((event) => ({ event, date: getDateParts(event.date) }))
-    .filter(({ date }) => date);
+    .filter(({ date }) => date && date.timestamp >= today.getTime())
+    .sort((left, right) => left.date.timestamp - right.date.timestamp);
 
   if (!validEvents.length) {
     renderComingSoon(container);

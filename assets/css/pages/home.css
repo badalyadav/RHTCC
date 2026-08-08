@@ -1,31 +1,4 @@
 /* ============================================================
-   Color Palette (shared with Śrāvaṇa Melā page)
-   Saffron / Marigold  ->  festive, auspicious
-   Deep Indigo         ->  the night sky, depth
-   Temple Teal         ->  calm, serenity
-   Cream / Gold        ->  warmth & tradition
-   ============================================================ */
-:root {
-  --saffron: #E8751A;
-  --maroon: #681F28;
-  --magenta: #A61F63;
-  --marigold: #F6A821;
-  --indigo: #241C4F;
-  --indigo-soft: #38306B;
-  --teal: #0E7C6B;
-  --cream: #FFF7EC;
-  --cream-2: #FDEFD8;
-  --gold: #C9962E;
-  --ink: #2A2340;
-  --muted: #6C6580;
-  --white: #ffffff;
-
-  --shadow-sm: 0 4px 14px rgba(36, 28, 79, 0.08);
-  --shadow-md: 0 14px 40px rgba(36, 28, 79, 0.14);
-  --radius: 18px;
-  --maxw: 1120px;
-}
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
@@ -179,7 +152,7 @@ a { color: inherit; text-decoration: none; }
   gap: 28px;
   padding: 22px 28px;
   color: #fff;
-  background: var(--magenta);
+  background: var(--surface-featured-gradient);
   border: 1px solid rgba(255,224,163,0.32);
   border-top: 4px solid var(--marigold);
   border-radius: 8px;
@@ -232,7 +205,7 @@ a { color: inherit; text-decoration: none; }
 }
 .next-event-action { white-space: nowrap; }
 .next-event-card .next-event-action {
-  color: var(--magenta);
+  color: var(--maroon);
   background: linear-gradient(135deg, #FFF4D6, #F6C65B);
   box-shadow: 0 10px 22px rgba(91, 27, 5, 0.3);
 }
@@ -245,6 +218,7 @@ a { color: inherit; text-decoration: none; }
    ============================================================ */
 section { padding: 74px 0; }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto 46px; }
+.section-head h1,
 .section-head h2 {
   font-size: clamp(1.9rem, 4.5vw, 2.7rem);
   color: var(--indigo);
@@ -372,16 +346,16 @@ section { padding: 74px 0; }
 
 /* Daily ārtī card */
 .aarti {
-  background: var(--magenta);
-  color: #fff;
+  background: var(--surface-featured-gradient);
+  color: var(--maroon-dark);
   border: none;
 }
-.aarti > h3 { color: #fff; }
-.aarti .panel-sub { color: rgba(255,255,255,0.72); }
+.aarti > h3 { color: var(--maroon-dark); }
+.aarti .panel-sub { color: #64271d; }
 .aarti-slot {
   display: flex; align-items: center; gap: 16px;
   padding: 20px 4px;
-  border-bottom: 1px solid rgba(255,255,255,0.14);
+  border-bottom: 1px solid rgba(84,32,40,0.2);
 }
 .aarti-slot:last-child { border-bottom: none; }
 .aarti-slot .ic {
@@ -390,16 +364,16 @@ section { padding: 74px 0; }
   height: 42px;
   place-items: center;
   flex: none;
-  color: var(--marigold);
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--maroon-dark);
+  background: rgba(255,255,255,0.26);
+  border: 1px solid rgba(84,32,40,0.2);
   border-radius: 50%;
 }
 .aarti-slot .ic svg { width: 24px; height: 24px; stroke-width: 1.8; }
 .aarti-slot .lbl { font-family: 'Marcellus', serif; font-size: 1.12rem; }
-.aarti-slot .tm { margin-left: auto; color: var(--marigold); font-weight: 600; font-size: 1.08rem; white-space: nowrap; }
+.aarti-slot .tm { margin-left: auto; color: var(--maroon-dark); font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
 .aarti-note {
-  margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.72); text-align: center;
+  margin-top: 20px; font-size: 0.85rem; color: #64271d; text-align: center;
 }
 
 /* ============================================================
@@ -407,33 +381,51 @@ section { padding: 74px 0; }
    ============================================================ */
 .events { padding: 74px 0; background: #fffaf3; }
 .events-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 .event-card {
-  flex: 0 1 calc((100% - 66px) / 4);
+  overflow: hidden;
   background: #fff;
-  border-radius: var(--radius);
+  border-radius: 8px;
   box-shadow: var(--shadow-sm);
   border: 1px solid rgba(201, 150, 46, 0.18);
-  padding: 26px 22px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .event-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.featured-home-event {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.65fr);
+  border-top: 4px solid var(--saffron);
+}
+.home-event-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+.home-event-body {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 26px 24px;
+}
+.featured-home-event .home-event-body {
+  align-content: center;
+  padding: 34px 30px;
+}
 /* Calendar-style date chip */
 .cal {
   width: 76px;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 18px;
   border: 1px solid rgba(201, 150, 46, 0.25);
+  text-align: center;
 }
 .cal .cal-m {
   background: linear-gradient(135deg, var(--saffron), var(--marigold));
@@ -449,17 +441,26 @@ section { padding: 74px 0; }
   padding: 8px 0 10px;
 }
 .cal .cal-d small { display: block; font-family: 'Poppins', sans-serif; font-size: 0.62rem; letter-spacing: 2px; color: var(--muted); }
-.event-card h3 { color: var(--indigo); font-size: 1.14rem; margin-bottom: 6px; }
+.home-event-copy .event-type {
+  color: var(--teal);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.featured-home-event .event-type { color: var(--saffron); }
+.home-event-copy h2 { margin: 5px 0 9px; color: var(--indigo); font-size: 1.35rem; }
+.featured-home-event .home-event-copy h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.home-event-copy p { color: var(--muted); font-size: 0.92rem; }
+.home-event-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
 .event-card .elink {
-  margin-top: auto;
   font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
   color: var(--saffron);
 }
-.event-card .badge {
-  margin-top: auto;
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-  padding: 5px 14px; border-radius: 999px;
-  background: rgba(14, 124, 107, 0.1); color: var(--teal);
+.event-card .calendar-link {
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 .events-grid .events-coming-soon {
   width: 100%;
@@ -563,8 +564,7 @@ section { padding: 74px 0; }
   position: relative;
   padding: 64px 0;
   color: #fff;
-  background: linear-gradient(120deg, #73164d 0%, #a61f63 58%, #c43a63 100%);
-  border-top: 5px solid var(--marigold);
+  background: linear-gradient(115deg, var(--support-orange-dark), var(--support-orange) 48%, #e77a32);
 }
 .visit-support { padding: 0; }
 #visit, #support { scroll-margin-top: 86px; }
@@ -574,11 +574,27 @@ section { padding: 74px 0; }
   align-items: center;
   gap: clamp(36px, 7vw, 88px);
 }
-.support .eyebrow { color: #ffd58b; }
+.support .eyebrow { color: #ffe7bd; }
 .support h2 { margin-top: 9px; color: #fff; font-size: clamp(1.9rem, 4vw, 2.65rem); }
-.support-body { padding-left: clamp(0px, 4vw, 48px); border-left: 1px solid rgba(255,255,255,0.28); }
-.support p { max-width: 680px; color: rgba(255,255,255,0.88); }
+.support-body { padding-left: clamp(0px, 4vw, 48px); }
+.support p { max-width: 680px; color: rgba(255, 255, 255, 0.9); }
 .support-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.support .btn-primary {
+  color: var(--maroon-dark);
+  background: var(--cream);
+  box-shadow: 0 10px 22px rgba(84, 32, 40, 0.2);
+}
+.support .btn-ghost {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.support .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+@media (max-width: 900px) {
+  .support .support-inner { grid-template-columns: minmax(0, 1fr); }
+  .support .support-body { padding-left: 0; border-left: 0; }
+}
 
 /* ============================================================
    Deities / Darśana
@@ -675,7 +691,8 @@ section { padding: 74px 0; }
 .vi-row .ic {
   flex: none; width: 44px; height: 44px; border-radius: 12px;
   display: grid; place-items: center;
-  color: #a61f63; background: rgba(255,255,255,0.72); border: 1px solid rgba(166,31,99,0.18);
+.vi-row .ic {
+  color: var(--maroon); background: rgba(255,255,255,0.72); border: 1px solid rgba(116,43,54,0.18);
 }
 .vi-row .ic svg { width: 21px; height: 21px; }
 .vi-row h4 { font-family: 'Marcellus', serif; font-size: 1.16rem; margin-bottom: 6px; color: #6e214d; }
@@ -687,8 +704,9 @@ section { padding: 74px 0; }
 .hours-list strong { color: var(--ink); }
 .hours-list span { color: #51445b; }
 .visit-cta { margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap; }
-.visit .btn-primary { background: linear-gradient(135deg, #a61f63, #cc3e69); box-shadow: 0 10px 22px rgba(166,31,99,0.24); }
-.visit .btn-ghost { color: #7d214d; background: rgba(255,255,255,0.48); border-color: rgba(125,33,77,0.35); }
+.visit .btn-primary { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); box-shadow: 0 10px 22px rgba(84,32,40,0.24); }
+.visit .btn-primary { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); box-shadow: 0 10px 22px rgba(84,32,40,0.24); }
+.visit .btn-ghost { color: var(--maroon-dark); background: rgba(255,255,255,0.48); border-color: rgba(84,32,40,0.35); }
 .visit .btn-ghost:hover { background: rgba(255,255,255,0.8); }
 .map-wrap {
   border-radius: 8px;
@@ -716,7 +734,8 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .next-event-card { grid-template-columns: 96px minmax(0, 1fr); }
   .next-event-action { grid-column: 2; justify-self: start; }
   .programs-grid { grid-template-columns: 1fr; }
-  .event-card { flex-basis: calc((100% - 22px) / 2); }
+  .featured-home-event { grid-template-columns: 1fr; }
+  .home-event-image { height: auto; max-height: none; object-fit: contain; }
   .services-grid { grid-template-columns: 1fr; }
   .service-item { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(201, 150, 46, 0.28); }
   .service-item:last-child { border-bottom: 0; }
@@ -781,7 +800,11 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .support-actions .btn { width: 100%; text-align: center; }
   .hours-list p { grid-template-columns: 1fr; gap: 1px; }
   .map-wrap, .map-wrap iframe { min-height: 360px; }
-  .event-card { flex-basis: 100%; }
+  .events-grid { grid-template-columns: 1fr; }
+  .featured-home-event { grid-column: auto; }
+  .home-event-body,
+  .featured-home-event .home-event-body { grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding: 22px 18px; }
+  .cal { width: 66px; }
   .deities-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .week .day { grid-template-columns: 1fr; gap: 3px; }
   .week .dtime { margin-top: 2px; }

@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap');
 
 :root {
-  --nav-maroon: #681f2b;
+  --nav-maroon: var(--maroon-dark);
 }
 
 @view-transition {
@@ -125,7 +125,7 @@
 .nav-links a:last-child {
   padding: 9px 16px;
   color: #fff;
-  background: #d86122;
+  background: var(--support-orange);
   border-radius: 4px;
 }
 
@@ -134,7 +134,7 @@
 .nav-links a:last-child:hover,
 .nav-links a:last-child[aria-current='page'] {
   color: #fff;
-  background: #b94d16;
+  background: var(--support-orange-dark);
 }
 
 .nav-toggle {

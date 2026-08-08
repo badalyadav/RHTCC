@@ -24,9 +24,9 @@
 }
 
 .daily-panel {
-  color: #fff;
-  background: var(--magenta);
-  border-top: 4px solid var(--marigold);
+  color: var(--maroon-dark);
+  background: var(--surface-featured-gradient);
+  border-top: 4px solid var(--maroon);
 }
 
 .panel-heading {
@@ -38,8 +38,8 @@
 
 .panel-heading h2 { font-size: 1.45rem; }
 .panel-heading p { margin-top: 3px; color: var(--muted); font-size: 0.86rem; }
-.daily-panel .panel-heading h2 { color: #fff; }
-.daily-panel .panel-heading p { color: rgba(255, 255, 255, 0.7); }
+.daily-panel .panel-heading h2 { color: var(--maroon-dark); }
+.daily-panel .panel-heading p { color: #64271d; }
 
 .panel-icon,
 .aarti-icon {
@@ -59,9 +59,9 @@
 
 .daily-panel .panel-icon,
 .aarti-icon {
-  color: var(--marigold);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--maroon-dark);
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(84, 32, 40, 0.2);
 }
 
 .panel-icon svg,
@@ -87,13 +87,13 @@
   align-items: center;
   gap: 14px;
   padding: 19px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(84, 32, 40, 0.2);
 }
 
 .aarti-icon { width: 40px; height: 40px; }
 .aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; }
-.aarti-time strong { color: var(--marigold); white-space: nowrap; }
-.daily-note { margin-top: 20px; color: rgba(255, 255, 255, 0.72); font-size: 0.84rem; text-align: center; }
+.aarti-time strong { color: var(--maroon-dark); white-space: nowrap; }
+.daily-note { margin-top: 20px; color: #64271d; font-size: 0.84rem; text-align: center; }
 
 .upcoming-events { background: #fffaf3; }
 .event-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -120,6 +120,7 @@
 .event-copy p { color: var(--muted); font-size: 0.88rem; }
 .event-copy .text-link,
 .event-copy .event-status { display: inline-block; margin-top: 14px; font-size: 0.84rem; }
+.event-copy .calendar-add { margin-left: 18px; color: var(--teal); }
 .event-copy .event-status {
   padding: 5px 12px;
   color: var(--teal);
