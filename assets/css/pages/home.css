@@ -779,6 +779,8 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .nav-links.open .nav-support { margin-top: 8px; text-align: center; }
 }
 @media (max-width: 640px) {
+  .banner { height: auto; aspect-ratio: 16 / 5; }
+  .banner img { object-fit: contain; }
   .values-heading { padding: 20px; }
   .values-list { padding-right: 20px; padding-left: 20px; }
   .values-list::before { left: 40px; }
