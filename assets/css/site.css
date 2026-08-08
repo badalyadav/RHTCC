@@ -7,6 +7,9 @@
   --saffron: #cf6b18;
   --support-orange: #d86122;
   --support-orange-dark: #b94d16;
+  --action-primary-bg: linear-gradient(135deg, #e8792f, var(--support-orange));
+  --action-primary-hover-bg: linear-gradient(135deg, var(--support-orange), var(--support-orange-dark));
+  --action-primary-shadow: 0 8px 18px rgba(185, 77, 22, 0.28);
   --marigold: #dda52f;
   --indigo: #172d4f;
   --indigo-soft: #29466f;
@@ -17,6 +20,7 @@
   --ink: #34201d;
   --muted: #6b574f;
   --white: #fff;
+  --hero-height: 600px;
 
   /* Surfaces cycle automatically according to section order. */
   --section-surface-1: #fffdf7;
@@ -78,11 +82,21 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: grid;
+  align-items: center;
+  height: var(--hero-height);
   padding: 86px 0 72px;
   color: #fff;
   background:
     linear-gradient(100deg, rgba(214, 88, 8, 0.96) 0%, rgba(235, 126, 18, 0.91) 58%, rgba(204, 72, 5, 0.95) 100%),
-    url('../images/brand/home-banner.png') center 43% / cover no-repeat;
+    url('../images/brand/stage-full-decorated.png') center 43% / cover no-repeat;
+  background-image:
+    linear-gradient(100deg, rgba(214, 88, 8, 0.96) 0%, rgba(235, 126, 18, 0.91) 58%, rgba(204, 72, 5, 0.95) 100%),
+    image-set(
+      url('../images/brand/temple-hero-desktop-1920x600.avif') type('image/avif'),
+      url('../images/brand/temple-hero-desktop-1920x600.webp') type('image/webp'),
+      url('../images/brand/stage-full-decorated.png') type('image/png')
+    );
   box-shadow: inset 0 -1px rgba(255, 255, 255, 0.12);
 }
 .page-hero::after {
@@ -93,7 +107,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(90deg, rgba(84, 25, 8, 0.12), transparent 62%);
   pointer-events: none;
 }
-.page-hero .container { position: relative; z-index: 1; }
+.page-hero .container { position: relative; z-index: 1; width: 100%; }
 .page-hero .kicker, .eyebrow {
   display: block;
   margin-bottom: 9px;
@@ -159,8 +173,10 @@ main > section:nth-of-type(3n) { background: var(--section-surface-3); }
   font-weight: 600;
   text-align: center;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.btn-primary { color: #fff; background: linear-gradient(135deg, var(--saffron), var(--marigold)); }
+.btn-primary { color: #fff; background: var(--action-primary-bg); box-shadow: var(--action-primary-shadow); }
+.btn-primary:not(:disabled):hover { background: var(--action-primary-hover-bg); box-shadow: 0 12px 24px rgba(185, 77, 22, 0.34); transform: translateY(-1px); }
 .btn-secondary { color: #fff; background: var(--teal); }
 .btn-outline { color: var(--indigo); border-color: rgba(36, 28, 79, 0.28); }
 .btn-light { color: #fff; border-color: rgba(255, 255, 255, 0.52); }
@@ -299,8 +315,6 @@ input:disabled, select:disabled, textarea:disabled { background: #f5f2ec; cursor
 .hours-list strong { color: var(--ink); }
 .hours-list span { color: #51445b; }
 .visit-actions { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 12px; }
-.visit-overview .btn-primary { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); box-shadow: 0 10px 22px rgba(84, 32, 40, 0.24); }
-.visit-overview .btn-primary { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); box-shadow: 0 10px 22px rgba(84, 32, 40, 0.24); }
 .visit-overview .btn-outline { color: var(--maroon-dark); background: rgba(255, 255, 255, 0.48); border-color: rgba(84, 32, 40, 0.35); }
 footer { padding: 46px 0 28px; color: rgba(255, 255, 255, 0.72); background: var(--maroon-dark); }
 .visit-overview .btn-outline:hover { background: rgba(255, 255, 255, 0.8); }
@@ -348,7 +362,7 @@ footer p { font-size: 0.88rem; }
 @media (max-width: 640px) {
   .container { padding-right: 18px; padding-left: 18px; }
   section { padding: 50px 0; }
-  .page-hero { padding: 54px 0 48px; }
+  .page-hero { height: var(--hero-height); padding: 38px 0 34px; }
   .page-hero h1 { font-size: clamp(2rem, 11vw, 3rem); }
   .page-hero p { font-size: 1rem; }
   input, select, textarea { min-height: 48px; padding: 13px 14px; font-size: 1rem; }

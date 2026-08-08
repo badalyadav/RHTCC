@@ -14,8 +14,24 @@
 }
 
 ::view-transition-group(temple-hero) {
-  animation-duration: 720ms;
+  animation-duration: 900ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(temple-hero) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+::view-transition-new(temple-hero) {
+  animation: temple-hero-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes temple-hero-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .nav {
@@ -125,8 +141,9 @@
 .nav-links a:last-child {
   padding: 9px 16px;
   color: #fff;
-  background: var(--support-orange);
+  background: var(--action-primary-bg);
   border-radius: 4px;
+  box-shadow: var(--action-primary-shadow);
 }
 
 .nav-links a:last-child::after { display: none; }
@@ -134,7 +151,8 @@
 .nav-links a:last-child:hover,
 .nav-links a:last-child[aria-current='page'] {
   color: #fff;
-  background: var(--support-orange-dark);
+  background: var(--action-primary-hover-bg);
+  box-shadow: 0 10px 20px rgba(185, 77, 22, 0.34);
 }
 
 .nav-toggle {

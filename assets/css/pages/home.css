@@ -123,14 +123,20 @@ a { color: inherit; text-decoration: none; }
    Banner (wide hero image)
    ============================================================ */
 .banner {
+  height: var(--hero-height);
   padding: 0;
   background: transparent;
   line-height: 0;
 }
+.banner picture,
 .banner img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+.banner img {
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ============================================================
@@ -308,6 +314,7 @@ section { padding: 74px 0; }
   align-items: start;
 }
 .panel {
+  min-width: 0;
   background: #fff;
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
@@ -347,15 +354,15 @@ section { padding: 74px 0; }
 /* Daily ārtī card */
 .aarti {
   background: var(--surface-featured-gradient);
-  color: var(--maroon-dark);
+  color: #fff;
   border: none;
 }
-.aarti > h3 { color: var(--maroon-dark); }
-.aarti .panel-sub { color: #64271d; }
+.aarti > h3 { color: #fff; }
+.aarti .panel-sub { color: rgba(255,255,255,0.72); }
 .aarti-slot {
   display: flex; align-items: center; gap: 16px;
   padding: 20px 4px;
-  border-bottom: 1px solid rgba(84,32,40,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 .aarti-slot:last-child { border-bottom: none; }
 .aarti-slot .ic {
@@ -364,16 +371,16 @@ section { padding: 74px 0; }
   height: 42px;
   place-items: center;
   flex: none;
-  color: var(--maroon-dark);
-  background: rgba(255,255,255,0.26);
-  border: 1px solid rgba(84,32,40,0.2);
+  color: var(--marigold);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
   border-radius: 50%;
 }
 .aarti-slot .ic svg { width: 24px; height: 24px; stroke-width: 1.8; }
 .aarti-slot .lbl { font-family: 'Marcellus', serif; font-size: 1.12rem; }
-.aarti-slot .tm { margin-left: auto; color: var(--maroon-dark); font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
+.aarti-slot .tm { margin-left: auto; color: var(--marigold); font-weight: 600; font-size: 1.08rem; white-space: nowrap; }
 .aarti-note {
-  margin-top: 20px; font-size: 0.85rem; color: #64271d; text-align: center;
+  margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.72); text-align: center;
 }
 
 /* ============================================================
@@ -564,7 +571,8 @@ section { padding: 74px 0; }
   position: relative;
   padding: 64px 0;
   color: #fff;
-  background: linear-gradient(115deg, var(--support-orange-dark), var(--support-orange) 48%, #e77a32);
+  background: var(--surface-featured);
+  border-top: 5px solid var(--maroon);
 }
 .visit-support { padding: 0; }
 #visit, #support { scroll-margin-top: 86px; }
@@ -574,22 +582,22 @@ section { padding: 74px 0; }
   align-items: center;
   gap: clamp(36px, 7vw, 88px);
 }
-.support .eyebrow { color: #ffe7bd; }
+.support .eyebrow { color: #ffd98a; }
 .support h2 { margin-top: 9px; color: #fff; font-size: clamp(1.9rem, 4vw, 2.65rem); }
-.support-body { padding-left: clamp(0px, 4vw, 48px); }
-.support p { max-width: 680px; color: rgba(255, 255, 255, 0.9); }
+.support-body { padding-left: clamp(0px, 4vw, 48px); border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.support p { max-width: 680px; color: rgba(255, 255, 255, 0.88); }
 .support-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .support .btn-primary {
-  color: var(--maroon-dark);
-  background: var(--cream);
-  box-shadow: 0 10px 22px rgba(84, 32, 40, 0.2);
+  color: #fff;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+  box-shadow: 0 10px 22px rgba(84, 32, 40, 0.24);
 }
 .support .btn-ghost {
   color: #fff;
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.7);
+  background: var(--maroon);
+  border-color: var(--maroon-dark);
 }
-.support .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.support .btn-ghost:hover { background: var(--maroon-dark); }
 
 @media (max-width: 900px) {
   .support .support-inner { grid-template-columns: minmax(0, 1fr); }
@@ -691,7 +699,6 @@ section { padding: 74px 0; }
 .vi-row .ic {
   flex: none; width: 44px; height: 44px; border-radius: 12px;
   display: grid; place-items: center;
-.vi-row .ic {
   color: var(--maroon); background: rgba(255,255,255,0.72); border: 1px solid rgba(116,43,54,0.18);
 }
 .vi-row .ic svg { width: 21px; height: 21px; }
