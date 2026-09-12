@@ -17,17 +17,57 @@
     <header class="page-hero">
       <div class="container">
         <span class="kicker">Worship &amp; Celebration</span>
-        <h1>Upcoming Events, Daily Practice &amp; Weekly Programs</h1>
-        <p>Explore the festivals and community gatherings ahead, then find the temple's regular rhythm of worship.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#events">Upcoming Events</a><a class="btn btn-light" href="#schedule">View the Schedule</a></div>
+        <h1>One place for every sacred date and temple program</h1>
+        <p>Follow Hindu festivals and tithis from the Panchang, discover RHTCC celebrations, and see when a special program changes the regular weekly schedule.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#highlights">Upcoming Highlights</a><a class="btn btn-light" href="#calendar">Open Calendar</a></div>
       </div>
     </header>
 
-    <section class="upcoming-events" id="events">
+    <section class="upcoming-events" id="highlights">
       <div class="container">
-        <div class="section-head center"><span class="eyebrow">Coming Up</span><h2>Upcoming Events &amp; Highlights</h2><p>Explore upcoming festivals and special programs, with flyers and full event details when available.</p></div>
-        <div class="event-list" data-events-source="content/upcoming-events.md" data-events-layout="programs">
+        <div class="section-head center"><span class="eyebrow">Do not miss</span><h2>Upcoming temple highlights</h2><p>Promoted celebrations and special programs, with flyers, registration and full details whenever they are available.</p></div>
+        <div class="event-list" data-calendar-highlights="programs" data-event-limit="4">
           <div class="events-coming-soon"><h3>Coming soon</h3><p>Upcoming event details will be posted here.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar-section" id="calendar">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Plan with confidence</span>
+          <h2>Temple &amp; Panchang calendar</h2>
+          <p>Festival dates and temple programs appear together, while their source remains clear. Select any day to see its complete worship schedule.</p>
+        </div>
+        <div class="source-callout">
+          <span class="source-mark panchang-mark" aria-hidden="true"><i data-lucide="moon-star"></i></span>
+          <div><strong>Hindu dates reference Drik Panchang</strong><p>Use the authoritative Panchang for the full festival and tithi calendar, with location set to Redmond, Washington.</p></div>
+          <a class="btn btn-outline" href="https://www.drikpanchang.com/" target="_blank" rel="noopener">Open full Panchang</a>
+        </div>
+        <div class="calendar-experience" data-program-calendar>
+          <div class="calendar-panel">
+            <div class="calendar-toolbar">
+              <div class="calendar-navigation">
+                <button type="button" class="calendar-arrow" data-calendar-previous aria-label="Previous month">←</button>
+                <h3 data-calendar-month>Month</h3>
+                <button type="button" class="calendar-arrow" data-calendar-next aria-label="Next month">→</button>
+                <button type="button" class="calendar-today" data-calendar-today>Today</button>
+              </div>
+              <div class="calendar-filters" aria-label="Filter calendar">
+                <button type="button" class="is-active" data-calendar-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-calendar-filter="festival" aria-pressed="false">Festivals &amp; tithis</button>
+                <button type="button" data-calendar-filter="temple" aria-pressed="false">Temple events</button>
+              </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="calendar-grid" data-calendar-grid></div>
+            <div class="calendar-legend">
+              <span><i class="legend-dot festival-dot"></i>Panchang observance</span>
+              <span><i class="legend-dot temple-dot"></i>RHTCC event</span>
+              <span><i class="legend-ring"></i>Today</span>
+            </div>
+          </div>
+          <aside class="day-agenda" data-day-agenda aria-live="polite"></aside>
         </div>
       </div>
     </section>
@@ -35,41 +75,32 @@
     <section class="program-highlights" id="schedule">
       <div class="container">
         <div class="section-head center schedule-heading">
-          <span class="eyebrow">Today &amp; This Week</span>
-          <h2>Daily Ārtī &amp; Weekly Highlights</h2>
-          <p>Begin with the temple's regular rhythm of worship. All devotees are warmly welcome; please check announcements below for festival-day schedule changes.</p>
+          <span class="eyebrow">Our regular rhythm</span>
+          <h2>Daily Ārtī &amp; weekly programs</h2>
+          <p>These programs repeat each week. When a festival affects one of them, the selected-day calendar marks it as replaced, cancelled or awaiting confirmation.</p>
         </div>
         <div class="programs-grid">
           <article class="weekly-panel">
             <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div><h2>Weekly Highlights</h2><p>A different devotion for every day</p></div></div>
-            <div class="week-list">
-              <div class="week-row"><span class="day-name">Monday</span><span class="program-name">Rudra Abhiṣeka</span><time>7:00 PM</time></div>
-              <div class="week-row"><span class="day-name">Tuesday</span><span class="program-name">Sundara Kāṇḍa</span><time>6:00 PM</time></div>
-              <div class="week-row"><span class="day-name">Wednesday</span><span class="program-name">Śrī Gaṇeśa Pūjā</span><time>7:00 PM</time></div>
-              <div class="week-row"><span class="day-name">Thursday</span><span class="program-name">Viṣṇu Sahasranāma</span><time>7:00 PM</time></div>
-              <div class="week-row"><span class="day-name">Friday</span><span class="program-name">Lakṣmī Pūjā</span><time>7:00 PM</time></div>
-              <div class="week-row"><span class="day-name">Weekend</span><span class="program-name">Satsaṅga &amp; Meditation</span><time>6:00 PM</time></div>
-            </div>
+            <div class="week-list" data-weekly-programs="programs"></div>
+            <p class="weekly-note">Sundara Kāṇḍa is held every Tuesday. Select Saturday programs can be added to the calendar when announced.</p>
           </article>
           <aside class="daily-panel">
             <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="flame"></i></span><div><h2>Daily Ārtī</h2><p>Offered every day of the week</p></div></div>
-            <div class="aarti-time"><span class="aarti-icon" aria-hidden="true"><i data-lucide="sunrise"></i></span><span>Morning Ārtī</span><strong>11:30 AM</strong></div>
-            <div class="aarti-time"><span class="aarti-icon" aria-hidden="true"><i data-lucide="sunset"></i></span><span>Evening Ārtī</span><strong>7:30 PM</strong></div>
+            <div data-daily-programs="programs"></div>
             <p class="daily-note">Darśana is available daily during temple hours.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <section id="announcements"><div class="container grid-2"><div><div class="section-head"><span class="eyebrow">Announcements</span><h2>Flyers &amp; Updates</h2><p>Confirmed flyers and schedule updates will appear here as events approach.</p></div><div class="notice"><h3>Announcement archive coming soon</h3><p>The archived flyer collection is being reviewed before publication.</p></div></div><div><div class="section-head"><span class="eyebrow">Past Celebrations</span><h2>Gallery</h2><p>Festival, cultural-program and sevā albums will be organized here with appropriate photo permissions.</p></div><div class="notice"><h3>Curated gallery coming soon</h3><p>Images are being selected and grouped by event rather than placed in one unstructured feed.</p></div></div></div></section>
-
-    <div class="cta-band"><div class="container cta-inner"><div><h2>Joining a special program?</h2><p>Continue to the event-registration placeholder to see what information will be requested.</p></div><a class="btn btn-light" href="request.html#event-registration">Event Registration</a></div></div>
+    <div class="cta-band"><div class="container cta-inner"><div><h2>Planning to join a special program?</h2><p>Registration appears directly on an event when it is required. For all other questions, the temple team is happy to help.</p></div><a class="btn btn-light" href="contact.html?topic=general">Ask about a program</a></div></div>
   </main>
 
   <footer><div class="container"><div class="footer-grid"><div><h3>RHTCC</h3><p>A peaceful mandira for worship, learning and community in Redmond.</p></div><div><h4>Explore</h4><a href="temple.html">Temple</a><a href="programs-events.html">Programs &amp; Events</a></div><div><h4>Visit</h4><p>18210 Redmond Way, Suite 3<br />Redmond, WA 98052</p><a href="visit-support.html">Directions &amp; Contact</a></div><div><h4>Connect</h4><a href="puja-services.html">Pūjā Services</a><a href="contact.html?topic=general">Send an Inquiry</a></div></div><div class="copyright">© 2026 Redmond Hindu Temple &amp; Cultural Center · Registered 501(c)(3) nonprofit</div></div></footer>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="content/upcoming-events.generated.js"></script>
-  <script src="assets/js/pages/upcoming-events.js"></script>
+  <script src="content/program-calendar.js"></script>
+  <script src="assets/js/pages/program-calendar.js"></script>
 </body>
 </html>

@@ -448,6 +448,40 @@ section { padding: 74px 0; }
   padding: 8px 0 10px;
 }
 .cal .cal-d small { display: block; font-family: 'Poppins', sans-serif; font-size: 0.62rem; letter-spacing: 2px; color: var(--muted); }
+.event-date-badge {
+  width: 76px;
+  overflow: hidden;
+  text-align: center;
+  background: #fff;
+  border: 1px solid rgba(201, 150, 46, 0.25);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.event-date-badge span,
+.event-date-badge strong,
+.event-date-badge small { display: block; }
+.event-date-badge .event-month {
+  padding: 5px 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--saffron), var(--marigold));
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.event-date-badge .event-day {
+  padding: 8px 0 0;
+  color: var(--indigo);
+  font-family: 'Marcellus', serif;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.event-date-badge .event-year {
+  padding: 3px 0 9px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+}
 .home-event-copy .event-type {
   color: var(--teal);
   font-size: 0.67rem;
@@ -459,12 +493,25 @@ section { padding: 74px 0; }
 .home-event-copy h2 { margin: 5px 0 9px; color: var(--indigo); font-size: 1.35rem; }
 .featured-home-event .home-event-copy h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
 .home-event-copy p { color: var(--muted); font-size: 0.92rem; }
-.home-event-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
+.home-event-actions,
+.event-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
+.home-event-copy .event-venue {
+  margin-top: 9px;
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .event-card .elink {
   font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
   color: var(--saffron);
 }
-.event-card .calendar-link {
+.event-card .text-link {
+  color: var(--saffron);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.event-card .calendar-link,
+.event-card .calendar-add {
   color: var(--teal);
   font-size: 0.82rem;
   font-weight: 600;

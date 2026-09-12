@@ -39,6 +39,21 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/`.
 
+In VS Code, open **Run and Debug**, select **Run website**, and press **F5**.
+This starts the same Python static server and opens the site in Chrome with
+browser debugging enabled.
+
+To preview the site on a phone connected to the same Wi-Fi network, keep the
+VS Code debug session running and browse to `http://<computer-ip>:8000/`.
+Find the computer's Wi-Fi address with:
+
+```powershell
+(Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias "Wi-Fi").IPAddress
+```
+
+Windows may prompt for firewall access the first time the server runs. Allow
+Python on private networks so other devices on the local network can connect.
+
 ### Update upcoming events
 
 Edit `content/upcoming-events.md`, then update the fallback used when the site
