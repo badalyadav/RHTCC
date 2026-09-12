@@ -14,6 +14,7 @@
 
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/pages/home.css" />
+  <link rel="stylesheet" href="assets/css/components/temple-banner.css" />
   <link rel="stylesheet" href="assets/css/navbar.css" />
 </head>
 <body id="top">
@@ -37,12 +38,15 @@
   </header>
 
   <!-- ============ BANNER ============ -->
-  <section class="banner" aria-label="Welcome to Redmond Hindu Temple and Culture Center">
+  <section class="banner" aria-label="Welcome to Redmond Hindu Temple and Culture Center" data-temple-banner>
     <picture>
       <source srcset="assets/images/brand/temple-hero-desktop-1920x600.avif" type="image/avif" />
       <source srcset="assets/images/brand/temple-hero-desktop-1920x600.webp" type="image/webp" />
       <img src="assets/images/brand/stage-full-decorated.png" width="1920" height="600" alt="Decorated deity stage at Redmond Hindu Temple and Culture Center" loading="eager" fetchpriority="high" />
     </picture>
+    <button class="banner-motion-toggle" type="button" aria-label="Pause temple image animation" aria-pressed="false" data-banner-motion-toggle>
+      <span class="banner-motion-icon" aria-hidden="true"></span>
+    </button>
   </section>
 
   <main>
@@ -245,8 +249,9 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script async data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/components/temple-banner.js"></script>
   <script src="content/program-calendar.js"></script>
   <script src="assets/js/pages/program-calendar.js"></script>
 </body>

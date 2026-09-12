@@ -1,9 +1,11 @@
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
+const lucideScript = document.querySelector('[data-lucide-script]');
 
-if (window.lucide) {
-  window.lucide.createIcons();
-}
+const renderIcons = () => window.lucide?.createIcons();
+
+if (window.lucide) renderIcons();
+else lucideScript?.addEventListener('load', renderIcons, { once: true });
 
 if (navToggle && navLinks) {
   const closeMenu = ({ restoreFocus = false } = {}) => {
