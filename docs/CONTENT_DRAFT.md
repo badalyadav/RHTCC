@@ -17,14 +17,14 @@ Reviewed sources:
 
 ## Recommended Website Structure
 
-Implementation status: The five primary destinations below are now implemented. `request.html` is a contextual utility page for Pūjā requests, event registration, general contact, volunteer interest and donation inquiries; it is intentionally excluded from the primary navigation.
+Implementation status: The five primary destinations below are now implemented. `pages/request.html` is a contextual utility page for Pūjā requests, event registration, general contact, volunteer interest and donation inquiries; it is intentionally excluded from the primary navigation.
 
 - `index.html` — concise homepage with five ordered content sections
-- `temple.html` — mission, values, deities, priests, leadership and volunteers
-- `programs-events.html` — daily and weekly schedule, upcoming events, announcements and gallery
-- `puja-services.html` — detailed service categories and request process
-- `visit-support.html` — visit information, contact, donations, sponsorship and volunteering
-- `request.html` — coming-soon forms with context-specific headings and disabled placeholders
+- `pages/temple.html` — mission, values, deities, priests, leadership and volunteers
+- `pages/programs-events.html` — “What’s On” hub for highlights, calendar, and daily and weekly programs
+- `pages/puja-services.html` — detailed service categories and request process
+- `pages/visit-support.html` — visit information, contact, donations, sponsorship and volunteering
+- `pages/request.html` — coming-soon forms with context-specific headings and disabled placeholders
 - `events/sravan-mela/index.html` — major-event detail page connected to the shared navigation and registration flow
 
 ### Main navigation
@@ -35,7 +35,7 @@ Implementation status: The five primary destinations below are now implemented. 
   - Mission and Values
   - Deities
   - Priests and Leadership
-- Programs and Events
+- What’s On
   - Daily and Weekly Programs
   - Upcoming Events
   - Flyers and Announcements

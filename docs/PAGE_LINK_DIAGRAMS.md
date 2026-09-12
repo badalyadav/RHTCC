@@ -209,7 +209,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     events["🎟️ Events / festivals / programs / classes"] --> registration["📝 registration.html"]
-    general["💬 Questions / feedback"] --> contact["📝 contact.html"]
+    general["💬 Questions / feedback"] --> contact["📝 pages/contact.html"]
     puja["🪔 Puja / priest requests"] --> contact
     volunteer["🙋 Volunteer interest"] --> contact
     sponsor["🤝 Sponsorship"] --> contact

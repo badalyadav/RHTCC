@@ -8,7 +8,7 @@ See [PAGE_LINK_FLOWS.md](PAGE_LINK_FLOWS.md) for every current page link and but
 flowchart TD
     home["Home"]
     home --> temple["Temple"]
-    home --> programs["Programs & Events"]
+    home --> programs["What’s On"]
     home --> puja["Puja Services"]
     home --> visit["Visit"]
     home --> support["Support Us"]
@@ -27,7 +27,7 @@ flowchart TD
     support --> payment["Donation Providers"]
 ```
 
-The logo returns to Home. Every page uses the same primary navigation: Temple, Programs & Events, Puja Services, Visit, and Support Us.
+The logo returns to Home. Every page uses the same primary navigation: Temple, What’s On, Puja Services, Visit, and Support Us.
 
 ## Form Categories
 
@@ -45,7 +45,7 @@ Pass context when possible, for example: `registration.html?event=sravan-mela`.
 
 ### Contact / Query Page
 
-Implemented destination: `contact.html`
+Implemented destination: `pages/contact.html`
 
 Use for:
 
@@ -63,7 +63,7 @@ Supported URL context:
 - `priest`: `santosh-tripathy` or `manojdutt-tripathy`
 - `event`: event context added to the message
 
-Examples: `contact.html?topic=volunteer` and `contact.html?topic=puja&subject=Griha%20Pravesham`.
+Examples: `pages/contact.html?topic=volunteer` and `pages/contact.html?topic=puja&subject=Griha%20Pravesham`.
 
 Phone and email remain fallback options. They should not replace the main form link.
 
@@ -72,20 +72,20 @@ Phone and email remain fallback options. They should not replace the main form l
 | Page | Status | Required action |
 | --- | --- | --- |
 | `index.html` | Updated | Requests now route to Contact |
-| `temple.html` | Updated | Puja and volunteer requests now route to Contact |
-| `programs-events.html` | Existing | Route every registration to Registration with event context |
-| `puja-services.html` | Updated | Puja and priest queries now route to Contact |
-| `visit-support.html` | Updated | General and puja requests now route to Contact |
-| `donate.html` | Updated | Donation, matching, and sponsorship queries now route to Contact |
+| `pages/temple.html` | Updated | Puja and volunteer requests now route to Contact |
+| `pages/programs-events.html` | Existing | What’s On page with highlights, calendar, and regular programs |
+| `pages/puja-services.html` | Updated | Puja and priest queries now route to Contact |
+| `pages/visit-support.html` | Updated | General and puja requests now route to Contact |
+| `pages/donate.html` | Updated | Donation, matching, and sponsorship queries now route to Contact |
 | `events/sravan-mela/index.html` | Partially updated | Sponsorship and volunteer links use Contact; registration remains temporary |
-| `request.html` | Temporary | Retain for event registration until Registration is built |
+| `pages/request.html` | Temporary | Retain for event registration until Registration is built |
 | `registration.html` | Planned | Create one shared registration page |
-| `contact.html` | Implemented | Shared categorized contact/query form |
+| `pages/contact.html` | Implemented | Shared categorized contact/query form |
 
 ## Rules
 
 1. All registrations go to `registration.html`.
-2. All questions, requests, volunteer interest, and support inquiries go to `contact.html`.
+2. All questions, requests, volunteer interest, and support inquiries go to `pages/contact.html`.
 3. Event detail pages pass the event name to Registration.
 4. Content pages explain; the two form pages collect information.
 5. Standardize the header and footer links across every page.

@@ -31,6 +31,7 @@ window.templeCalendarData = {
       category: 'temple',
       typeLabel: 'Featured Community Celebration',
       source: 'temple',
+      icon: 'users-round',
       featured: true,
       image: 'events/sravan-mela/images/banner/01-pray-together.png',
       imageAlt: 'Śrāvaṇa Melā — Pray Together. Celebrate Together.',
@@ -46,10 +47,11 @@ window.templeCalendarData = {
       category: 'festival',
       typeLabel: 'Hindu Festival',
       source: 'panchang',
+      icon: 'music-2',
       featured: true,
       description: 'Bhajanas, worship and prasāda celebrating the birth of Bhagavān Kṛṣṇa.',
       venue: 'Main Mandir',
-      registrationUrl: 'request.html#event-registration',
+      registrationUrl: 'pages/request.html#event-registration',
       scheduleChanges: [
         {
           programId: 'friday-lakshmi',
@@ -65,6 +67,7 @@ window.templeCalendarData = {
       category: 'festival',
       typeLabel: 'Hindu Festival',
       source: 'panchang',
+      icon: 'flower-2',
       description: 'Pūjā, Ārtī and a joyful community observance welcoming Śrī Gaṇeśa.',
       venue: 'Main Mandir',
     },

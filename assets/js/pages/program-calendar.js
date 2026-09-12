@@ -1,6 +1,7 @@
 (() => {
   const data = window.templeCalendarData;
   if (!data) return;
+  const siteRootUrl = new URL('../../../', document.currentScript.src);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -43,7 +44,7 @@
 
   const appendLink = (parent, label, href, className = 'text-link') => {
     const link = createElement('a', className, label);
-    link.href = href;
+    link.href = /^(?:[a-z]+:|#)/i.test(href) ? href : new URL(href, siteRootUrl).href;
     if (/^https?:/.test(href)) {
       link.target = '_blank';
       link.rel = 'noopener';
@@ -60,6 +61,15 @@
     if (event.websiteUrl) appendLink(actions, 'Event website', event.websiteUrl);
     appendLink(actions, 'Add to calendar', eventCalendarUrl(event), 'text-link calendar-add');
     parent.append(actions);
+  };
+
+  const renderEventIcon = (event) => {
+    const icon = createElement('span', `event-source-icon source-icon-${event.source}`);
+    icon.setAttribute('aria-hidden', 'true');
+    const graphic = createElement('i');
+    graphic.dataset.lucide = event.icon || (event.source === 'panchang' ? 'moon-star' : 'bell');
+    icon.append(graphic);
+    return icon;
   };
 
   const upcomingEvents = () => data.events
@@ -84,7 +94,7 @@
 
     if (event.image) {
       const image = createElement('img', layout === 'home' ? 'home-event-image' : 'event-image');
-      image.src = event.image;
+      image.src = new URL(event.image, siteRootUrl).href;
       image.alt = event.imageAlt || event.title;
       image.loading = 'lazy';
       card.append(image);
@@ -93,10 +103,12 @@
     const body = createElement('div', layout === 'home' ? 'home-event-body' : 'event-body');
     body.append(renderDateBadge(event));
     const copy = createElement('div', layout === 'home' ? 'home-event-copy' : 'event-copy');
-    copy.append(
+    const label = createElement('div', 'event-label');
+    label.append(
+      renderEventIcon(event),
       createElement('span', `event-type source-${event.source}`, event.typeLabel),
-      createElement(layout === 'home' ? 'h2' : 'h3', '', event.title),
     );
+    copy.append(label, createElement(layout === 'home' ? 'h2' : 'h3', '', event.title));
     if (layout !== 'home' || event.featured) copy.append(createElement('p', '', event.description));
     if (event.venue) copy.append(createElement('p', 'event-venue', event.venue));
     appendEventActions(copy, event, layout === 'home');
@@ -173,10 +185,12 @@
   const renderAgendaEvent = (event) => {
     const item = createElement('article', `agenda-event source-border-${event.source}`);
     const heading = createElement('div', 'agenda-item-heading');
-    heading.append(
+    const label = createElement('div', 'event-label');
+    label.append(
+      renderEventIcon(event),
       createElement('span', `event-type source-${event.source}`, event.typeLabel),
-      createElement('h4', '', event.title),
     );
+    heading.append(label, createElement('h4', '', event.title));
     item.append(heading, createElement('p', '', event.description));
     const meta = createElement('p', 'agenda-meta', event.venue || data.temple.venue);
     item.append(meta);
@@ -222,6 +236,7 @@
     weeklyPrograms.forEach((program) => items.append(renderAgendaProgram(program, eventsOnDate, 'Weekly program')));
     data.dailyPrograms.forEach((program) => items.append(renderAgendaProgram(program, eventsOnDate, 'Daily worship')));
     agenda.replaceChildren(heading, items);
+    if (window.lucide) window.lucide.createIcons();
   };
 
   const renderCalendar = () => {

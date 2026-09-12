@@ -15,12 +15,14 @@ assets/
   js/                   Shared and page-specific scripts
 docs/                    Content drafts and internal documentation
 events/                  Standalone event pages
+pages/                   Primary site pages
+tools/                   Local maintenance scripts and design utilities
 index.html               Home page
-*.html                   Primary site pages
 ```
 
 Shared styles and scripts belong directly under `assets/css` and `assets/js`.
-Page-specific files belong in the corresponding `pages` subfolder. Published
+Public pages other than the home page belong under `pages/`. Page-specific
+styles and scripts belong in the corresponding `assets` subfolder. Published
 images should be grouped by purpose; unfinished source media stays in
 `assets/images/drafts` until it is ready for use.
 
