@@ -1,1 +1,1 @@
-assets/flyers/gallary/*.png filter=lfs diff=lfs merge=lfs -text
+assets/flyers/gallary/originals/*.png filter=lfs diff=lfs merge=lfs -text
