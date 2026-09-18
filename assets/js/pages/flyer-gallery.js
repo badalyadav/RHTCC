@@ -46,6 +46,56 @@ const flyerEvents = [
       { file: "2026-09-26-shri-sundarkand-path-sandalwood-balanced.webp", name: "Sandalwood", style: "Balanced layout" },
     ],
   },
+  {
+    id: "shraddha-pitru-paksha-2026-09-26",
+    name: "Shraddha Pitru Paksha",
+    date: "Saturday, September 26, 2026",
+    flyers: [
+      { file: "2026-09-26-shraddha-pitru-paksha-evening-aarti-hero-top.webp", name: "Evening Aarti", style: "Hero top layout" },
+      { file: "2026-09-26-shraddha-pitru-paksha-lotus-rose-schedule-first.webp", name: "Lotus Rose", style: "Schedule first layout" },
+      { file: "2026-09-26-shraddha-pitru-paksha-maroon-gold-balanced.webp", name: "Temple Maroon", style: "Balanced layout" },
+      { file: "2026-09-26-shraddha-pitru-paksha-saffron-sunrise-centered.webp", name: "Saffron Sunrise", style: "Centered layout" },
+      { file: "2026-09-26-shraddha-pitru-paksha-sandalwood-hero-left.webp", name: "Sandalwood", style: "Hero left layout" },
+      { file: "2026-09-26-shraddha-pitru-paksha-temple-jade-balanced.webp", name: "Temple Jade", style: "Balanced layout" },
+    ],
+  },
+  {
+    id: "shri-chaitra-navratri-mahotsav-2026-10-11",
+    name: "Shri Chaitra Navratri Mahotsav",
+    date: "Sunday, October 11, 2026",
+    flyers: [
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-evening-aarti-hero-top.webp", name: "Evening Aarti", style: "Hero top layout" },
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-kumkum-marigold-balanced.webp", name: "Kumkum Marigold", style: "Balanced layout" },
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-peacock-jewel-schedule-first.webp", name: "Peacock Jewel", style: "Schedule first layout" },
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-saffron-sunrise-hero-left.webp", name: "Saffron Sunrise", style: "Hero left layout" },
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-sandalwood-centered.webp", name: "Sandalwood", style: "Centered layout" },
+      { file: "2026-10-11-shri-chaitra-navratri-mahotsav-temple-jade-hero-left.webp", name: "Temple Jade", style: "Hero left layout" },
+    ],
+  },
+  {
+    id: "vijayadashami-dussehra-2026-10-20",
+    name: "Vijayadashami (Dussehra)",
+    date: "Tuesday, October 20, 2026",
+    flyers: [
+      { file: "2026-10-20-vijayadashami-dussehra-kumkum-marigold-schedule-first.webp", name: "Kumkum Marigold", style: "Schedule first layout" },
+      { file: "2026-10-20-vijayadashami-dussehra-lotus-rose-hero-top.webp", name: "Lotus Rose", style: "Hero top layout" },
+      { file: "2026-10-20-vijayadashami-dussehra-peacock-jewel-schedule-first.webp", name: "Peacock Jewel", style: "Schedule first layout" },
+      { file: "2026-10-20-vijayadashami-dussehra-saffron-sunrise-centered.webp", name: "Saffron Sunrise", style: "Centered layout" },
+      { file: "2026-10-20-vijayadashami-dussehra-sandalwood-hero-left.webp", name: "Sandalwood", style: "Hero left layout" },
+      { file: "2026-10-20-vijayadashami-dussehra-temple-jade-balanced.webp", name: "Temple Jade", style: "Balanced layout" },
+    ],
+  },
+  {
+    id: "karwa-chauth-vrat-samuhik-puja-2026-10-29",
+    name: "Karwa Chauth Vrat & Samuhik Puja",
+    date: "Thursday, October 29, 2026",
+    flyers: [
+      { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
+      { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-lotus-rose-schedule-first.webp", name: "Lotus Rose", style: "Schedule first layout" },
+      { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-sandalwood-balanced.webp", name: "Sandalwood", style: "Balanced layout" },
+      { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-temple-jade-hero-top.webp", name: "Temple Jade", style: "Hero top layout" },
+    ],
+  },
 ];
 
 const gallery = document.querySelector("[data-flyer-gallery]");
