@@ -42,10 +42,7 @@ body {
 .gallery-brand img {
   width: 52px;
   height: 52px;
-  padding: 3px;
   object-fit: contain;
-  background: #fff8e9;
-  border-radius: 50%;
 }
 
 .gallery-brand span,
