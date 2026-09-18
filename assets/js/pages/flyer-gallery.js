@@ -91,6 +91,7 @@ const flyerEvents = [
     date: "Thursday, October 29, 2026",
     flyers: [
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
+      { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-lotus-rose-hero-left.webp", name: "Lotus Rose", style: "Hero left layout" },
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-lotus-rose-schedule-first.webp", name: "Lotus Rose", style: "Schedule first layout" },
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-sandalwood-balanced.webp", name: "Sandalwood", style: "Balanced layout" },
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-temple-jade-hero-top.webp", name: "Temple Jade", style: "Hero top layout" },
