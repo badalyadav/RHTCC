@@ -81,6 +81,9 @@ before each annual update.
 
 ### Update the flyer gallery
 
+Review and select flyer artwork in the
+[RHTCC Flyer Gallery](https://badalyadav.github.io/RHTCC/admins/flyer-gallery/).
+
 The flyer directories have separate purposes:
 
 - `assets/flyers/` contains the flyers currently selected for use on the site.
