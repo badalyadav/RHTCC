@@ -1,4 +1,4 @@
-const FLYER_ROOT = "../../assets/flyers/gallary/";
+const FLYER_ROOT = "../../assets/flyers/gallary-webp/";
 const STORAGE_KEY = "rhtcc-admin-flyer-selections";
 
 const flyerEvents = [
@@ -40,6 +40,10 @@ const flyerEvents = [
       { file: "2026-09-26-sundarkand-path-peacock-jewel-balanced.webp", name: "Peacock Jewel", style: "Balanced layout" },
       { file: "2026-09-26-sundarkand-path-sandalwood-hero-left.webp", name: "Sandalwood", style: "Hero left layout" },
       { file: "2026-09-26-sundarkand-path-sandalwood-hero-left (1).webp", name: "Sandalwood", style: "Hero left layout · alternate copy" },
+      { file: "2026-09-26-shri-sundarkand-path-lotus-rose-hero-top.webp", name: "Lotus Rose", style: "Hero top layout" },
+      { file: "2026-09-26-shri-sundarkand-path-maroon-gold-hero-left.webp", name: "Temple Maroon", style: "Hero left layout" },
+      { file: "2026-09-26-shri-sundarkand-path-peacock-jewel-hero-left.webp", name: "Peacock Jewel", style: "Hero left layout" },
+      { file: "2026-09-26-shri-sundarkand-path-sandalwood-balanced.webp", name: "Sandalwood", style: "Balanced layout" },
     ],
   },
 ];

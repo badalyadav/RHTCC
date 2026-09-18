@@ -11,6 +11,7 @@ https://badalyadav.github.io/RHTCC/
 ```text
 assets/
   css/                  Shared and page-specific styles
+  flyers/               Selected flyers, gallery originals and generated WebP copies
   images/               Published images and isolated draft media
   js/                   Shared and page-specific scripts
 docs/                    Content drafts and internal documentation
@@ -77,6 +78,29 @@ years and keeps the calendar available on GitHub Pages and when the site is
 opened directly from the file system. The observances were transcribed from
 the Drik Panchang Hindu calendar for Redmond, Washington and should be reviewed
 before each annual update.
+
+### Update the flyer gallery
+
+The flyer directories have separate purposes:
+
+- `assets/flyers/` contains the flyers currently selected for use on the site.
+- `assets/flyers/gallary-originals/` contains full-resolution gallery sources
+  managed by Git LFS.
+- `assets/flyers/gallary-webp/` contains generated, lightweight gallery images
+  that GitHub Pages can serve directly.
+
+After adding or replacing a PNG or JPEG in `gallary-originals`, generate the
+corresponding WebP files:
+
+```powershell
+python .\tools\sync-flyer-gallery.py
+```
+
+The script requires Pillow (`python -m pip install Pillow`). It preserves each
+source image's dimensions, skips current outputs, creates changed or missing
+WebP files, and removes stale WebP files that no longer have a source. Use
+`--force` to regenerate every output. Add new generated filenames and their
+display labels to `assets/js/pages/flyer-gallery.js`.
 
 ## Deployment
 
