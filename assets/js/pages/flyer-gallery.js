@@ -1,11 +1,67 @@
 const FLYER_ROOT = "../../assets/flyers/gallary-webp/";
 const STORAGE_KEY = "rhtcc-admin-flyer-selections";
 
-const flyerEvents = [
+const flyerCategories = [
+  {
+    id: "recurring",
+    name: "Recurring & On Request",
+    description: "Weekly programs and services available by arrangement.",
+  },
+  {
+    id: "dated",
+    name: "Dated Events",
+    description: "Flyers for programs scheduled on a specific date.",
+  },
+];
+
+const flyerGroups = [
+  {
+    id: "rudrak-abhishekam-every-monday",
+    category: "recurring",
+    name: "Rudrak Abhishekam",
+    schedule: "Every Monday",
+    flyers: [
+      { file: "every-monday-rudrak-abhishekam-evening-aarti-hero-top.webp", name: "Evening Aarti", style: "Hero top layout" },
+      { file: "every-monday-rudrak-abhishekam-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
+      { file: "every-monday-rudrak-abhishekam-lotus-rose-balanced.webp", name: "Lotus Rose", style: "Balanced layout" },
+      { file: "every-monday-rudrak-abhishekam-peacock-jewel-centered.webp", name: "Peacock Jewel", style: "Centered layout" },
+      { file: "every-monday-rudrak-abhishekam-saffron-sunrise-hero-top.webp", name: "Saffron Sunrise", style: "Hero top layout" },
+      { file: "every-monday-rudrak-abhishekam-sandalwood-schedule-first.webp", name: "Sandalwood", style: "Schedule first layout" },
+    ],
+  },
+  {
+    id: "shri-sundarkand-path-every-tuesday",
+    category: "recurring",
+    name: "Shri Sundarkand Path",
+    schedule: "Every Tuesday",
+    flyers: [
+      { file: "every-tuesday-shri-sundarkand-path-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
+      { file: "every-tuesday-shri-sundarkand-path-lotus-rose-balanced.webp", name: "Lotus Rose", style: "Balanced layout" },
+      { file: "every-tuesday-shri-sundarkand-path-peacock-jewel-schedule-first.webp", name: "Peacock Jewel", style: "Schedule first layout" },
+      { file: "every-tuesday-shri-sundarkand-path-saffron-sunrise-centered.webp", name: "Saffron Sunrise", style: "Centered layout" },
+      { file: "every-tuesday-shri-sundarkand-path-sandalwood-schedule-first.webp", name: "Sandalwood", style: "Schedule first layout" },
+      { file: "every-tuesday-shri-sundarkand-path-temple-jade-hero-top.webp", name: "Temple Jade", style: "Hero top layout" },
+    ],
+  },
+  {
+    id: "satnarayan-katha-upon-request",
+    category: "recurring",
+    name: "Satnarayan Katha",
+    schedule: "Available upon request",
+    flyers: [
+      { file: "upon-request-satnarayan-katha-evening-aarti-schedule-first.webp", name: "Evening Aarti", style: "Schedule first layout" },
+      { file: "upon-request-satnarayan-katha-kumkum-marigold-hero-top.webp", name: "Kumkum Marigold", style: "Hero top layout" },
+      { file: "upon-request-satnarayan-katha-peacock-jewel-hero-left.webp", name: "Peacock Jewel", style: "Hero left layout" },
+      { file: "upon-request-satnarayan-katha-saffron-sunrise-centered.webp", name: "Saffron Sunrise", style: "Centered layout" },
+      { file: "upon-request-satnarayan-katha-sandalwood-balanced.webp", name: "Sandalwood", style: "Balanced layout" },
+      { file: "upon-request-satnarayan-katha-temple-jade-centered.webp", name: "Temple Jade", style: "Centered layout" },
+    ],
+  },
   {
     id: "ganpati-visarjan-2026-09-25",
+    category: "dated",
     name: "Ganpati Visarjan",
-    date: "Friday, September 25, 2026",
+    schedule: "Friday, September 25, 2026",
     flyers: [
       { file: "2026-09-25-ganpati-visarjan-kumkum-marigold-balanced.webp", name: "Kumkum Marigold", style: "Balanced layout" },
       { file: "2026-09-25-ganpati-visarjan-maroon-gold-hero-top.webp", name: "Temple Maroon", style: "Hero top layout" },
@@ -20,8 +76,9 @@ const flyerEvents = [
   },
   {
     id: "sat-narayan-katha-2026-09-26",
+    category: "dated",
     name: "Sat-Narayan Katha",
-    date: "Saturday, September 26, 2026",
+    schedule: "Saturday, September 26, 2026",
     flyers: [
       { file: "2026-09-26-sat-narayan-katha-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
       { file: "2026-09-26-sat-narayan-katha-maroon-gold-hero-top.webp", name: "Temple Maroon", style: "Hero top layout" },
@@ -31,8 +88,9 @@ const flyerEvents = [
   },
   {
     id: "sundarkand-path-2026-09-26",
+    category: "dated",
     name: "Sundarkand Path",
-    date: "Saturday, September 26, 2026",
+    schedule: "Saturday, September 26, 2026",
     flyers: [
       { file: "2026-09-26-sundarkand-path-lotus-rose-schedule-first.webp", name: "Lotus Rose", style: "Schedule first layout" },
       { file: "2026-09-26-sundarkand-path-maroon-gold-schedule-first.webp", name: "Temple Maroon", style: "Schedule first layout" },
@@ -48,8 +106,9 @@ const flyerEvents = [
   },
   {
     id: "shraddha-pitru-paksha-2026-09-26",
+    category: "dated",
     name: "Shraddha Pitru Paksha",
-    date: "Saturday, September 26, 2026",
+    schedule: "Saturday, September 26, 2026",
     flyers: [
       { file: "2026-09-26-shraddha-pitru-paksha-evening-aarti-hero-top.webp", name: "Evening Aarti", style: "Hero top layout" },
       { file: "2026-09-26-shraddha-pitru-paksha-lotus-rose-schedule-first.webp", name: "Lotus Rose", style: "Schedule first layout" },
@@ -61,8 +120,9 @@ const flyerEvents = [
   },
   {
     id: "shri-chaitra-navratri-mahotsav-2026-10-11",
+    category: "dated",
     name: "Shri Chaitra Navratri Mahotsav",
-    date: "Sunday, October 11, 2026",
+    schedule: "Sunday, October 11, 2026",
     flyers: [
       { file: "2026-10-11-shri-chaitra-navratri-mahotsav-evening-aarti-hero-top.webp", name: "Evening Aarti", style: "Hero top layout" },
       { file: "2026-10-11-shri-chaitra-navratri-mahotsav-kumkum-marigold-balanced.webp", name: "Kumkum Marigold", style: "Balanced layout" },
@@ -74,8 +134,9 @@ const flyerEvents = [
   },
   {
     id: "vijayadashami-dussehra-2026-10-20",
+    category: "dated",
     name: "Vijayadashami (Dussehra)",
-    date: "Tuesday, October 20, 2026",
+    schedule: "Tuesday, October 20, 2026",
     flyers: [
       { file: "2026-10-20-vijayadashami-dussehra-kumkum-marigold-schedule-first.webp", name: "Kumkum Marigold", style: "Schedule first layout" },
       { file: "2026-10-20-vijayadashami-dussehra-lotus-rose-hero-top.webp", name: "Lotus Rose", style: "Hero top layout" },
@@ -87,8 +148,9 @@ const flyerEvents = [
   },
   {
     id: "karwa-chauth-vrat-samuhik-puja-2026-10-29",
+    category: "dated",
     name: "Karwa Chauth Vrat & Samuhik Puja",
-    date: "Thursday, October 29, 2026",
+    schedule: "Thursday, October 29, 2026",
     flyers: [
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-kumkum-marigold-hero-left.webp", name: "Kumkum Marigold", style: "Hero left layout" },
       { file: "2026-10-29-karwa-chauth-vrat-samuhik-puja-lotus-rose-hero-left.webp", name: "Lotus Rose", style: "Hero left layout" },
@@ -127,47 +189,64 @@ function imageUrl(file) {
 }
 
 function renderGallery() {
-  const flyerCount = flyerEvents.reduce((total, event) => total + event.flyers.length, 0);
-  document.querySelector("[data-event-count]").textContent = flyerEvents.length;
+  const flyerCount = flyerGroups.reduce((total, group) => total + group.flyers.length, 0);
+  document.querySelector("[data-group-count]").textContent = flyerGroups.length;
   document.querySelector("[data-flyer-count]").textContent = flyerCount;
 
-  navigation.replaceChildren(...flyerEvents.map((event) => {
+  navigation.replaceChildren(...flyerGroups.map((group) => {
     const link = document.createElement("a");
-    link.href = `#${event.id}`;
-    link.textContent = event.name;
+    link.href = `#${group.id}`;
+    link.textContent = group.name;
     return link;
   }));
 
-  gallery.replaceChildren(...flyerEvents.map(renderEvent));
+  gallery.replaceChildren(...flyerCategories.map(renderCategory));
 }
 
-function renderEvent(event) {
+function renderCategory(category) {
+  const section = document.createElement("section");
+  section.className = "flyer-category";
+  section.setAttribute("aria-labelledby", `category-${category.id}`);
+
+  const heading = document.createElement("div");
+  heading.className = "category-heading";
+  heading.innerHTML = `
+    <h2 id="category-${category.id}">${category.name}</h2>
+    <p>${category.description}</p>
+  `;
+
+  const groups = flyerGroups.filter((group) => group.category === category.id);
+  section.append(heading, ...groups.map(renderGroup));
+  return section;
+}
+
+function renderGroup(group) {
   const section = document.createElement("section");
   section.className = "flyer-event";
-  section.id = event.id;
-  section.dataset.eventId = event.id;
+  section.id = group.id;
+  section.dataset.groupId = group.id;
 
   const heading = document.createElement("div");
   heading.className = "event-heading";
   heading.innerHTML = `
     <div>
-      <span class="event-date">${event.date}</span>
-      <h2>${event.name}</h2>
+      <span class="event-date">${group.schedule}</span>
+      <h3>${group.name}</h3>
     </div>
-    <span class="event-count">${event.flyers.length} ${event.flyers.length === 1 ? "flyer" : "flyers"}</span>
+    <span class="event-count">${group.flyers.length} ${group.flyers.length === 1 ? "flyer" : "flyers"}</span>
   `;
 
   const row = document.createElement("div");
   row.className = "flyer-row";
-  row.replaceChildren(...event.flyers.map((flyer, index) => renderFlyer(event, flyer, index)));
+  row.replaceChildren(...group.flyers.map((flyer, index) => renderFlyer(group, flyer, index)));
   section.append(heading, row);
   return section;
 }
 
-function renderFlyer(event, flyer, index) {
+function renderFlyer(group, flyer, index) {
   const card = document.createElement("article");
-  const flyerId = `${event.id}:${flyer.file}`;
-  const selected = selections[event.id] === flyer.file;
+  const flyerId = `${group.id}:${flyer.file}`;
+  const selected = selections[group.id] === flyer.file;
   card.className = `flyer-card${selected ? " selected" : ""}`;
   card.dataset.flyerFile = flyer.file;
 
@@ -178,11 +257,11 @@ function renderFlyer(event, flyer, index) {
 
   const image = document.createElement("img");
   image.src = imageUrl(flyer.file);
-  image.alt = `${event.name} flyer: ${flyer.name}, ${flyer.style}`;
+  image.alt = `${group.name} flyer: ${flyer.name}, ${flyer.style}`;
   image.loading = index < 4 ? "eager" : "lazy";
   image.decoding = "async";
   preview.append(image);
-  preview.addEventListener("click", () => openPreview(event, flyer));
+  preview.addEventListener("click", () => openPreview(group, flyer));
 
   const badge = document.createElement("span");
   badge.className = "selected-badge";
@@ -191,7 +270,7 @@ function renderFlyer(event, flyer, index) {
   const details = document.createElement("div");
   details.className = "flyer-details";
 
-  const title = document.createElement("h3");
+  const title = document.createElement("h4");
   title.textContent = flyer.name;
   const style = document.createElement("p");
   style.textContent = flyer.style;
@@ -200,38 +279,38 @@ function renderFlyer(event, flyer, index) {
   choose.className = "choose-flyer";
   choose.type = "button";
   choose.dataset.flyerId = flyerId;
-  choose.textContent = selected ? "Selected for this event" : "Choose this flyer";
-  choose.addEventListener("click", () => selectFlyer(event, flyer));
+  choose.textContent = selected ? "Selected for this group" : "Choose this flyer";
+  choose.addEventListener("click", () => selectFlyer(group, flyer));
 
   details.append(title, style, choose);
   card.append(badge, preview, details);
   return card;
 }
 
-function openPreview(event, flyer) {
-  activeFlyer = { event, flyer };
-  dialogEvent.textContent = `${event.name} · ${event.date}`;
+function openPreview(group, flyer) {
+  activeFlyer = { group, flyer };
+  dialogEvent.textContent = `${group.name} · ${group.schedule}`;
   dialogTitle.textContent = `${flyer.name} — ${flyer.style}`;
   dialogImage.src = imageUrl(flyer.file);
-  dialogImage.alt = `${event.name} flyer: ${flyer.name}, ${flyer.style}`;
+  dialogImage.alt = `${group.name} flyer: ${flyer.name}, ${flyer.style}`;
   dialogOriginal.href = imageUrl(flyer.file);
-  dialogSelect.textContent = selections[event.id] === flyer.file ? "Selected for this event" : "Choose this flyer";
+  dialogSelect.textContent = selections[group.id] === flyer.file ? "Selected for this group" : "Choose this flyer";
   dialog.showModal();
 }
 
-function selectFlyer(event, flyer) {
-  selections[event.id] = flyer.file;
+function selectFlyer(group, flyer) {
+  selections[group.id] = flyer.file;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(selections));
 
-  const section = document.querySelector(`[data-event-id="${event.id}"]`);
+  const section = document.querySelector(`[data-group-id="${group.id}"]`);
   section.querySelectorAll(".flyer-card").forEach((card) => {
     const selected = card.dataset.flyerFile === flyer.file;
     card.classList.toggle("selected", selected);
-    card.querySelector(".choose-flyer").textContent = selected ? "Selected for this event" : "Choose this flyer";
+    card.querySelector(".choose-flyer").textContent = selected ? "Selected for this group" : "Choose this flyer";
   });
 
-  if (dialog.open) dialogSelect.textContent = "Selected for this event";
-  showToast(`${flyer.name} selected for ${event.name}.`);
+  if (dialog.open) dialogSelect.textContent = "Selected for this group";
+  showToast(`${flyer.name} selected for ${group.name}.`);
 }
 
 function showToast(message) {
@@ -246,7 +325,7 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 dialogSelect.addEventListener("click", () => {
-  if (activeFlyer) selectFlyer(activeFlyer.event, activeFlyer.flyer);
+  if (activeFlyer) selectFlyer(activeFlyer.group, activeFlyer.flyer);
 });
 
 renderGallery();

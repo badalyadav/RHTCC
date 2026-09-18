@@ -102,8 +102,8 @@ python .\tools\sync-flyer-gallery.py
 The script requires Pillow (`python -m pip install Pillow`). It preserves each
 source image's dimensions, skips current outputs, creates changed or missing
 WebP files, and removes stale WebP files that no longer have a source. Use
-`--force` to regenerate every output. Add new generated filenames and their
-display labels to `assets/js/pages/flyer-gallery.js`.
+`--force` to regenerate every output. Add new generated filenames, group
+category and schedule, and display labels to `assets/js/pages/flyer-gallery.js`.
 
 ## Deployment
 

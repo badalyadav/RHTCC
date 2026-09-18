@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Internal RHTCC flyer gallery for reviewing and selecting event artwork." />
+  <meta name="description" content="Internal RHTCC flyer gallery for reviewing and selecting program and event artwork." />
   <meta name="robots" content="noindex, nofollow" />
   <title>Flyer Gallery | RHTCC Admin</title>
   <link rel="icon" href="../../assets/images/brand/logo.svg?v=20260918" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/css/site.css" />
-  <link rel="stylesheet" href="../../assets/css/pages/flyer-gallery.css?v=20260918" />
+  <link rel="stylesheet" href="../../assets/css/pages/flyer-gallery.css?v=20260918-recurring" />
 </head>
 <body>
   <header class="gallery-header">
@@ -26,24 +26,24 @@
       <div class="container intro-layout">
         <div>
           <span class="eyebrow">Artwork review</span>
-          <h1>Event flyer gallery</h1>
-          <p>Review every available design, grouped by event. Open a flyer for a closer look, then select the version the team should use.</p>
+          <h1>Flyer gallery</h1>
+          <p>Review every available design, grouped by recurring program, requested service, or dated event. Open a flyer for a closer look, then select the version the team should use.</p>
         </div>
         <div class="gallery-summary" aria-label="Gallery summary">
-          <span><strong data-event-count>0</strong> events</span>
+          <span><strong data-group-count>0</strong> groups</span>
           <span><strong data-flyer-count>0</strong> flyers</span>
         </div>
       </div>
     </section>
 
-    <nav class="event-jump" aria-label="Jump to an event">
+    <nav class="event-jump" aria-label="Jump to a flyer group">
       <div class="container event-jump-list" data-event-navigation></div>
     </nav>
 
     <div class="container gallery-content">
       <div class="gallery-instructions" role="note">
         <strong>How to review:</strong>
-        <span>Select an image to preview it. Use “Choose this flyer” to save one choice per event on this browser.</span>
+        <span>Select an image to preview it. Use “Choose this flyer” to save one choice per group on this browser.</span>
       </div>
       <div data-flyer-gallery>
         <noscript>This gallery requires JavaScript to organize and display the flyers.</noscript>
@@ -70,6 +70,6 @@
 
   <div class="selection-toast" data-selection-toast role="status" aria-live="polite"></div>
 
-  <script src="../../assets/js/pages/flyer-gallery.js"></script>
+  <script src="../../assets/js/pages/flyer-gallery.js?v=20260918-recurring"></script>
 </body>
 </html>
