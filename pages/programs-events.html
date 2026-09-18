@@ -4,26 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="What’s on at RHTCC: temple calendar, upcoming festivals, event highlights, daily Ārtī and weekly programs." />
-  <title>What’s On | Redmond Hindu Temple</title>
+  <title>Events | Redmond Hindu Temple</title>
   <link rel="icon" href="../assets/images/brand/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/css/site.css" />
-  <link rel="stylesheet" href="../assets/css/pages/programs-events.css" />
+  <link rel="stylesheet" href="../assets/css/pages/programs-events.css?v=20260912-3" />
   <link rel="stylesheet" href="../assets/css/navbar.css" />
 </head>
 <body>
-  <header class="nav"><div class="nav-inner container"><a class="brand" href="../index.html" aria-label="RHTCC home"><img src="../assets/images/brand/logo.svg" alt="RHTCC logo" /><span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="temple.html">Temple</a><a href="programs-events.html" aria-current="page">What’s On</a><a href="puja-services.html">Pūjā Services</a><a href="visit-support.html">Visit</a><a href="donate.html">Support Us</a></nav><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
+  <header class="nav"><div class="nav-inner container"><a class="brand" href="../index.html" aria-label="RHTCC home"><img src="../assets/images/brand/logo.svg" alt="RHTCC logo" /><span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="temple.html">Temple</a><a href="programs-events.html" aria-current="page">Events</a><a href="puja-services.html">Pūjā Services</a><a href="visit-support.html">Visit</a><a href="donate.html">Support Us</a></nav><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 
   <main>
     <header class="page-hero">
       <div class="container">
         <span class="kicker">Calendar · Events · Programs</span>
-        <h1>What’s On at the Temple</h1>
+        <h1>Events at the Temple</h1>
         <p>Your simple guide to upcoming celebrations, sacred dates, daily worship and the weekly rhythm of RHTCC.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#highlights">See what’s next</a><a class="btn btn-light" href="#calendar">Open calendar</a></div>
       </div>
     </header>
 
-    <nav class="section-jump" aria-label="What’s On sections">
+    <nav class="section-jump" aria-label="Events sections">
       <div class="container section-jump-grid">
         <a href="#highlights"><span class="jump-icon icon-temple" aria-hidden="true"><i data-lucide="sparkles"></i></span><span><strong>Highlights</strong><small>Special celebrations</small></span></a>
         <a href="#calendar"><span class="jump-icon icon-panchang" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span><strong>Calendar</strong><small>Dates at a glance</small></span></a>
@@ -45,12 +45,7 @@
         <div class="section-head center">
           <span class="eyebrow">Plan your visit</span>
           <h2>Temple calendar</h2>
-          <p>See Panchang observances and RHTCC events together. Select a date for its complete worship and program schedule.</p>
-        </div>
-        <div class="source-callout">
-          <span class="source-mark panchang-mark" aria-hidden="true"><i data-lucide="moon-star"></i></span>
-          <div><strong>Hindu dates reference Drik Panchang</strong><p>For the complete festival and tithi calendar, open Drik Panchang with the location set to Redmond, Washington.</p></div>
-          <a class="btn btn-outline" href="https://www.drikpanchang.com/" target="_blank" rel="noopener">Open full Panchang</a>
+          <p>Festivals and temple events, at a glance.</p>
         </div>
         <div class="calendar-experience" data-program-calendar>
           <div class="calendar-panel">
@@ -61,22 +56,17 @@
                 <button type="button" class="calendar-arrow" data-calendar-next aria-label="Next month">→</button>
                 <button type="button" class="calendar-today" data-calendar-today>Today</button>
               </div>
-              <div class="calendar-filters" aria-label="Filter calendar">
-                <button type="button" class="is-active" data-calendar-filter="all" aria-pressed="true">All</button>
-                <button type="button" data-calendar-filter="festival" aria-pressed="false">Festivals &amp; tithis</button>
-                <button type="button" data-calendar-filter="temple" aria-pressed="false">Temple events</button>
-              </div>
+              <a class="calendar-panchang" href="https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026&amp;geoname-id=5808079" target="_blank" rel="noopener" aria-label="Open the 2026 Drik Panchang Hindu calendar for Redmond, Washington"><i data-lucide="moon-star" aria-hidden="true"></i><span>Panchang</span></a>
             </div>
             <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-            <div class="calendar-grid" data-calendar-grid></div>
+            <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Monthly temple calendar"></div>
+            <div class="calendar-day-detail" data-calendar-day-detail aria-live="polite"></div>
             <div class="calendar-legend">
-              <span><i class="legend-dot festival-dot"></i>Panchang observance</span>
-              <span><i class="legend-dot temple-dot"></i>RHTCC event</span>
+              <span><i class="legend-dot festival-dot"></i>Observance</span>
+              <span><i class="legend-dot temple-dot"></i>Temple event</span>
               <span><i class="legend-ring"></i>Today</span>
             </div>
-            <p class="icon-note"><i data-lucide="info" aria-hidden="true"></i><span>Festival icons are simple visual cues. There is no single universal icon system covering every Hindu festival.</span></p>
           </div>
-          <aside class="day-agenda" data-day-agenda aria-live="polite"></aside>
         </div>
       </div>
     </section>
@@ -86,7 +76,7 @@
         <div class="section-head center schedule-heading">
           <span class="eyebrow">Our regular rhythm</span>
           <h2>Daily Ārtī &amp; weekly programs</h2>
-          <p>These programs repeat each week. When a festival affects one of them, the selected-day calendar marks it as replaced, cancelled or awaiting confirmation.</p>
+          <p>These programs repeat each week. Special festival schedules will be highlighted separately when confirmed.</p>
         </div>
         <div class="programs-grid">
           <article class="weekly-panel">
@@ -106,10 +96,11 @@
     <div class="cta-band"><div class="container cta-inner"><div><h2>Planning to join a special program?</h2><p>Registration appears directly on an event when it is required. For all other questions, the temple team is happy to help.</p></div><a class="btn btn-light" href="contact.html?topic=general">Ask about a program</a></div></div>
   </main>
 
-  <footer><div class="container"><div class="footer-grid"><div><h3>RHTCC</h3><p>A peaceful mandira for worship, learning and community in Redmond.</p></div><div><h4>Explore</h4><a href="temple.html">Temple</a><a href="programs-events.html">What’s On</a></div><div><h4>Visit</h4><p>18210 Redmond Way, Suite 3<br />Redmond, WA 98052</p><a href="visit-support.html">Directions &amp; Contact</a></div><div><h4>Connect</h4><a href="puja-services.html">Pūjā Services</a><a href="contact.html?topic=general">Send an Inquiry</a></div></div><div class="copyright">© 2026 Redmond Hindu Temple &amp; Cultural Center · Registered 501(c)(3) nonprofit</div></div></footer>
+  <footer><div class="container"><div class="footer-grid"><div><h3>RHTCC</h3><p>A peaceful mandira for worship, learning and community in Redmond.</p></div><div><h4>Explore</h4><a href="temple.html">Temple</a><a href="programs-events.html">Events</a></div><div><h4>Visit</h4><p>18210 Redmond Way, Suite 3<br />Redmond, WA 98052</p><a href="visit-support.html">Directions &amp; Contact</a></div><div><h4>Connect</h4><a href="puja-services.html">Pūjā Services</a><a href="contact.html?topic=general">Send an Inquiry</a></div></div><div class="copyright">© 2026 Redmond Hindu Temple &amp; Cultural Center · Registered 501(c)(3) nonprofit</div></div></footer>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="../assets/js/site.js"></script>
-  <script src="../content/program-calendar.js"></script>
-  <script src="../assets/js/pages/program-calendar.js"></script>
+  <script src="../content/program-schedule.js"></script>
+  <script src="../content/calendar-events.generated.js"></script>
+  <script src="../assets/js/pages/program-calendar.js?v=20260912-2"></script>
 </body>
 </html>

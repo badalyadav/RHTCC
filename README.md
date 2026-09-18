@@ -56,19 +56,27 @@ Find the computer's Wi-Fi address with:
 Windows may prompt for firewall access the first time the server runs. Allow
 Python on private networks so other devices on the local network can connect.
 
-### Update upcoming events
+### Update calendar events
 
-Edit `content/upcoming-events.md`, then update the fallback used when the site
-is opened directly from a `file://` URL:
+Daily Ārtī and recurring weekly programs are maintained separately in
+`content/program-schedule.js`. Dated festivals and temple events are maintained
+in yearly files named `content/calendar-events-YYYY.csv`. Each CSV includes
+display metadata for tithi, source, icons, images, detail pages, flyers, news,
+registration links and external websites. Use `published=false` to keep a
+draft row out of the site.
+
+After editing a yearly CSV, validate all files and regenerate the browser data:
 
 ```powershell
-.\tools\sync-upcoming-events.ps1
+.\tools\sync-calendar-events.ps1
 ```
 
-Commit both `content/upcoming-events.md` and
-`content/upcoming-events.generated.js`. Hosted pages load the Markdown directly;
-the generated file exists because browsers do not permit a local HTML file to
-fetch another local file.
+Commit the yearly `content/calendar-events-YYYY.csv` files and
+`content/calendar-events.generated.js`. The generated JavaScript combines all
+years and keeps the calendar available on GitHub Pages and when the site is
+opened directly from the file system. The observances were transcribed from
+the Drik Panchang Hindu calendar for Redmond, Washington and should be reviewed
+before each annual update.
 
 ## Deployment
 

@@ -1,6 +1,11 @@
 (() => {
-  const data = window.templeCalendarData;
-  if (!data) return;
+  const schedule = window.templeProgramSchedule;
+  const events = window.templeCalendarEvents;
+  if (!schedule || !Array.isArray(events)) {
+    console.error('Calendar data is unavailable. Load the program schedule and generated calendar events before the renderer.');
+    return;
+  }
+  const data = { ...schedule, events };
   const siteRootUrl = new URL('../../../', document.currentScript.src);
 
   const today = new Date();
@@ -169,74 +174,38 @@
 
   const grid = calendarRoot.querySelector('[data-calendar-grid]');
   const monthLabel = calendarRoot.querySelector('[data-calendar-month]');
-  const agenda = calendarRoot.querySelector('[data-day-agenda]');
-  const filterButtons = [...calendarRoot.querySelectorAll('[data-calendar-filter]')];
+  const dayDetail = calendarRoot.querySelector('[data-calendar-day-detail]');
   const firstUpcomingDate = upcomingEvents()[0] ? parseDate(upcomingEvents()[0].date) : today;
   let visibleMonth = new Date(firstUpcomingDate.getFullYear(), firstUpcomingDate.getMonth(), 1);
-  let selectedDate = new Date(firstUpcomingDate);
-  let activeFilter = 'all';
+  let selectedDateKey = toDateKey(firstUpcomingDate);
 
-  const filteredEvents = () => data.events.filter((event) =>
-    activeFilter === 'all' || event.category === activeFilter);
-
-  const getScheduleChange = (event, programId) =>
-    (event.scheduleChanges || []).find((change) => change.programId === programId);
-
-  const renderAgendaEvent = (event) => {
-    const item = createElement('article', `agenda-event source-border-${event.source}`);
-    const heading = createElement('div', 'agenda-item-heading');
-    const label = createElement('div', 'event-label');
-    label.append(
-      renderEventIcon(event),
-      createElement('span', `event-type source-${event.source}`, event.typeLabel),
+  const renderDayDetail = (dateKey) => {
+    const date = parseDate(dateKey);
+    const dayEvents = data.events.filter((event) => event.date === dateKey);
+    const heading = createElement(
+      'h4',
+      '',
+      date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }),
     );
-    heading.append(label, createElement('h4', '', event.title));
-    item.append(heading, createElement('p', '', event.description));
-    const meta = createElement('p', 'agenda-meta', event.venue || data.temple.venue);
-    item.append(meta);
-    appendEventActions(item, event, true);
-    return item;
-  };
+    const content = createElement('div', 'calendar-day-detail-events');
 
-  const renderAgendaProgram = (program, eventsOnDate, kind) => {
-    const item = createElement('article', 'agenda-program');
-    const change = eventsOnDate
-      .map((event) => getScheduleChange(event, program.id))
-      .find(Boolean);
-    const status = change ? createElement('span', `schedule-status status-${change.status}`, change.status === 'pending' ? 'Check schedule' : change.status) : null;
-    const copy = createElement('div');
-    copy.append(
-      createElement('span', 'agenda-kind', kind),
-      createElement('h4', '', program.title),
-    );
-    if (change) copy.append(createElement('p', 'schedule-message', change.message));
-    item.append(createElement('time', 'agenda-time', program.time), copy);
-    if (status) item.append(status);
-    return item;
-  };
+    if (dayEvents.length === 0) {
+      content.append(createElement('p', 'calendar-day-empty', 'No events'));
+    } else {
+      dayEvents.forEach((event) => {
+        const row = createElement('div', `calendar-detail-event source-${event.source}`);
+        row.append(renderEventIcon(event));
+        const copy = createElement('span', 'calendar-detail-copy');
+        copy.append(
+          createElement('strong', '', event.title),
+          createElement('small', '', event.typeLabel),
+        );
+        row.append(copy);
+        content.append(row);
+      });
+    }
 
-  const renderAgenda = () => {
-    const key = toDateKey(selectedDate);
-    const eventsOnDate = data.events
-      .filter((event) => event.date === key)
-      .sort((left, right) => left.title.localeCompare(right.title));
-    const weeklyPrograms = data.weeklyPrograms.filter((program) => program.day === selectedDate.getDay());
-    const heading = createElement('div', 'agenda-heading');
-    heading.append(
-      createElement('span', 'eyebrow', selectedDate.toDateString() === today.toDateString() ? 'Today' : 'Selected day'),
-      createElement('h3', '', selectedDate.toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-      })),
-    );
-
-    const items = createElement('div', 'agenda-items');
-    eventsOnDate.forEach((event) => items.append(renderAgendaEvent(event)));
-    weeklyPrograms.forEach((program) => items.append(renderAgendaProgram(program, eventsOnDate, 'Weekly program')));
-    data.dailyPrograms.forEach((program) => items.append(renderAgendaProgram(program, eventsOnDate, 'Daily worship')));
-    agenda.replaceChildren(heading, items);
-    if (window.lucide) window.lucide.createIcons();
+    dayDetail.replaceChildren(heading, content);
   };
 
   const renderCalendar = () => {
@@ -250,66 +219,83 @@
     for (let blank = 0; blank < monthStartDay; blank += 1) {
       const empty = createElement('span', 'calendar-day is-empty');
       empty.setAttribute('aria-hidden', 'true');
+      empty.setAttribute('role', 'gridcell');
       cells.push(empty);
     }
 
     for (let day = 1; day <= daysInMonth; day += 1) {
       const date = new Date(year, month, day);
       const dateKey = toDateKey(date);
-      const dayEvents = filteredEvents().filter((event) => event.date === dateKey);
-      const button = createElement('button', 'calendar-day');
-      button.type = 'button';
-      button.dataset.date = dateKey;
+      const dayEvents = data.events.filter((event) => event.date === dateKey);
+      const dayCell = createElement(dayEvents.length ? 'button' : 'div', 'calendar-day');
+      dayCell.dataset.date = dateKey;
+      dayCell.setAttribute('role', 'gridcell');
+      if (dayEvents.length) dayCell.type = 'button';
       const accessibleDate = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
       const accessibleEvents = dayEvents.map((event) => event.title).join(', ');
-      button.setAttribute('aria-label', accessibleEvents ? `${accessibleDate}: ${accessibleEvents}` : accessibleDate);
-      if (dateKey === toDateKey(today)) button.classList.add('is-today');
-      if (dateKey === toDateKey(selectedDate)) button.classList.add('is-selected');
-      button.append(createElement('span', 'calendar-day-number', String(day)));
+      dayCell.setAttribute('aria-label', accessibleEvents ? `${accessibleDate}: ${accessibleEvents}` : accessibleDate);
+      if (dateKey === toDateKey(today)) dayCell.classList.add('is-today');
+      if (dateKey === selectedDateKey) {
+        dayCell.classList.add('is-selected');
+        if (dayEvents.length) dayCell.setAttribute('aria-pressed', 'true');
+      } else if (dayEvents.length) {
+        dayCell.setAttribute('aria-pressed', 'false');
+      }
+      dayCell.append(createElement('span', 'calendar-day-number', String(day)));
 
       const labels = createElement('span', 'calendar-day-events');
       dayEvents.slice(0, 2).forEach((event) => {
-        labels.append(createElement('span', `calendar-event-label category-${event.category}`, event.title));
+        const label = createElement('span', `calendar-event-label category-${event.category} source-${event.source}`);
+        const icon = createElement('i');
+        icon.dataset.lucide = event.icon || (event.source === 'panchang' ? 'moon-star' : 'bell');
+        label.append(icon, createElement('span', '', event.title));
+        labels.append(label);
       });
+      if (dayEvents.length > 1) {
+        const count = createElement('span', 'calendar-event-count', `+${dayEvents.length - 1}`);
+        count.setAttribute('aria-hidden', 'true');
+        labels.append(count);
+      }
       if (dayEvents.length > 2) labels.append(createElement('span', 'calendar-more', `+${dayEvents.length - 2} more`));
-      button.append(labels);
-      button.addEventListener('click', () => {
-        selectedDate = date;
-        renderCalendar();
-        renderAgenda();
-      });
-      cells.push(button);
+      dayCell.append(labels);
+      if (dayEvents.length) {
+        dayCell.addEventListener('click', () => {
+          selectedDateKey = dateKey;
+          renderCalendar();
+        });
+      }
+      cells.push(dayCell);
     }
+
+    const trailingBlanks = (7 - (cells.length % 7)) % 7;
+    for (let blank = 0; blank < trailingBlanks; blank += 1) {
+      const empty = createElement('span', 'calendar-day is-empty');
+      empty.setAttribute('aria-hidden', 'true');
+      empty.setAttribute('role', 'gridcell');
+      cells.push(empty);
+    }
+
     grid.replaceChildren(...cells);
+    renderDayDetail(selectedDateKey);
+    if (window.lucide) window.lucide.createIcons();
   };
 
   calendarRoot.querySelector('[data-calendar-previous]').addEventListener('click', () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+    selectedDateKey = toDateKey(visibleMonth);
     renderCalendar();
   });
   calendarRoot.querySelector('[data-calendar-next]').addEventListener('click', () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+    selectedDateKey = toDateKey(visibleMonth);
     renderCalendar();
   });
   calendarRoot.querySelector('[data-calendar-today]').addEventListener('click', () => {
     visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-    selectedDate = new Date(today);
+    selectedDateKey = toDateKey(today);
     renderCalendar();
-    renderAgenda();
-  });
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      activeFilter = button.dataset.calendarFilter;
-      filterButtons.forEach((candidate) => {
-        const isActive = candidate === button;
-        candidate.classList.toggle('is-active', isActive);
-        candidate.setAttribute('aria-pressed', String(isActive));
-      });
-      renderCalendar();
-    });
   });
 
   renderCalendar();
-  renderAgenda();
   if (window.lucide) window.lucide.createIcons();
 })();
