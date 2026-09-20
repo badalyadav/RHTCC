@@ -42,6 +42,39 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/`.
 
+### Page structure
+
+Primary pages use one shared semantic structure: the top navigation, a
+`.page-hero` picture header, any number of content sections, and the footer.
+Direct child sections inside `main` automatically cycle through the shared
+sandal cream, turmeric, soft saffron, warm clay, marigold wash and rose beige
+palette, so extending a page requires only another section:
+
+```html
+<main>
+  <header class="page-hero">
+    <div class="container">
+      <span class="kicker">Page label</span>
+      <h1>Page title</h1>
+      <p>Short introduction.</p>
+    </div>
+  </header>
+
+  <section id="first-section">
+    <div class="container">...</div>
+  </section>
+
+  <section id="another-section">
+    <div class="container">...</div>
+  </section>
+</main>
+```
+
+Sections can keep their content-specific layout classes. If a section needs an
+intentional surface override, set its `--section-background` and
+`--section-accent` custom properties in the page stylesheet instead of adding
+another global selector.
+
 In VS Code, open **Run and Debug**, select **Run website**, and press **F5**.
 This starts the same Python static server and opens the site in Chrome with
 browser debugging enabled.

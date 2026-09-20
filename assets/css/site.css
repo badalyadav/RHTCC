@@ -18,14 +18,23 @@
   --cream-2: #f5e4ba;
   --gold: #b98222;
   --ink: #34201d;
-  --muted: #6b574f;
+  --muted: #513a34;
   --white: #fff;
   --hero-height: 600px;
 
-  /* Surfaces cycle automatically according to section order. */
-  --section-surface-1: #fffdf7;
-  --section-surface-2: var(--cream);
-  --section-surface-3: var(--cream-2);
+  /* Warm temple surfaces cycle automatically according to section order. */
+  --section-surface-1: #e8d5b6;
+  --section-surface-2: #ebcc88;
+  --section-surface-3: #e3ad73;
+  --section-surface-4: #ddc8a8;
+  --section-surface-5: #e6bd78;
+  --section-surface-6: #d9bbaa;
+  --section-accent-1: #7f431b;
+  --section-accent-2: #72500f;
+  --section-accent-3: #742e17;
+  --section-accent-4: #714225;
+  --section-accent-5: #70460d;
+  --section-accent-6: #743a35;
   --surface-featured: #e56f0e;
   --surface-featured-dark: #c84f08;
   --surface-featured-gradient:
@@ -94,6 +103,12 @@ a { color: inherit; text-decoration: none; }
 .nav-toggle { display: none; padding: 8px; color: var(--indigo); background: transparent; border: 0; font-size: 1.5rem; cursor: pointer; }
 
 .page-hero {
+  --hero-image: image-set(
+    url('../images/brand/temple-hero-desktop-1920x600.avif') type('image/avif'),
+    url('../images/brand/temple-hero-desktop-1920x600.webp') type('image/webp'),
+    url('../images/brand/stage-full-decorated.png') type('image/png')
+  );
+  --hero-position: center 43%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -103,15 +118,8 @@ a { color: inherit; text-decoration: none; }
   padding: 86px 0 72px;
   color: #fff;
   background:
-    linear-gradient(100deg, rgba(214, 88, 8, 0.96) 0%, rgba(235, 126, 18, 0.91) 58%, rgba(204, 72, 5, 0.95) 100%),
-    url('../images/brand/stage-full-decorated.png') center 43% / cover no-repeat;
-  background-image:
-    linear-gradient(100deg, rgba(214, 88, 8, 0.96) 0%, rgba(235, 126, 18, 0.91) 58%, rgba(204, 72, 5, 0.95) 100%),
-    image-set(
-      url('../images/brand/temple-hero-desktop-1920x600.avif') type('image/avif'),
-      url('../images/brand/temple-hero-desktop-1920x600.webp') type('image/webp'),
-      url('../images/brand/stage-full-decorated.png') type('image/png')
-    );
+    linear-gradient(100deg, rgba(84, 17, 22, 0.86) 0%, rgba(128, 43, 25, 0.66) 52%, rgba(65, 20, 19, 0.48) 100%),
+    var(--hero-image) var(--hero-position) / cover no-repeat;
   box-shadow: inset 0 -1px rgba(255, 255, 255, 0.12);
 }
 .page-hero::after {
@@ -132,7 +140,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 2.5px;
   text-transform: uppercase;
 }
-.page-hero .kicker { color: var(--maroon-dark); }
+.page-hero .kicker { color: #ffe7a3; }
 .page-hero h1 { max-width: 800px; color: #fff; font-size: clamp(2.25rem, 6vw, 4rem); }
 .page-hero p { max-width: 760px; margin-top: 18px; color: rgba(255, 255, 255, 0.8); font-size: 1.06rem; }
 .page-hero .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -140,9 +148,35 @@ a { color: inherit; text-decoration: none; }
 .page-hero .btn-light { color: var(--maroon-dark); background: rgba(255, 248, 233, 0.88); border-color: rgba(84, 32, 40, 0.38); }
 
 section { padding: 76px 0; }
-main > section:nth-of-type(3n + 1) { background: var(--section-surface-1); }
-main > section:nth-of-type(3n + 2) { background: var(--section-surface-2); }
-main > section:nth-of-type(3n) { background: var(--section-surface-3); }
+main > section {
+  color: var(--ink);
+  background: var(--section-background);
+}
+main > section:nth-of-type(6n + 1) {
+  --section-background: var(--section-surface-1);
+  --section-accent: var(--section-accent-1);
+}
+main > section:nth-of-type(6n + 2) {
+  --section-background: var(--section-surface-2);
+  --section-accent: var(--section-accent-2);
+}
+main > section:nth-of-type(6n + 3) {
+  --section-background: var(--section-surface-3);
+  --section-accent: var(--section-accent-3);
+}
+main > section:nth-of-type(6n + 4) {
+  --section-background: var(--section-surface-4);
+  --section-accent: var(--section-accent-4);
+}
+main > section:nth-of-type(6n + 5) {
+  --section-background: var(--section-surface-5);
+  --section-accent: var(--section-accent-5);
+}
+main > section:nth-of-type(6n) {
+  --section-background: var(--section-surface-6);
+  --section-accent: var(--section-accent-6);
+}
+main > section .eyebrow { color: var(--section-accent); }
 .notice { padding: 22px 24px; color: #fff; background: var(--surface-featured-gradient); border-radius: 8px; }
 .cta-band { padding: 50px 0; color: #fff; background: linear-gradient(135deg, var(--surface-featured), var(--surface-featured-dark)); }
 .section-head { max-width: 760px; margin-bottom: 38px; }
@@ -331,7 +365,6 @@ input:disabled, select:disabled, textarea:disabled { background: #f5f2ec; cursor
 .hours-list span { color: #51445b; }
 .visit-actions { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 12px; }
 .visit-overview .btn-outline { color: var(--maroon-dark); background: rgba(255, 255, 255, 0.48); border-color: rgba(84, 32, 40, 0.35); }
-footer { padding: 46px 0 28px; color: rgba(255, 255, 255, 0.72); background: var(--maroon-dark); }
 .visit-overview .btn-outline:hover { background: rgba(255, 255, 255, 0.8); }
 .visit-map {
   min-height: 470px;
@@ -342,7 +375,12 @@ footer { padding: 46px 0 28px; color: rgba(255, 255, 255, 0.72); background: var
 }
 .visit-map iframe { width: 100%; height: 100%; min-height: 470px; display: block; border: 0; }
 
-footer { padding: 46px 0 28px; color: rgba(255, 255, 255, 0.72); background: #17122e; }
+footer {
+  padding: 46px 0 28px;
+  color: rgba(255, 255, 255, 0.76);
+  background: linear-gradient(135deg, #351014, var(--maroon-dark) 55%, #5b1820);
+  border-top: 5px solid var(--saffron);
+}
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
 footer h3, footer h4 { margin-bottom: 10px; color: #fff; }
 footer a { display: block; margin: 5px 0; color: var(--marigold); }

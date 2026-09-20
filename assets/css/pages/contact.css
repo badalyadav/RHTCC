@@ -1,5 +1,4 @@
 .contact-hero { padding-bottom: 64px; }
-.contact-section { background: linear-gradient(145deg, #fffaf3, #fdefd8); }
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
