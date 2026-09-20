@@ -8,14 +8,13 @@ See [PAGE_LINK_FLOWS.md](PAGE_LINK_FLOWS.md) for every current page link and but
 flowchart TD
     home["Home"]
     home --> temple["Temple"]
-    home --> programs["Events"]
+    home --> events["Events section"]
     home --> puja["Puja Services"]
     home --> visit["Visit"]
     home --> support["Support Us"]
 
-    programs --> calendar["Temple Calendar"]
-    programs --> event["Complex Event Detail"]
-    programs --> registration["Registration"]
+    events --> event["Complex Event Detail"]
+    events --> registration["Registration"]
     event --> registration
 
     temple --> contact["Contact / Query"]
@@ -28,16 +27,15 @@ flowchart TD
     support --> payment["Donation Providers"]
 ```
 
-The logo returns to Home. Every page uses the same primary navigation: Temple, Events, Puja Services, Visit, and Support Us.
+The logo returns to Home. Every page uses the same primary navigation: Temple, Puja Services, Visit, and Support Us.
 
 ## Events Discovery Flow
 
 1. The home hero flows directly into a simple upcoming-event flyer carousel.
 2. On mobile, one flyer is the focus. A short date timeline beneath the flyers
    follows the active item and can also select an event.
-3. The Events page starts with confirmed RHTCC activities, then shows daily and
-   weekly programs, recurring programs, and the monthly calendar.
-4. The calendar combines published calendar records with dated files from the
+3. The homepage continues with daily and weekly programs and recurring programs.
+4. Event listings combine published event records with dated files from the
    selected flyer directory. Matching records are merged rather than duplicated.
 5. Simple events keep their essential facts and attendance action in the card.
    Only complex or multi-day events that need substantial extra content receive
@@ -55,7 +53,7 @@ Use only for:
 - Festival registration
 - Program or class registration
 
-Pass context when possible, for example: `registration.html?event=sravan-mela`.
+Pass event context when possible, for example: `registration.html?event=<event-id>`.
 
 ### Contact / Query Page
 
@@ -87,11 +85,8 @@ Phone and email remain fallback options. They should not replace the main form l
 | --- | --- | --- |
 | `index.html` | Updated | Hero followed by a simple flyer carousel and local timeline |
 | `pages/temple.html` | Updated | Puja and volunteer requests now route to Contact |
-| `pages/programs-events.html` | Updated | Upcoming RHTCC events, regular rhythm, recurring programs, and unified calendar |
 | `pages/puja-services.html` | Updated | Puja and priest queries now route to Contact |
-| `pages/visit-support.html` | Updated | General and puja requests now route to Contact |
 | `pages/donate.html` | Updated | Donation, matching, and sponsorship queries now route to Contact |
-| `events/sravan-mela/index.html` | Partially updated | Sponsorship and volunteer links use Contact; registration remains temporary |
 | `pages/request.html` | Temporary | Retain for event registration until Registration is built |
 | `registration.html` | Planned | Create one shared registration page |
 | `pages/contact.html` | Implemented | Shared categorized contact/query form |

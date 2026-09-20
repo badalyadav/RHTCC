@@ -17,15 +17,12 @@ Reviewed sources:
 
 ## Recommended Website Structure
 
-Implementation status: The five primary destinations below are now implemented. `pages/request.html` is a contextual utility page for Pūjā requests, event registration, general contact, volunteer interest and donation inquiries; it is intentionally excluded from the primary navigation.
+Implementation status: The four primary destinations below are now implemented. `pages/request.html` is a contextual utility page for Pūjā requests, event registration, general contact, volunteer interest and donation inquiries; it is intentionally excluded from the primary navigation.
 
-- `index.html` — concise homepage with five ordered content sections
+- `index.html` — homepage with event highlights, daily and weekly programs, and the primary site content
 - `pages/temple.html` — mission, values, deities, priests, leadership and volunteers
-- `pages/programs-events.html` — “What’s On” hub for highlights, calendar, and daily and weekly programs
 - `pages/puja-services.html` — detailed service categories and request process
-- `pages/visit-support.html` — visit information, contact, donations, sponsorship and volunteering
 - `pages/request.html` — coming-soon forms with context-specific headings and disabled placeholders
-- `events/sravan-mela/index.html` — major-event detail page connected to the shared navigation and registration flow
 
 ### Main navigation
 
@@ -41,10 +38,6 @@ Implementation status: The five primary destinations below are now implemented. 
   - Flyers and Announcements
   - Gallery
 - Pūjā Services
-- Visit
-  - Timings
-  - Directions
-  - Contact
 - Support Us
   - Donate
   - Sponsor
@@ -55,7 +48,7 @@ Implementation status: The five primary destinations below are now implemented. 
 1. **Temple**: temple story, mission, values, deities, priests, management, and volunteer recognition.
 2. **Programs and Events**: schedules, upcoming events, flyers, past events, and gallery.
 3. **Pūjā Services**: categorized service catalog, practical details, and inquiry flow.
-4. **Visit and Contact**: hours, address, directions, parking, accessibility, phone, email, and form.
+4. **Homepage Visit section**: hours, address, directions, phone, email, and contact links.
 5. **Support Us**: donation methods, sponsorship, volunteering, tax information, and impact.
 6. **Major event pages**: detailed pages only for festivals needing schedules, registration, sponsorship, or substantial media.
 
@@ -106,15 +99,8 @@ Possible actions:
 
 ### Next at RHTCC
 
-Use exactly one current event. The existing implementation currently features:
-
-**Śrāvaṇa Melā**
-August 22, 2026  
-Gather for collective Śiva Mahāpūjā, devotion, culture, and a joyful evening with the community.
-
-Action: **Explore the Melā**
-
-Editorial rule: replace this feature as events pass. If no special event is scheduled, feature the next regular pūjā and link to the weekly schedule.
+Use exactly one current event. Replace the feature as events pass. If no special
+event is scheduled, feature the next regular pūjā and link to the weekly schedule.
 
 ### Welcome
 
@@ -294,18 +280,6 @@ This wording deliberately frames unconfirmed future offerings as aspirations rat
 - Youth and volunteer service opportunities
 
 **Verify before publishing as active offerings:** Hindī or Saṃskṛta classes, classical dance and music programs, yoga, formal youth leadership, and any other scheduled educational programs. The current site describes these broadly but does not provide schedules or enrollment information.
-
-### Temple History
-
-The reviewed pages do not explain when RHTCC was founded, why it was established, major milestones, or how the current temple developed. This is a meaningful content gap.
-
-Information to collect:
-
-- Founding year and founding purpose
-- Early community story
-- Important location or murti-installation milestones
-- Growth of worship, cultural, and service programs
-- A small set of approved archival photos
 
 ### Deities
 
@@ -619,7 +593,6 @@ The source mentions “Food for Life,” vegetarian or vegan meal preparation, f
 8. What is the relationship between RHTCC and “Hindu Prayer And Cultural Center”?
 9. Which donation uses and community-service claims can be documented publicly?
 10. Who will own updates for events, schedules, people, services, and donation details?
-11. What temple history and milestone information can be shared?
 12. What are the official Instagram and YouTube URLs?
 
 ## Recommended Next Content Pass

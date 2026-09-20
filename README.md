@@ -90,18 +90,18 @@ Find the computer's Wi-Fi address with:
 Windows may prompt for firewall access the first time the server runs. Allow
 Python on private networks so other devices on the local network can connect.
 
-### Update calendar events
+### Update event listings
 
 Daily Ārtī and recurring weekly programs are maintained separately in
 `content/program-schedule.js`. Dated festivals and temple events are maintained
-in yearly files named `content/calendar-events-YYYY.csv`. Each CSV includes
+in yearly files named `content/event-listings-YYYY.csv`. Each CSV includes
 display metadata for tithi, source, icons, images, date ranges, times, detail
 pages, flyers, news, registration, contact links and external websites. Use
 `published=false` to keep a draft row out of the site.
 
 Use `source=temple` for a confirmed RHTCC activity and `source=panchang` for a
-general Hindu observance. Only temple and flyer events appear in the promotional
-timeline. All published records appear in the detailed calendar.
+general Hindu observance. Only temple and flyer events appear in the homepage
+promotional timeline.
 
 - `date` is the required start date.
 - `end_date` is optional and inclusive for multi-day programs.
@@ -113,19 +113,19 @@ timeline. All published records appear in the detailed calendar.
 - `contact_url` is for questions or appointment-based programs.
 
 Recurring flyers belong on the corresponding entry in
-`content/program-schedule.js`; do not create a dated calendar row for every
+`content/program-schedule.js`; do not create a dated event row for every
 weekly occurrence.
 
 After editing a yearly CSV, validate all files and regenerate the browser data:
 
 ```powershell
-.\tools\sync-calendar-events.ps1
+.\tools\sync-event-listings.ps1
 ```
 
-Commit the yearly `content/calendar-events-YYYY.csv` files and
-`content/calendar-events.generated.js`. The generated JavaScript combines all
-years with dated files from `assets/flyers/`, keeping the calendar available on
-GitHub Pages and when the site is opened directly from the file system.
+Commit the yearly `content/event-listings-YYYY.csv` files and
+`content/event-listings.generated.js`. The generated JavaScript combines all
+years with dated files from `assets/flyers/`, keeping homepage event listings
+available on GitHub Pages and when the site is opened directly from the file system.
 Observance dates should be reviewed before each annual update.
 
 ### Update the flyer gallery

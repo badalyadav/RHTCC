@@ -34,8 +34,6 @@ flowchart LR
 ```mermaid
 flowchart LR
     home["🏠 Home"]
-    home -->|"Explore the Mela"| mela["📄 Sravan Mela"]
-    home -->|"Sravan Mela card"| mela
     home -->|"HPCC"| hpcc["🌐 HPCC website"]
     home -->|"Discover mission"| temple["📄 Temple"]
     home -->|"Read about Acharyas"| priests["📍 Temple: Priests"]
@@ -82,7 +80,6 @@ flowchart LR
     programs["📄 Programs & Events"]
     programs -->|"View the Schedule"| schedule["📍 Schedule section"]
     programs -->|"Upcoming Events"| events["📍 Events section"]
-    programs -->|"Explore Sravan Mela"| mela["📄 Sravan Mela"]
     programs -->|"Register: Janmashtami"| tempReg1["📝 Temporary Event Registration"]
     programs -->|"Register: Ganesha Chaturthi"| tempReg1
     programs -->|"Event Registration"| tempReg1
@@ -173,25 +170,6 @@ flowchart LR
 ```
 
 Footer: Temple, Programs & Events, Visit, Puja Services, and General Contact section.
-
-## Sravan Mela
-
-```mermaid
-flowchart LR
-    mela["📄 Sravan Mela"]
-    mela -->|"Previous / Next slide"| carousel["🖼️ Banner carousel"]
-    mela -->|"Slide 1–8"| carousel
-    mela -->|"Preview registration / Event Registration"| tempReg["📝 Temporary Event Registration"]
-    tempReg -.->|"planned + Sravan Mela"| registration["📝 Registration"]
-    mela -->|"Become a Sponsor"| sponsorEmail["✉️ Sponsorship email"]
-    mela -->|"Request Sponsorship Kit"| sponsorEmail
-    sponsorEmail -.->|"planned + Sravan Mela"| sponsorForm["📝 Contact: Sponsorship"]
-    mela -->|"Volunteer Interest"| volunteer["📝 Temporary Volunteer Interest"]
-    volunteer -.->|"planned + Sravan Mela"| volunteerForm["📝 Contact: Volunteer"]
-    mela -->|"All Programs & Events"| programs["📄 Programs & Events"]
-```
-
-This event page has no linked footer controls.
 
 ## Contact
 

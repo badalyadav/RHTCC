@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Devanagari:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20260920-5" />
-  <link rel="stylesheet" href="assets/css/pages/home.css?v=20260918-7" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20260920-15" />
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=20260920-10" />
   <link rel="stylesheet" href="assets/css/components/temple-banner.css?v=20260918-6" />
-  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css?v=20260920-1" />
 </head>
 <body id="top">
 
@@ -28,9 +28,7 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="pages/temple.html">About Us</a>
-        <a href="pages/programs-events.html">Events</a>
         <a href="pages/puja-services.html">Pūjā Services</a>
-        <a href="pages/visit-support.html">Visit</a>
         <a href="pages/donate.html">Support Us</a>
       </nav>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">☰</button>
@@ -54,7 +52,7 @@
     <section class="events event-discovery" id="events">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Temple Programs</span>
+
           <h1>Events &amp; Announcements</h1>
           <div class="divider"></div>
           <p>The latest RHTCC program flyers, all in one place.</p>
@@ -76,14 +74,14 @@
     <section class="program-highlights" id="weekly-programs">
       <div class="container">
         <div class="section-head center schedule-heading">
-          <span class="eyebrow">Our Regular Rhythm</span>
+
           <h2>Daily &amp; Weekly Programs</h2>
           <div class="divider"></div>
           <p>Plan your visit around daily Ārtī and recurring devotional programs throughout the week.</p>
         </div>
         <div class="programs-grid">
           <article class="weekly-panel">
-            <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div><h3>Weekly Programs</h3><p>A different devotion for every day</p></div></div>
+            <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="list-checks"></i></span><div><h3>Weekly Programs</h3><p>A different devotion for every day</p></div></div>
             <div class="week-list" data-weekly-programs="programs"></div>
             <p class="weekly-note">Special festival schedules are shared in Events &amp; Announcements when confirmed.</p>
           </article>
@@ -93,7 +91,6 @@
             <p class="daily-note">Darśana is available daily during temple hours.</p>
           </aside>
         </div>
-        <div class="programs-action"><a class="btn btn-outline" href="pages/programs-events.html#calendar">View Full Temple Calendar</a></div>
       </div>
     </section>
 
@@ -101,10 +98,9 @@
     <section class="recurring-programs" id="recurring-programs">
       <div class="container">
         <div class="section-head center">
-          <span class="eyebrow">Join Us Every Week</span>
+
           <h2>Recurring Programs</h2>
-          <div class="divider"></div>
-          <p>These programs happen on a recurring schedule or are offered upon special sponsorship.</p>
+          <p>Offered weekly or upon request.</p>
         </div>
         <div class="event-experience recurring-flyer-experience" data-event-experience data-event-source="recurring">
           <div class="event-track-shell">
@@ -117,12 +113,11 @@
           <p class="event-position visually-hidden" data-event-status aria-live="polite"></p>
         </div>
         <aside class="recurring-sponsorship">
-          <span class="recurring-sponsorship-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span>
           <div>
-            <h3>Sponsor a Sundarkand, Rudra Abhishekam, Satyanārāyaṇa Kathā, or Another Program</h3>
-            <p>Choose a program to sponsor for your family, a special occasion, or the wider temple community.</p>
+            <h3>Sponsor a Program</h3>
+            <p>Choose Sundarkand, Rudra Abhishekam, Satyanārāyaṇa Kathā or another program for your family, a special occasion or the temple community.</p>
           </div>
-          <a class="btn btn-primary" href="pages/contact.html?topic=sponsorship">Ask About Sponsorship</a>
+          <a class="btn btn-primary" href="pages/contact.html?topic=sponsorship">Contact Us</a>
         </aside>
       </div>
     </section>
@@ -158,7 +153,7 @@
           </article>
         </div>
         <div class="services-action">
-          <a class="btn btn-outline" href="pages/puja-services.html">Explore Pūjā Services</a>
+          <a class="btn btn-outline" href="pages/puja-services.html">Explore Services</a>
           <a class="btn btn-primary" href="pages/contact.html?topic=puja">Request a Pūjā</a>
         </div>
       </div>
@@ -201,9 +196,10 @@
       <div class="visit">
         <div class="container">
           <div class="section-head visit-heading">
-            <span class="eyebrow">Plan Your Visit</span>
-            <h2>Timings, Location &amp; Contact</h2>
+
+            <h2>Visit Us</h2>
             <div class="divider"></div>
+            <p>Find our temple hours, location and contact information.</p>
           </div>
           <div class="visit-grid">
             <div class="visit-info">
@@ -232,10 +228,6 @@
                   <p><a href="tel:+14257663352">(425) 766-3352</a><br /><a href="mailto:rhtccinfo@gmail.com">rhtccinfo@gmail.com</a></p>
                 </div>
               </div>
-              <div class="visit-cta">
-                <a href="pages/visit-support.html" class="btn btn-primary">Plan Your Visit</a>
-                <a href="pages/contact.html?topic=general" class="btn btn-ghost">Contact Form</a>
-              </div>
             </div>
             <div class="map-wrap">
               <iframe
@@ -252,7 +244,7 @@
       <div class="support" id="support">
         <div class="container support-inner">
           <div class="support-heading">
-            <span class="eyebrow">Sustain Worship &amp; Community</span>
+
             <h2>Support Our Shared Sacred Space</h2>
           </div>
           <div class="support-body">
@@ -274,9 +266,9 @@
       <div>18210 Redmond Way, Suite 3, Redmond, WA 98052 &middot; (425) 766-3352</div>
       <div class="fsocial">
         <a href="pages/temple.html">Temple</a>
-        <a href="pages/programs-events.html">Events</a>
+        <a href="#events">Events</a>
         <a href="pages/puja-services.html">Pūjā Services</a>
-        <a href="pages/visit-support.html">Visit &amp; Support</a>
+        <a href="#visit">Visit &amp; Support</a>
       </div>
       <div class="fnote">© 2026 Redmond Hindu Temple &amp; Culture Center. A registered 501(c)(3) non-profit. All rights reserved.</div>
     </div>
@@ -286,7 +278,7 @@
   <script src="assets/js/site.js"></script>
   <script src="assets/js/components/temple-banner.js"></script>
   <script src="content/program-schedule.js?v=20260918-6"></script>
-  <script src="content/calendar-events.generated.js?v=20260918-6"></script>
-  <script src="assets/js/pages/program-calendar.js?v=20260918-6"></script>
+  <script src="content/event-listings.generated.js?v=20260920-1"></script>
+  <script src="assets/js/pages/event-programs.js?v=20260920-3"></script>
 </body>
 </html>

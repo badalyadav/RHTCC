@@ -1,6 +1,6 @@
 # RHTCC Page Link Flows
 
-Current-state audit updated September 18, 2026. Contact/query routes are consolidated into `pages/contact.html`, and event actions are rendered from the structured calendar data.
+Current-state audit updated September 20, 2026. Contact/query routes are consolidated into `pages/contact.html`, and event actions are rendered from structured event-listing data.
 
 See [PAGE_LINK_DIAGRAMS.md](PAGE_LINK_DIAGRAMS.md) for the icon-based visual version.
 
@@ -27,9 +27,7 @@ Each row represents one visible link or button in page order. Form links also sh
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle menu -> opens/closes mobile navigation |
 | Events | Timeline date -> matching event card in the horizontal track |
@@ -41,14 +39,12 @@ Each row represents one visible link or button in page order. Form links also sh
 | Visit | Get directions -> external Google Maps directions |
 | Visit | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | Visit | rhtccinfo@gmail.com -> opens email |
-| Visit | Plan Your Visit -> Visit (`pages/visit-support.html`) |
-| Visit | Contact Form -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
 | Support | Ways to Support -> Support Us (`pages/donate.html`) |
 | Support | Volunteer -> temporary Volunteer Interest (`pages/request.html#volunteer-interest`) -> planned Contact (`pages/contact.html?topic=volunteer`) |
 | Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
+| Footer | Events -> homepage Events section (`#events`) |
 | Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Footer | Visit & Support -> Visit (`pages/visit-support.html`) |
+| Footer | Visit & Support -> homepage Visit section (`#visit`) |
 
 ## Temple (`pages/temple.html`)
 
@@ -56,48 +52,20 @@ Each row represents one visible link or button in page order. Form links also sh
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> current page (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
 | Hero | Meet Our Acharyas -> Priests section (`#priests`) |
-| Hero | Plan Your Visit -> Visit section (`pages/visit-support.html#visit`) |
+| Hero | Plan Your Visit -> homepage Visit section (`../index.html#visit`) |
 | About | Hindu Prayer & Culture Center -> external organization website |
-| Content | Explore Programs -> Programs & Events (`pages/programs-events.html`) |
+| Content | Explore Programs -> homepage Daily & Weekly Programs (`../index.html#weekly-programs`) |
 | Content | View Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Priests | Request a Puja -> temporary Puja Request (`pages/request.html#puja-request`) -> planned Contact (`pages/contact.html?topic=puja`) |
 | Priests | Explore Services -> Puja Services (`pages/puja-services.html`) |
 | Volunteers | Volunteer with RHTCC -> temporary Volunteer Interest (`pages/request.html#volunteer-interest`) -> planned Contact (`pages/contact.html?topic=volunteer`) |
 | Footer | Temple -> current page (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
-| Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Footer | Send an Inquiry -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
-
-## Programs & Events (`pages/programs-events.html`)
-
-| Area | Control -> destination |
-| --- | --- |
-| Header | RHTCC logo -> Home (`index.html`) |
-| Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> current page (`pages/programs-events.html`) |
-| Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
-| Header | Support Us -> Support Us (`pages/donate.html`) |
-| Header | Toggle navigation -> opens/closes mobile navigation |
-| Events | Timeline date -> matching event card in the horizontal track |
-| Events | Primary event action -> registration, complex detail page, or selected flyer as configured in event data |
-| Events | Add to calendar -> prefilled external Google Calendar event |
-| Events | Ask a question -> Contact with event context (`contact.html?topic=<topic>&event=<event>`) |
-| Calendar | Previous / next / Today -> changes the displayed month |
-| Calendar | Any date -> selected-day details below the calendar grid |
-| Calendar | Event with flyer -> opens the selected full-resolution flyer |
-| Calendar | Event detail action -> configured flyer, detail, registration, contact, or website destination |
-| CTA | Ask about a program -> Contact (`contact.html?topic=general`) |
-| Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> current page (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
+| Footer | Events -> homepage Events section (`../index.html#events`) |
+| Footer | Directions & Contact -> homepage Visit section (`../index.html#visit`) |
 | Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Footer | Send an Inquiry -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
 
@@ -107,9 +75,7 @@ Each row represents one visible link or button in page order. Form links also sh
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> current page (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
 | Hero | Explore Services -> Services section (`#services`) |
@@ -119,36 +85,9 @@ Each row represents one visible link or button in page order. Form links also sh
 | CTA | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | CTA | Email Your Query -> email with Puja Service Query subject -> planned Contact (`pages/contact.html?topic=puja`) |
 | Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
+| Footer | Events -> homepage Events section (`../index.html#events`) |
+| Footer | Directions & Contact -> homepage Visit section (`../index.html#visit`) |
 | Footer | Puja Services -> current page (`pages/puja-services.html`) |
-| Footer | Send an Inquiry -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
-
-## Visit (`pages/visit-support.html`)
-
-| Area | Control -> destination |
-| --- | --- |
-| Header | RHTCC logo -> Home (`index.html`) |
-| Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> current page (`pages/visit-support.html`) |
-| Header | Support Us -> Support Us (`pages/donate.html`) |
-| Header | Toggle navigation -> opens/closes mobile navigation |
-| Hero | Plan Your Visit -> Visit section (`#visit`) |
-| Hero | Support RHTCC -> Support Us (`pages/donate.html`) |
-| Visit | Get directions -> external Google Maps directions |
-| Visit | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
-| Visit | rhtccinfo@gmail.com -> opens email |
-| Visit | Full Weekly Schedule -> Schedule (`pages/programs-events.html#schedule`) |
-| Visit | Contact Form -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
-| Contact | General Contact -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
-| Contact | Puja Request -> temporary Puja Request (`pages/request.html#puja-request`) -> planned Contact (`pages/contact.html?topic=puja`) |
-| Contact | Event Registration -> temporary Event Registration (`pages/request.html#event-registration`) -> planned Registration (`registration.html`) |
-| Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit section (`#visit`) |
-| Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Footer | Send an Inquiry -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
 
 ## Support Us (`pages/donate.html`)
@@ -157,9 +96,7 @@ Each row represents one visible link or button in page order. Form links also sh
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> current page (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
 | Hero | Choose a Way to Give -> Giving section (`#giving`) |
@@ -172,8 +109,8 @@ Each row represents one visible link or button in page order. Form links also sh
 | Assistance | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | Assistance | rhtccinfo@gmail.com -> email with Donation Information subject -> planned Contact (`pages/contact.html?topic=donation-help`) |
 | Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
+| Footer | Events -> homepage Events section (`../index.html#events`) |
+| Footer | Directions & Contact -> homepage Visit section (`../index.html#visit`) |
 | Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Footer | Send an Inquiry -> temporary General Contact (`pages/request.html#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
 
@@ -185,9 +122,7 @@ This is a temporary combined page. Its sections will move to Registration or Con
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
 | Hero | Puja Request -> Puja Request section (`#puja-request`) -> planned Contact (`pages/contact.html?topic=puja`) |
@@ -196,7 +131,7 @@ This is a temporary combined page. Its sections will move to Registration or Con
 | Puja form | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | Puja form | rhtccinfo@gmail.com -> email with Puja Service Request subject |
 | Puja form | Submission Coming Soon -> disabled; no action |
-| Event form | Programs & Events page -> Events section (`pages/programs-events.html#events`) |
+| Event form | Homepage Events link -> Events section (`../index.html#events`) |
 | Event form | Registration Coming Soon -> disabled; no action |
 | Contact form | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | Contact form | rhtccinfo@gmail.com -> opens email |
@@ -205,35 +140,12 @@ This is a temporary combined page. Its sections will move to Registration or Con
 | Donation | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
 | Donation | rhtccinfo@gmail.com -> email with Donation Information subject |
 | Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
+| Footer | Events -> homepage Events section (`../index.html#events`) |
+| Footer | Directions & Contact -> homepage Visit section (`../index.html#visit`) |
 | Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Footer | Send an Inquiry -> General Contact section (`#contact-request`) -> planned Contact (`pages/contact.html?topic=general`) |
 
 The Volunteer Interest section has no active link or button on this page; it only instructs visitors to use email.
-
-## Sravan Mela (`events/sravan-mela/index.html`)
-
-| Area | Control -> destination |
-| --- | --- |
-| Header | RHTCC logo -> Home (`../../index.html`) |
-| Header | Temple -> Temple (`../../pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`../../pages/programs-events.html`) |
-| Header | Puja Services -> Puja Services (`../../pages/puja-services.html`) |
-| Header | Visit -> Visit (`../../pages/visit-support.html`) |
-| Header | Support Us -> Support Us (`../../pages/donate.html`) |
-| Header | Toggle menu -> opens/closes mobile navigation |
-| Carousel | Previous slide -> displays previous banner |
-| Carousel | Next slide -> displays next banner |
-| Carousel | Go to slide 1 through 8 -> eight script-generated buttons display the selected banner |
-| Notice | Preview the event registration form -> temporary Event Registration (`../../pages/request.html#event-registration`) -> planned Registration (`../../registration.html?event=sravan-mela`) |
-| Sponsorship | Become a Sponsor -> email to `info@rhtcc.org` with sponsorship subject -> planned Contact (`../../pages/contact.html?topic=sponsorship&event=sravan-mela`) |
-| Sponsorship | Request Sponsorship Kit -> email to `info@rhtcc.org` with sponsorship enquiry subject -> planned Contact (`../../pages/contact.html?topic=sponsorship&event=sravan-mela`) |
-| Contact | Event Registration -> temporary Event Registration (`../../pages/request.html#event-registration`) -> planned Registration (`../../registration.html?event=sravan-mela`) |
-| Contact | Volunteer Interest -> temporary Volunteer Interest (`../../pages/request.html#volunteer-interest`) -> planned Contact (`../../pages/contact.html?topic=volunteer&event=sravan-mela`) |
-| Contact | All RHTCC Programs & Events -> Programs & Events (`../../pages/programs-events.html`) |
-
-This event page has no linked footer controls.
 
 ## Contact (`pages/contact.html`)
 
@@ -241,9 +153,7 @@ This event page has no linked footer controls.
 | --- | --- |
 | Header | RHTCC logo -> Home (`index.html`) |
 | Header | Temple -> Temple (`pages/temple.html`) |
-| Header | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
 | Header | Puja Services -> Puja Services (`pages/puja-services.html`) |
-| Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
 | Contact | (425) 766-3352 -> starts a phone call (`tel:+14257663352`) |
@@ -251,8 +161,8 @@ This event page has no linked footer controls.
 | Form | Subject / Category -> preselected by `topic`, `subject`, or `priest` URL context |
 | Form | Submission Coming Soon -> disabled placeholder; no action |
 | Footer | Temple -> Temple (`pages/temple.html`) |
-| Footer | Programs & Events -> Programs & Events (`pages/programs-events.html`) |
-| Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |
+| Footer | Events -> homepage Events section (`../index.html#events`) |
+| Footer | Directions & Contact -> homepage Visit section (`../index.html#visit`) |
 | Footer | Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Footer | Send an Inquiry -> current page (`pages/contact.html`) |
 

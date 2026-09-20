@@ -205,16 +205,22 @@
   .nav-inner { min-height: 76px; gap: 6px; padding: 6px 14px; }
   .brand { min-width: 0; flex: 1 1 auto; gap: 8px; }
   .brand img { width: 54px; height: 54px; }
-  .nav-brand-name { min-width: 0; overflow: hidden; }
-  .nav-brand-name b,
-  .nav-brand-name small { font-size: clamp(0.58rem, 2.3vw, 0.82rem); }
+  .nav-brand-name {
+    min-width: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    overflow: visible;
+  }
+  .nav-brand-name b { font-size: clamp(0.9rem, 4vw, 1rem); }
+  .nav-brand-name small { font-size: clamp(0.62rem, 2.8vw, 0.72rem); }
   .nav-links.open { padding-right: 14px; padding-left: 14px; }
 }
 
 @media (max-width: 360px) {
   .brand img { width: 48px; height: 48px; }
-  .nav-brand-name b,
-  .nav-brand-name small { font-size: 0.54rem; }
+  .nav-brand-name b { font-size: 0.82rem; }
+  .nav-brand-name small { font-size: 0.56rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

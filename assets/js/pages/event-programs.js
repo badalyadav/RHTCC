@@ -1,9 +1,9 @@
 (() => {
   const schedule = window.templeProgramSchedule;
-  const calendarEvents = window.templeCalendarEvents;
+  const eventListings = window.templeEventListings;
   const flyerEvents = window.templeFlyerEvents || [];
-  if (!schedule || !Array.isArray(calendarEvents) || !Array.isArray(flyerEvents)) {
-    console.error('Event data is unavailable. Load the program schedule and generated calendar events before the renderer.');
+  if (!schedule || !Array.isArray(eventListings) || !Array.isArray(flyerEvents)) {
+    console.error('Event data is unavailable. Load the program schedule and generated event listings before the renderer.');
     return;
   }
 
@@ -26,7 +26,7 @@
 
   const normalizeTitle = (title = '') => title.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-  const events = calendarEvents.map((event) => ({ ...event, truths: ['calendar'] }));
+  const events = eventListings.map((event) => ({ ...event, truths: ['listing'] }));
   flyerEvents.forEach((flyerEvent) => {
     const flyerStem = assetStem(flyerEvent.flyerUrl || flyerEvent.image);
     const match = events.find((event) => (
@@ -52,12 +52,6 @@
     const [year, month, day] = dateValue.split('-').map(Number);
     return new Date(year, month - 1, day);
   };
-
-  const toDateKey = (date) => [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    String(date.getDate()).padStart(2, '0'),
-  ].join('-');
 
   const templeNowParts = Object.fromEntries(
     new Intl.DateTimeFormat('en-CA', {
@@ -138,14 +132,96 @@
     ? href
     : new URL(href, siteRootUrl).href);
 
-  const renderEventIcon = (event) => {
-    const icon = createElement('span', `event-source-icon source-icon-${event.source}`);
-    icon.setAttribute('aria-hidden', 'true');
-    const graphic = createElement('i');
-    graphic.dataset.lucide = event.icon || (event.source === 'panchang' ? 'moon-star' : 'bell');
-    icon.append(graphic);
-    return icon;
+  const theater = createElement('dialog', 'flyer-theater');
+  theater.setAttribute('aria-label', 'Flyer viewer');
+  const theaterShell = createElement('div', 'flyer-theater-shell');
+  const theaterClose = createElement('button', 'flyer-theater-close', '×');
+  theaterClose.type = 'button';
+  theaterClose.setAttribute('aria-label', 'Close flyer viewer');
+  const theaterPrevious = createElement('button', 'flyer-theater-arrow previous', '‹');
+  theaterPrevious.type = 'button';
+  theaterPrevious.setAttribute('aria-label', 'Show previous flyer');
+  const theaterNext = createElement('button', 'flyer-theater-arrow next', '›');
+  theaterNext.type = 'button';
+  theaterNext.setAttribute('aria-label', 'Show next flyer');
+  const theaterFigure = createElement('figure', 'flyer-theater-figure');
+  const theaterImage = createElement('img', 'flyer-theater-image');
+  const theaterCaption = createElement('figcaption', 'flyer-theater-caption');
+  const theaterTitle = createElement('strong', 'flyer-theater-title');
+  const theaterStatus = createElement('span', 'flyer-theater-status');
+  theaterStatus.setAttribute('aria-live', 'polite');
+  theaterCaption.append(theaterTitle, theaterStatus);
+  theaterFigure.append(theaterImage, theaterCaption);
+  theaterShell.append(theaterClose, theaterPrevious, theaterFigure, theaterNext);
+  theater.append(theaterShell);
+  document.body.append(theater);
+
+  let theaterEvents = [];
+  let theaterIndex = 0;
+  let theaterTrigger = null;
+
+  const showTheaterFlyer = (index) => {
+    if (!theaterEvents.length) return;
+    theaterIndex = (index + theaterEvents.length) % theaterEvents.length;
+    const event = theaterEvents[theaterIndex];
+    const imageSource = event.image || event.flyerUrl;
+    theaterImage.src = resolveUrl(imageSource);
+    theaterImage.alt = event.imageAlt || `${event.title} flyer`;
+    theaterTitle.textContent = event.title;
+    theaterStatus.textContent = `${theaterIndex + 1} of ${theaterEvents.length}`;
+    const hasMultipleFlyers = theaterEvents.length > 1;
+    theaterPrevious.hidden = !hasMultipleFlyers;
+    theaterNext.hidden = !hasMultipleFlyers;
   };
+
+  const openTheater = (items, index, trigger) => {
+    theaterEvents = items;
+    theaterTrigger = trigger;
+    showTheaterFlyer(index);
+    document.body.classList.add('theater-open');
+    theater.showModal();
+    theaterClose.focus();
+  };
+
+  const closeTheater = () => theater.close();
+  theaterClose.addEventListener('click', closeTheater);
+  theaterPrevious.addEventListener('click', () => showTheaterFlyer(theaterIndex - 1));
+  theaterNext.addEventListener('click', () => showTheaterFlyer(theaterIndex + 1));
+  theater.addEventListener('click', (event) => {
+    if (event.target === theater) closeTheater();
+  });
+  theater.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showTheaterFlyer(theaterIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showTheaterFlyer(theaterIndex + 1);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closeTheater();
+    }
+  });
+  theater.addEventListener('close', () => {
+    document.body.classList.remove('theater-open');
+    theaterTrigger?.focus();
+    theaterTrigger = null;
+  });
+
+  let pointerStartX = null;
+  theaterFigure.addEventListener('pointerdown', (event) => {
+    pointerStartX = event.clientX;
+  });
+  theaterFigure.addEventListener('pointerup', (event) => {
+    if (pointerStartX === null) return;
+    const distance = event.clientX - pointerStartX;
+    pointerStartX = null;
+    if (Math.abs(distance) < 45) return;
+    showTheaterFlyer(theaterIndex + (distance < 0 ? 1 : -1));
+  });
+  theaterFigure.addEventListener('pointercancel', () => {
+    pointerStartX = null;
+  });
 
   const renderEventCard = (event, index) => {
     const destination = event.flyerUrl || event.detailUrl || event.registrationUrl;
@@ -153,12 +229,15 @@
     const timingLabel = event.date
       ? formatEventDate(event)
       : event.scheduleLabel || (event.dayLabel ? `Every ${event.dayLabel}` : '');
-    const card = createElement(destination ? 'a' : 'article', 'event-slide');
+    const card = createElement(imageSource ? 'button' : destination ? 'a' : 'article', 'event-slide');
     card.id = `event-${event.id}`;
     card.dataset.eventIndex = String(index);
     card.dataset.eventTitle = event.title;
     card.setAttribute('aria-label', `${event.title} flyer${timingLabel ? `, ${timingLabel}` : ''}`);
-    if (destination) {
+    if (imageSource) {
+      card.type = 'button';
+      card.setAttribute('aria-haspopup', 'dialog');
+    } else if (destination) {
       card.href = resolveUrl(destination);
       if (/^https?:/i.test(destination)) {
         card.target = '_blank';
@@ -241,7 +320,14 @@
       return;
     }
 
-    track.replaceChildren(...visibleEvents.map(renderEventCard));
+    const cards = visibleEvents.map(renderEventCard);
+    const viewableFlyers = visibleEvents.filter((event) => event.image || event.flyerUrl);
+    cards.forEach((card, index) => {
+      const event = visibleEvents[index];
+      if (!event.image && !event.flyerUrl) return;
+      card.addEventListener('click', () => openTheater(viewableFlyers, viewableFlyers.indexOf(event), card));
+    });
+    track.replaceChildren(...cards);
 
     let frame;
     track.addEventListener('scroll', () => {
@@ -341,172 +427,6 @@
   };
 
   renderSchedules();
-
-  const calendarRoot = document.querySelector('[data-program-calendar]');
-  if (calendarRoot) {
-    const grid = calendarRoot.querySelector('[data-calendar-grid]');
-    const monthLabel = calendarRoot.querySelector('[data-calendar-month]');
-    const dayDetail = calendarRoot.querySelector('[data-calendar-day-detail]');
-    const firstUpcomingDate = templeUpcoming[0] ? parseDate(templeUpcoming[0].date) : today;
-    let visibleMonth = new Date(firstUpcomingDate.getFullYear(), firstUpcomingDate.getMonth(), 1);
-    let selectedDateKey = toDateKey(firstUpcomingDate);
-
-    const visibleCalendarEvents = () => events;
-
-    const renderDayDetail = (dateKey) => {
-      const date = parseDate(dateKey);
-      const dayEvents = visibleCalendarEvents().filter((event) => eventOccursOn(event, dateKey));
-      const heading = createElement(
-        'h4',
-        '',
-        date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }),
-      );
-      const content = createElement('div', 'calendar-day-detail-events');
-      if (dayEvents.length === 0) {
-        content.append(createElement('p', 'calendar-day-empty', 'No events are listed for this date.'));
-      } else {
-        dayEvents.forEach((event) => {
-          const row = createElement('article', `calendar-detail-event source-${event.source}`);
-          const imageSource = event.image || event.flyerUrl;
-          if (imageSource) {
-            const image = createElement('img', 'calendar-detail-image');
-            image.src = resolveUrl(imageSource);
-            image.alt = event.imageAlt || `${event.title} flyer`;
-            image.loading = 'lazy';
-            image.decoding = 'async';
-            row.append(image);
-          } else {
-            row.append(renderEventIcon(event));
-          }
-          const copy = createElement('div', 'calendar-detail-copy');
-          copy.append(createElement('strong', '', event.title));
-          const displayType = event.source === 'panchang'
-            ? (event.category === 'festival' ? 'Hindu Festival' : 'Calendar Observance')
-            : event.typeLabel;
-          const timing = event.startTime || event.timeLabel ? formatEventTime(event) : '';
-          const meta = [displayType, timing, event.venue].filter(Boolean);
-          copy.append(createElement('small', '', meta.join(' · ')));
-          if (event.description) copy.append(createElement('p', '', event.description));
-          const destination = event.detailUrl || event.flyerUrl || event.registrationUrl || event.contactUrl || event.websiteUrl;
-          if (destination) {
-            const action = createElement('a', 'calendar-detail-link', event.flyerUrl ? 'View flyer' : 'Learn more');
-            action.href = resolveUrl(destination);
-            if (/^https?:/i.test(destination)) {
-              action.target = '_blank';
-              action.rel = 'noopener';
-            }
-            copy.append(action);
-          }
-          row.append(copy);
-          content.append(row);
-        });
-      }
-      dayDetail.replaceChildren(heading, content);
-    };
-
-    const renderCalendar = () => {
-      const year = visibleMonth.getFullYear();
-      const month = visibleMonth.getMonth();
-      const monthStartDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      monthLabel.textContent = visibleMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-      const cells = [];
-      for (let blank = 0; blank < monthStartDay; blank += 1) {
-        const empty = createElement('span', 'calendar-day is-empty');
-        empty.setAttribute('aria-hidden', 'true');
-        empty.setAttribute('role', 'gridcell');
-        cells.push(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day += 1) {
-        const date = new Date(year, month, day);
-        const dateKey = toDateKey(date);
-        const dayEvents = visibleCalendarEvents().filter((event) => eventOccursOn(event, dateKey));
-        const dayCell = createElement('button', 'calendar-day');
-        dayCell.dataset.date = dateKey;
-        dayCell.setAttribute('role', 'gridcell');
-        dayCell.type = 'button';
-        const accessibleDate = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        const accessibleEvents = dayEvents.map((event) => event.title).join(', ');
-        dayCell.setAttribute('aria-label', accessibleEvents ? `${accessibleDate}: ${accessibleEvents}` : accessibleDate);
-        if (dateKey === todayKey) dayCell.classList.add('is-today');
-        if (dateKey === selectedDateKey) {
-          dayCell.classList.add('is-selected');
-          dayCell.setAttribute('aria-pressed', 'true');
-        } else {
-          dayCell.setAttribute('aria-pressed', 'false');
-        }
-        const flyerEvent = dayEvents.find((event) => event.image || event.flyerUrl);
-        if (flyerEvent) {
-          const glimpse = createElement('img', 'calendar-day-flyer');
-          glimpse.src = resolveUrl(flyerEvent.image || flyerEvent.flyerUrl);
-          glimpse.alt = '';
-          glimpse.loading = 'lazy';
-          glimpse.decoding = 'async';
-          glimpse.setAttribute('aria-hidden', 'true');
-          dayCell.append(glimpse);
-          dayCell.classList.add('has-flyer');
-        }
-        dayCell.append(createElement('span', 'calendar-day-number', String(day)));
-
-        const labels = createElement('span', 'calendar-day-events');
-        dayEvents.slice(0, 1).forEach((event) => {
-          const label = createElement('span', `calendar-event-label category-${event.category} source-${event.source}`);
-          const icon = createElement('i');
-          icon.dataset.lucide = event.icon || (event.source === 'panchang' ? 'moon-star' : 'bell');
-          label.append(icon, createElement('span', '', event.title));
-          labels.append(label);
-        });
-        if (dayEvents.length > 1) {
-          const count = createElement('span', 'calendar-event-count', `+${dayEvents.length - 1}`);
-          count.setAttribute('aria-hidden', 'true');
-          labels.append(count);
-        }
-        if (dayEvents.length > 1) labels.append(createElement('span', 'calendar-more', `+${dayEvents.length - 1} more`));
-        dayCell.append(labels);
-        dayCell.addEventListener('click', () => {
-          selectedDateKey = dateKey;
-          grid.querySelectorAll('.calendar-day[data-date]').forEach((cell) => {
-            const selected = cell.dataset.date === selectedDateKey;
-            cell.classList.toggle('is-selected', selected);
-            cell.setAttribute('aria-pressed', String(selected));
-          });
-          renderDayDetail(selectedDateKey);
-        });
-        cells.push(dayCell);
-      }
-
-      const trailingBlanks = (7 - (cells.length % 7)) % 7;
-      for (let blank = 0; blank < trailingBlanks; blank += 1) {
-        const empty = createElement('span', 'calendar-day is-empty');
-        empty.setAttribute('aria-hidden', 'true');
-        empty.setAttribute('role', 'gridcell');
-        cells.push(empty);
-      }
-
-      grid.replaceChildren(...cells);
-      renderDayDetail(selectedDateKey);
-      window.lucide?.createIcons();
-    };
-
-    calendarRoot.querySelector('[data-calendar-previous]').addEventListener('click', () => {
-      visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
-      selectedDateKey = toDateKey(visibleMonth);
-      renderCalendar();
-    });
-    calendarRoot.querySelector('[data-calendar-next]').addEventListener('click', () => {
-      visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
-      selectedDateKey = toDateKey(visibleMonth);
-      renderCalendar();
-    });
-    calendarRoot.querySelector('[data-calendar-today]').addEventListener('click', () => {
-      visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-      selectedDateKey = todayKey;
-      renderCalendar();
-    });
-    renderCalendar();
-  }
 
   window.lucide?.createIcons();
 })();
