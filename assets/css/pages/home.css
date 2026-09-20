@@ -336,54 +336,13 @@ section { padding: 74px 0; }
 /* ============================================================
    Recurring programs
    ============================================================ */
-.recurring-programs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+.recurring-flyer-experience .event-track {
+  grid-auto-columns: calc((100% - 44px) / 3);
+  align-items: start;
 }
-.recurring-program-card {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1fr);
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
-}
-.recurring-program-flyer {
-  min-height: 280px;
-  display: block;
-  overflow: hidden;
-  background: var(--cream);
-}
-.recurring-program-flyer img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-.recurring-program-copy {
-  min-width: 0;
-  padding: 28px 24px;
-  align-content: center;
-}
-.recurring-program-schedule {
-  display: block;
-  color: var(--maroon);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.recurring-program-copy h3 { margin-top: 8px; font-size: 1.4rem; }
-.recurring-program-copy p { margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
-.recurring-program-link {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--maroon);
-  font-size: 0.82rem;
-  font-weight: 700;
+.recurring-flyer-experience .event-slide-media {
+  height: auto;
+  aspect-ratio: 4 / 5;
 }
 .recurring-sponsorship {
   display: grid;
@@ -411,8 +370,6 @@ section { padding: 74px 0; }
 .recurring-sponsorship h3 { color: #fff; }
 .recurring-sponsorship p { margin-top: 4px; color: rgba(255, 255, 255, 0.8); font-size: 0.88rem; }
 .recurring-sponsorship .btn { white-space: nowrap; }
-.recurring-programs-empty { text-align: center; }
-
 .events-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -828,7 +785,7 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .featured-home-event { grid-template-columns: 1fr; }
   .home-event-image { height: auto; max-height: none; object-fit: contain; }
   .services-grid { grid-template-columns: 1fr; }
-  .recurring-programs-grid { grid-template-columns: 1fr; }
+  .recurring-flyer-experience .event-track { grid-auto-columns: calc((100% - 22px) / 2); }
   .service-item { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(201, 150, 46, 0.28); }
   .service-item:last-child { border-bottom: 0; }
   .priests-grid { grid-template-columns: 1fr; max-width: 620px; }
@@ -875,9 +832,7 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .events .section-head p,
   .events .section-head .divider { display: none; }
   .events .section-head h1 { margin: 0; font-size: 1.55rem; }
-  .recurring-program-card { grid-template-columns: 120px minmax(0, 1fr); }
-  .recurring-program-flyer { min-height: 230px; }
-  .recurring-program-copy { padding: 22px 18px; }
+  .recurring-flyer-experience .event-track { grid-auto-columns: calc(100% - 26px); }
   .recurring-sponsorship { grid-template-columns: auto minmax(0, 1fr); padding: 22px 18px; }
   .recurring-sponsorship .btn { grid-column: 1 / -1; width: 100%; }
   .next-event { margin-top: 0; padding: 0; }

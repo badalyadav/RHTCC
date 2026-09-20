@@ -104,14 +104,23 @@
           <span class="eyebrow">Join Us Every Week</span>
           <h2>Recurring Programs</h2>
           <div class="divider"></div>
-          <p>These featured devotional programs return each week and welcome both participants and sponsors.</p>
+          <p>These programs happen on a recurring schedule or are offered upon special sponsorship.</p>
         </div>
-        <div class="recurring-programs-grid" data-recurring-programs></div>
+        <div class="event-experience recurring-flyer-experience" data-event-experience data-event-source="recurring">
+          <div class="event-track-shell">
+            <button class="event-track-arrow previous" type="button" data-event-previous aria-label="Show previous recurring program">←</button>
+            <div class="event-track" data-event-track aria-label="Recurring and upon-request program flyers">
+              <div class="events-coming-soon"><h3>Coming soon</h3><p>Recurring program details will be posted here.</p></div>
+            </div>
+            <button class="event-track-arrow next" type="button" data-event-next aria-label="Show next recurring program">→</button>
+          </div>
+          <p class="event-position visually-hidden" data-event-status aria-live="polite"></p>
+        </div>
         <aside class="recurring-sponsorship">
           <span class="recurring-sponsorship-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span>
           <div>
-            <h3>Sponsor a Recurring Program</h3>
-            <p>Support an upcoming offering, prasāda, or weekly worship program for your family or a special occasion.</p>
+            <h3>Sponsor a Sundarkand, Rudra Abhishekam, Satyanārāyaṇa Kathā, or Another Program</h3>
+            <p>Choose a program to sponsor for your family, a special occasion, or the wider temple community.</p>
           </div>
           <a class="btn btn-primary" href="pages/contact.html?topic=sponsorship">Ask About Sponsorship</a>
         </aside>

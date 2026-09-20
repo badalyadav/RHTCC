@@ -41,4 +41,13 @@ window.templeProgramSchedule = {
     { id: 'weekend-satsang-saturday', day: 6, dayLabel: 'Saturday', title: 'Satsaṅga & Meditation', time: '6:00 PM', sortTime: '18:00' },
     { id: 'weekend-satsang-sunday', day: 0, dayLabel: 'Sunday', title: 'Satsaṅga & Meditation', time: '6:00 PM', sortTime: '18:00' },
   ],
+  uponRequestPrograms: [
+    {
+      id: 'satyanarayana-katha-upon-request',
+      title: 'Satyanārāyaṇa Kathā',
+      scheduleLabel: 'Available upon request',
+      summary: 'Arrange a Satyanārāyaṇa Kathā for your family or a special occasion.',
+      flyerUrl: 'assets/flyers/upon-request-satnarayan-katha-sandalwood-balanced.webp',
+    },
+  ],
 };

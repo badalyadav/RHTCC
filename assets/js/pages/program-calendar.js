@@ -118,11 +118,15 @@
 
   const renderEventCard = (event, index) => {
     const destination = event.flyerUrl || event.detailUrl || event.registrationUrl;
+    const imageSource = event.image || event.flyerUrl;
+    const timingLabel = event.date
+      ? formatEventDate(event)
+      : event.scheduleLabel || (event.dayLabel ? `Every ${event.dayLabel}` : '');
     const card = createElement(destination ? 'a' : 'article', 'event-slide');
     card.id = `event-${event.id}`;
     card.dataset.eventIndex = String(index);
     card.dataset.eventTitle = event.title;
-    card.setAttribute('aria-label', `${event.title} flyer, ${formatEventDate(event)}`);
+    card.setAttribute('aria-label', `${event.title} flyer${timingLabel ? `, ${timingLabel}` : ''}`);
     if (destination) {
       card.href = resolveUrl(destination);
       if (/^https?:/i.test(destination)) {
@@ -133,10 +137,10 @@
       card.tabIndex = 0;
     }
 
-    if (event.image) {
+    if (imageSource) {
       const media = createElement('div', 'event-slide-media');
       const image = createElement('img', 'event-slide-image');
-      image.src = resolveUrl(event.image);
+      image.src = resolveUrl(imageSource);
       image.alt = event.imageAlt || `${event.title} flyer`;
       image.loading = index === 0 ? 'eager' : 'lazy';
       image.decoding = 'async';
@@ -161,14 +165,20 @@
 
     const status = experience.querySelector('[data-event-status]');
     if (status) status.textContent = `${index + 1} of ${cards.length}: ${cards[index].dataset.eventTitle}`;
-    experience.querySelector('[data-event-previous]')?.toggleAttribute('disabled', index === 0);
-    experience.querySelector('[data-event-next]')?.toggleAttribute('disabled', index === cards.length - 1);
+    const track = cards[0].parentElement;
+    const hasOverflow = track.scrollWidth > track.clientWidth + 1;
+    const previous = experience.querySelector('[data-event-previous]');
+    const next = experience.querySelector('[data-event-next]');
+    previous?.toggleAttribute('hidden', !hasOverflow);
+    next?.toggleAttribute('hidden', !hasOverflow);
+    previous?.toggleAttribute('disabled', index === 0);
+    next?.toggleAttribute('disabled', index === cards.length - 1);
     experience.dataset.activeEvent = String(index);
 
     if (scrollCard) {
-      const maxScroll = Math.max(0, cards[0].parentElement.scrollWidth - cards[0].parentElement.clientWidth);
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       const targetScroll = cards.length === 1 ? 0 : (index / (cards.length - 1)) * maxScroll;
-      cards[0].parentElement.scrollTo({
+      track.scrollTo({
         left: targetScroll,
         behavior: reducedMotion.matches ? 'auto' : 'smooth',
       });
@@ -177,14 +187,23 @@
 
   const initializeEventExperience = (experience) => {
     const track = experience.querySelector('[data-event-track]');
-    const limit = Number(experience.dataset.eventLimit || templeUpcoming.length);
-    const visibleEvents = templeUpcoming.slice(0, limit);
+    const recurringPrograms = [
+      ...schedule.weeklyPrograms
+        .filter((program) => program.flyerUrl)
+        .map((program) => ({ ...program, scheduleLabel: `Every ${program.dayLabel} · ${program.time}` })),
+      ...(schedule.uponRequestPrograms || []),
+    ];
+    const availableEvents = experience.dataset.eventSource === 'recurring'
+      ? recurringPrograms
+      : templeUpcoming;
+    const limit = Number(experience.dataset.eventLimit || availableEvents.length);
+    const visibleEvents = availableEvents.slice(0, limit);
 
     if (visibleEvents.length === 0) {
       const empty = createElement('div', 'events-coming-soon');
       empty.append(
         createElement('h3', '', 'More events are coming soon'),
-        createElement('p', '', 'Please check the regular weekly schedule below or contact the temple for the latest update.'),
+        createElement('p', '', 'Please check the regular weekly schedule or contact the temple for the latest update.'),
       );
       track.replaceChildren(empty);
       experience.querySelectorAll('[data-event-previous], [data-event-next]').forEach((button) => button.remove());
@@ -248,38 +267,6 @@
         icon.append(graphic);
         row.append(icon, createElement('span', '', program.title), createElement('strong', '', program.time));
         return row;
-      }));
-    });
-
-    document.querySelectorAll('[data-recurring-programs]').forEach((container) => {
-      const recurringPrograms = schedule.weeklyPrograms.filter((program) => program.flyerUrl);
-      if (recurringPrograms.length === 0) {
-        container.replaceChildren(createElement('p', 'recurring-programs-empty', 'Recurring program details will be posted here.'));
-        return;
-      }
-
-      container.replaceChildren(...recurringPrograms.map((program) => {
-        const card = createElement('article', 'recurring-program-card');
-        const flyerLink = createElement('a', 'recurring-program-flyer');
-        flyerLink.href = resolveUrl(program.flyerUrl);
-        flyerLink.setAttribute('aria-label', `View ${program.title} flyer`);
-        const image = createElement('img');
-        image.src = resolveUrl(program.flyerUrl);
-        image.alt = `${program.title} recurring program flyer`;
-        image.loading = 'lazy';
-        flyerLink.append(image);
-
-        const copy = createElement('div', 'recurring-program-copy');
-        copy.append(
-          createElement('span', 'recurring-program-schedule', `Every ${program.dayLabel} · ${program.time}`),
-          createElement('h3', '', program.title),
-          createElement('p', '', program.summary),
-        );
-        const viewFlyer = createElement('a', 'recurring-program-link', 'View program flyer →');
-        viewFlyer.href = resolveUrl(program.flyerUrl);
-        copy.append(viewFlyer);
-        card.append(flyerLink, copy);
-        return card;
       }));
     });
 
