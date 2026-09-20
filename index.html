@@ -54,10 +54,10 @@
     <section class="events event-discovery" id="events">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Coming Up</span>
-          <h1>Upcoming Events</h1>
+          <span class="eyebrow">Temple Programs</span>
+          <h1>Events &amp; Announcements</h1>
           <div class="divider"></div>
-          <p>Swipe through the latest temple flyers.</p>
+          <p>The latest RHTCC program flyers, all in one place.</p>
         </div>
         <div class="event-experience home-flyer-experience" data-event-experience data-event-limit="6">
           <div class="event-track-shell">
@@ -67,12 +67,54 @@
             </div>
             <button class="event-track-arrow next" type="button" data-event-next aria-label="Show next event">→</button>
           </div>
-          <div class="timeline-shell">
-            <span class="timeline-caption">Timeline</span>
-            <div class="event-timeline" data-event-timeline aria-label="Upcoming event dates"></div>
-          </div>
           <p class="event-position visually-hidden" data-event-status aria-live="polite"></p>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ DAILY & WEEKLY PROGRAMS ============ -->
+    <section class="program-highlights" id="weekly-programs">
+      <div class="container">
+        <div class="section-head center schedule-heading">
+          <span class="eyebrow">Our Regular Rhythm</span>
+          <h2>Daily &amp; Weekly Programs</h2>
+          <div class="divider"></div>
+          <p>Plan your visit around daily Ārtī and recurring devotional programs throughout the week.</p>
+        </div>
+        <div class="programs-grid">
+          <article class="weekly-panel">
+            <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div><h3>Weekly Programs</h3><p>A different devotion for every day</p></div></div>
+            <div class="week-list" data-weekly-programs="programs"></div>
+            <p class="weekly-note">Special festival schedules are shared in Events &amp; Announcements when confirmed.</p>
+          </article>
+          <aside class="daily-panel">
+            <div class="panel-heading"><span class="panel-icon" aria-hidden="true"><i data-lucide="flame"></i></span><div><h3>Daily Ārtī</h3><p>Offered every day of the week</p></div></div>
+            <div data-daily-programs="programs"></div>
+            <p class="daily-note">Darśana is available daily during temple hours.</p>
+          </aside>
+        </div>
+        <div class="programs-action"><a class="btn btn-outline" href="pages/programs-events.html#calendar">View Full Temple Calendar</a></div>
+      </div>
+    </section>
+
+    <!-- ============ RECURRING PROGRAMS ============ -->
+    <section class="recurring-programs" id="recurring-programs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Join Us Every Week</span>
+          <h2>Recurring Programs</h2>
+          <div class="divider"></div>
+          <p>These featured devotional programs return each week and welcome both participants and sponsors.</p>
+        </div>
+        <div class="recurring-programs-grid" data-recurring-programs></div>
+        <aside class="recurring-sponsorship">
+          <span class="recurring-sponsorship-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span>
+          <div>
+            <h3>Sponsor a Recurring Program</h3>
+            <p>Support an upcoming offering, prasāda, or weekly worship program for your family or a special occasion.</p>
+          </div>
+          <a class="btn btn-primary" href="pages/contact.html?topic=sponsorship">Ask About Sponsorship</a>
+        </aside>
       </div>
     </section>
 

@@ -57,106 +57,16 @@ html { scroll-snap-type: y proximity; }
 .icon-panchang { color: #7a5713; background: #f8e9bd; }
 .icon-regular { color: var(--maroon); background: #f8ded3; }
 
-.schedule-heading { margin-bottom: 38px; }
-
-.programs-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
-  align-items: start;
-  gap: 28px;
-}
-
-.weekly-panel,
-.daily-panel {
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-sm);
-}
-
-.weekly-panel {
-  background: #fff;
-  border: 1px solid var(--line);
-}
-
-.daily-panel {
-  color: var(--maroon-dark);
-  background: var(--surface-featured-gradient);
-  border-top: 4px solid var(--maroon);
-}
-
-.panel-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.panel-heading h2 { font-size: 1.45rem; }
-.panel-heading p { margin-top: 3px; color: var(--muted); font-size: 0.86rem; }
-.daily-panel .panel-heading h2 { color: var(--maroon-dark); }
-.daily-panel .panel-heading p { color: #64271d; }
-
-.panel-icon,
-.aarti-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  color: var(--saffron);
-  border-radius: 50%;
-}
-
-.panel-icon {
-  width: 46px;
-  height: 46px;
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-}
-
-.daily-panel .panel-icon,
-.aarti-icon {
-  color: var(--maroon-dark);
-  background: rgba(255, 255, 255, 0.26);
-  border: 1px solid rgba(84, 32, 40, 0.2);
-}
-
-.panel-icon svg,
-.aarti-icon svg { width: 21px; height: 21px; stroke-width: 1.8; }
-
-.week-row {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.week-row:last-child { border-bottom: 0; }
-.day-name { color: var(--saffron); font-family: 'Marcellus', serif; }
-.program-name { color: var(--indigo); font-weight: 500; }
-.week-row time { color: var(--saffron); font-weight: 600; white-space: nowrap; }
-
-.aarti-time {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 19px 0;
-  border-bottom: 1px solid rgba(84, 32, 40, 0.2);
-}
-
-.aarti-icon { width: 40px; height: 40px; }
-.aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; }
-.aarti-time strong { color: var(--maroon-dark); white-space: nowrap; }
-.daily-note { margin-top: 20px; color: #64271d; font-size: 0.84rem; text-align: center; }
-.weekly-note { margin-top: 18px; padding-top: 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.8rem; }
-
 .upcoming-events {
-  min-height: calc(100svh - var(--sticky-nav-height));
-  padding-top: 54px;
+  padding: 52px 0 60px;
   scroll-margin-top: var(--sticky-nav-height);
 }
 .upcoming-events .section-head { margin-bottom: 30px; }
+.upcoming-events .event-track { align-items: start; }
+.upcoming-events .event-slide-media {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
 .event-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 
 .program-event {
@@ -395,7 +305,6 @@ button.calendar-day:hover { background: #fffaf0; }
 @media (max-width: 960px) {
   .section-jump { margin-top: 0; }
   .section-jump-grid { width: 100%; max-width: none; border-right: 0; border-left: 0; border-radius: 0; box-shadow: var(--shadow-sm); }
-  .programs-grid { grid-template-columns: 1fr; }
   .event-list { grid-template-columns: 1fr; }
   .program-event.featured-event { grid-column: auto; }
 }
@@ -403,19 +312,13 @@ button.calendar-day:hover { background: #fffaf0; }
 @media (max-width: 640px) {
   html { scroll-snap-type: y proximity; }
 
-  .upcoming-events { min-height: calc(100svh - var(--sticky-nav-height)); padding-top: 38px; }
+  .upcoming-events { padding: 38px 0 44px; }
   .page-hero { height: auto; min-height: 420px; }
   .section-jump-grid { grid-template-columns: 1fr; padding: 8px 18px; }
   .section-jump a { padding: 12px 0; }
   .section-jump a + a { border-top: 1px solid var(--line); border-left: 0; }
   .jump-icon { width: 42px; height: 42px; }
   .schedule-heading { margin-bottom: 28px; }
-  .weekly-panel, .daily-panel { padding: 22px 18px; }
-  .week-row { grid-template-columns: 1fr auto; align-items: start; gap: 3px 12px; }
-  .day-name { grid-column: 1 / -1; font-size: 0.9rem; }
-  .week-row time { grid-column: 2; grid-row: 2; }
-  .aarti-time { grid-template-columns: 38px minmax(0, 1fr); }
-  .aarti-time strong { grid-column: 2; }
   .event-body { grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding: 20px 16px; }
   .calendar-section {
     min-height: calc(100svh - 76px);

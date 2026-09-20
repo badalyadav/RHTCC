@@ -107,50 +107,6 @@
     ? href
     : new URL(href, siteRootUrl).href);
 
-  const appendLink = (parent, label, href, className) => {
-    const link = createElement('a', className, label);
-    link.href = resolveUrl(href);
-    if (/^https?:/i.test(href)) {
-      link.target = '_blank';
-      link.rel = 'noopener';
-    }
-    parent.append(link);
-  };
-
-  const googleCalendarUrl = (event) => {
-    const multiDay = eventEndKey(event) !== event.date;
-    let dates;
-    if (event.startTime) {
-      const start = `${event.date.replaceAll('-', '')}T${event.startTime.replace(':', '')}00`;
-      const endTime = event.endTime || event.startTime;
-      const end = `${event.date.replaceAll('-', '')}T${endTime.replace(':', '')}00`;
-      dates = `${start}/${end}`;
-    } else {
-      const exclusiveEnd = parseDate(eventEndKey(event));
-      exclusiveEnd.setDate(exclusiveEnd.getDate() + 1);
-      dates = `${event.date.replaceAll('-', '')}/${toDateKey(exclusiveEnd).replaceAll('-', '')}`;
-    }
-
-    const details = [event.description, (event.timeLabel || event.startTime) ? formatEventTime(event) : '']
-      .filter(Boolean)
-      .join('\n');
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: event.title,
-      dates,
-      details,
-      location: `${event.venue || schedule.temple.venue}, ${schedule.temple.address}`,
-      ctz: schedule.timezone,
-    });
-    if (multiDay && event.startTime) {
-      const occurrenceCount = Math.round(
-        (parseDate(eventEndKey(event)) - parseDate(event.date)) / 86400000,
-      ) + 1;
-      params.set('recur', `RRULE:FREQ=DAILY;COUNT=${occurrenceCount}`);
-    }
-    return `https://calendar.google.com/calendar/render?${params}`;
-  };
-
   const renderEventIcon = (event) => {
     const icon = createElement('span', `event-source-icon source-icon-${event.source}`);
     icon.setAttribute('aria-hidden', 'true');
@@ -160,23 +116,22 @@
     return icon;
   };
 
-  const renderEventActions = (event) => {
-    const actions = createElement('div', 'event-actions');
-    if (event.registrationUrl) appendLink(actions, 'Register', event.registrationUrl, 'event-action event-action-primary');
-    else if (event.detailUrl) appendLink(actions, 'Event details', event.detailUrl, 'event-action event-action-primary');
-    else if (event.flyerUrl) appendLink(actions, 'View flyer', event.flyerUrl, 'event-action event-action-primary');
-
-    appendLink(actions, 'Add to calendar', googleCalendarUrl(event), 'event-action event-action-secondary calendar-add');
-    if (event.contactUrl) appendLink(actions, 'Ask a question', event.contactUrl, 'event-action event-action-secondary');
-    return actions;
-  };
-
   const renderEventCard = (event, index) => {
-    const card = createElement('article', 'event-slide');
+    const destination = event.flyerUrl || event.detailUrl || event.registrationUrl;
+    const card = createElement(destination ? 'a' : 'article', 'event-slide');
     card.id = `event-${event.id}`;
     card.dataset.eventIndex = String(index);
-    card.tabIndex = 0;
-    card.setAttribute('aria-label', `${event.title}, ${formatEventDate(event)}`);
+    card.dataset.eventTitle = event.title;
+    card.setAttribute('aria-label', `${event.title} flyer, ${formatEventDate(event)}`);
+    if (destination) {
+      card.href = resolveUrl(destination);
+      if (/^https?:/i.test(destination)) {
+        card.target = '_blank';
+        card.rel = 'noopener';
+      }
+    } else {
+      card.tabIndex = 0;
+    }
 
     if (event.image) {
       const media = createElement('div', 'event-slide-media');
@@ -187,50 +142,25 @@
       image.decoding = 'async';
       media.append(image);
       card.append(media);
+    } else {
+      const placeholder = createElement('div', 'event-slide-media event-slide-placeholder');
+      placeholder.append(
+        createElement('span', 'eyebrow', formatEventDate(event, true)),
+        createElement('h3', '', event.title),
+      );
+      card.append(placeholder);
     }
-
-    const body = createElement('div', 'event-slide-body');
-    const label = createElement('div', 'event-label');
-    label.append(renderEventIcon(event), createElement('span', 'event-type', event.typeLabel));
-    const title = createElement('h3', '', event.title);
-    const facts = createElement('dl', 'event-facts');
-    [
-      ['calendar-days', 'Date', formatEventDate(event)],
-      ['clock-3', 'Time', formatEventTime(event)],
-      ['map-pin', 'Place', event.venue || schedule.temple.venue],
-    ].forEach(([iconName, term, value]) => {
-      const item = createElement('div', 'event-fact');
-      const icon = createElement('i');
-      icon.dataset.lucide = iconName;
-      icon.setAttribute('aria-hidden', 'true');
-      item.append(icon, createElement('dt', 'visually-hidden', term), createElement('dd', '', value));
-      facts.append(item);
-    });
-    body.append(label, title, facts, createElement('p', 'event-summary', event.description), renderEventActions(event));
-    card.append(body);
     return card;
   };
 
-  const setActiveEvent = (
-    experience,
-    index,
-    { scrollCard = false, scrollTimeline = false, focusTimeline = false } = {},
-  ) => {
+  const setActiveEvent = (experience, index, { scrollCard = false } = {}) => {
     const cards = [...experience.querySelectorAll('.event-slide')];
-    const timelineItems = [...experience.querySelectorAll('.timeline-item')];
-    if (!cards[index] || !timelineItems[index]) return;
+    if (!cards[index]) return;
 
     cards.forEach((card, cardIndex) => card.classList.toggle('is-active', cardIndex === index));
-    timelineItems.forEach((item, itemIndex) => {
-      const active = itemIndex === index;
-      item.classList.toggle('is-active', active);
-      if (active) item.setAttribute('aria-current', 'date');
-      else item.removeAttribute('aria-current');
-      item.tabIndex = active ? 0 : -1;
-    });
 
     const status = experience.querySelector('[data-event-status]');
-    if (status) status.textContent = `${index + 1} of ${cards.length}: ${templeUpcoming[index].title}`;
+    if (status) status.textContent = `${index + 1} of ${cards.length}: ${cards[index].dataset.eventTitle}`;
     experience.querySelector('[data-event-previous]')?.toggleAttribute('disabled', index === 0);
     experience.querySelector('[data-event-next]')?.toggleAttribute('disabled', index === cards.length - 1);
     experience.dataset.activeEvent = String(index);
@@ -243,18 +173,9 @@
         behavior: reducedMotion.matches ? 'auto' : 'smooth',
       });
     }
-    if (scrollTimeline || scrollCard || focusTimeline) {
-      timelineItems[index].scrollIntoView({
-        behavior: reducedMotion.matches ? 'auto' : 'smooth',
-        block: 'nearest',
-        inline: 'center',
-      });
-    }
-    if (focusTimeline) timelineItems[index].focus({ preventScroll: true });
   };
 
   const initializeEventExperience = (experience) => {
-    const timeline = experience.querySelector('[data-event-timeline]');
     const track = experience.querySelector('[data-event-track]');
     const limit = Number(experience.dataset.eventLimit || templeUpcoming.length);
     const visibleEvents = templeUpcoming.slice(0, limit);
@@ -266,37 +187,11 @@
         createElement('p', '', 'Please check the regular weekly schedule below or contact the temple for the latest update.'),
       );
       track.replaceChildren(empty);
-      timeline?.remove();
       experience.querySelectorAll('[data-event-previous], [data-event-next]').forEach((button) => button.remove());
       return;
     }
 
     track.replaceChildren(...visibleEvents.map(renderEventCard));
-    timeline.replaceChildren(...visibleEvents.map((event, index) => {
-      const button = createElement('button', 'timeline-item');
-      button.type = 'button';
-      button.dataset.eventIndex = String(index);
-      button.setAttribute('aria-label', `Show ${event.title}, ${formatEventDate(event)}`);
-      const date = parseDate(event.date);
-      button.append(
-        createElement('span', 'timeline-month', date.toLocaleDateString('en-US', { month: 'short' })),
-        createElement('strong', 'timeline-day', String(date.getDate())),
-        createElement('span', 'timeline-name', event.title),
-      );
-      button.addEventListener('click', () => setActiveEvent(experience, index, { scrollCard: true }));
-      button.addEventListener('keydown', (keyEvent) => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(keyEvent.key)) return;
-        keyEvent.preventDefault();
-        const current = Number(experience.dataset.activeEvent || 0);
-        const nextIndex = keyEvent.key === 'Home'
-          ? 0
-          : keyEvent.key === 'End'
-            ? visibleEvents.length - 1
-            : Math.max(0, Math.min(visibleEvents.length - 1, current + (keyEvent.key === 'ArrowRight' ? 1 : -1)));
-        setActiveEvent(experience, nextIndex, { scrollCard: true, focusTimeline: true });
-      });
-      return button;
-    }));
 
     let frame;
     track.addEventListener('scroll', () => {
@@ -308,7 +203,7 @@
           ? 0
           : Math.round((track.scrollLeft / maxScroll) * (cards.length - 1));
         if (activeIndex !== Number(experience.dataset.activeEvent)) {
-          setActiveEvent(experience, activeIndex, { scrollTimeline: true });
+          setActiveEvent(experience, activeIndex);
         }
       });
     }, { passive: true });
@@ -353,6 +248,38 @@
         icon.append(graphic);
         row.append(icon, createElement('span', '', program.title), createElement('strong', '', program.time));
         return row;
+      }));
+    });
+
+    document.querySelectorAll('[data-recurring-programs]').forEach((container) => {
+      const recurringPrograms = schedule.weeklyPrograms.filter((program) => program.flyerUrl);
+      if (recurringPrograms.length === 0) {
+        container.replaceChildren(createElement('p', 'recurring-programs-empty', 'Recurring program details will be posted here.'));
+        return;
+      }
+
+      container.replaceChildren(...recurringPrograms.map((program) => {
+        const card = createElement('article', 'recurring-program-card');
+        const flyerLink = createElement('a', 'recurring-program-flyer');
+        flyerLink.href = resolveUrl(program.flyerUrl);
+        flyerLink.setAttribute('aria-label', `View ${program.title} flyer`);
+        const image = createElement('img');
+        image.src = resolveUrl(program.flyerUrl);
+        image.alt = `${program.title} recurring program flyer`;
+        image.loading = 'lazy';
+        flyerLink.append(image);
+
+        const copy = createElement('div', 'recurring-program-copy');
+        copy.append(
+          createElement('span', 'recurring-program-schedule', `Every ${program.dayLabel} · ${program.time}`),
+          createElement('h3', '', program.title),
+          createElement('p', '', program.summary),
+        );
+        const viewFlyer = createElement('a', 'recurring-program-link', 'View program flyer →');
+        viewFlyer.href = resolveUrl(program.flyerUrl);
+        copy.append(viewFlyer);
+        card.append(flyerLink, copy);
+        return card;
       }));
     });
 
