@@ -91,9 +91,9 @@ Each row represents one visible link or button in page order. Form links also sh
 | Events | Add to calendar -> prefilled external Google Calendar event |
 | Events | Ask a question -> Contact with event context (`contact.html?topic=<topic>&event=<event>`) |
 | Calendar | Previous / next / Today -> changes the displayed month |
-| Calendar | Show Hindu observances -> reveals or hides the Panchang reference layer |
-| Calendar | Event date -> selected-day details below the mobile calendar grid |
-| Calendar | Open Drik Panchang -> external Redmond-specific Hindu calendar |
+| Calendar | Any date -> selected-day details below the calendar grid |
+| Calendar | Event with flyer -> opens the selected full-resolution flyer |
+| Calendar | Event detail action -> configured flyer, detail, registration, contact, or website destination |
 | CTA | Ask about a program -> Contact (`contact.html?topic=general`) |
 | Footer | Temple -> Temple (`pages/temple.html`) |
 | Footer | Programs & Events -> current page (`pages/programs-events.html`) |

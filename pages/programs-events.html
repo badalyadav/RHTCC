@@ -6,12 +6,12 @@
   <meta name="description" content="What’s on at RHTCC: temple calendar, upcoming festivals, event highlights, daily Ārtī and weekly programs." />
   <title>Events | Redmond Hindu Temple</title>
   <link rel="icon" href="../assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20260918-4" />
-  <link rel="stylesheet" href="../assets/css/pages/programs-events.css?v=20260918-4" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20260920-5" />
+  <link rel="stylesheet" href="../assets/css/pages/programs-events.css?v=20260920-3" />
   <link rel="stylesheet" href="../assets/css/navbar.css" />
 </head>
 <body>
-  <header class="nav"><div class="nav-inner container"><a class="brand" href="../index.html" aria-label="RHTCC home"><img src="../assets/images/brand/logo.svg?v=20260919" alt="RHTCC logo" /><span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="temple.html">Temple</a><a href="programs-events.html" aria-current="page">Events</a><a href="puja-services.html">Pūjā Services</a><a href="visit-support.html">Visit</a><a href="donate.html">Support Us</a></nav><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
+  <header class="nav"><div class="nav-inner container"><a class="brand" href="../index.html" aria-label="RHTCC home"><img src="../assets/images/brand/logo.svg?v=20260919" alt="RHTCC logo" /><span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="temple.html">About Us</a><a href="programs-events.html" aria-current="page">Events</a><a href="puja-services.html">Pūjā Services</a><a href="visit-support.html">Visit</a><a href="donate.html">Support Us</a></nav><button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 
   <main>
     <header class="page-hero">
@@ -64,12 +64,40 @@
       </div>
     </section>
 
+    <section class="recurring-programs" id="recurring-programs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Join Us Every Week</span>
+          <h2>Recurring Programs</h2>
+          <p>These programs happen on a recurring schedule or are offered upon special sponsorship.</p>
+        </div>
+        <div class="event-experience recurring-flyer-experience" data-event-experience data-event-source="recurring">
+          <div class="event-track-shell">
+            <button class="event-track-arrow previous" type="button" data-event-previous aria-label="Show previous recurring program">←</button>
+            <div class="event-track" data-event-track aria-label="Recurring and upon-request program flyers">
+              <div class="events-coming-soon"><h3>Coming soon</h3><p>Recurring program details will be posted here.</p></div>
+            </div>
+            <button class="event-track-arrow next" type="button" data-event-next aria-label="Show next recurring program">→</button>
+          </div>
+          <p class="event-position visually-hidden" data-event-status aria-live="polite"></p>
+        </div>
+        <aside class="recurring-sponsorship">
+          <span class="recurring-sponsorship-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span>
+          <div>
+            <h3>Sponsor a Sundarkand, Rudra Abhishekam, Satyanārāyaṇa Kathā, or Another Program</h3>
+            <p>Choose a program to sponsor for your family, a special occasion, or the wider temple community.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html?topic=sponsorship">Ask About Sponsorship</a>
+        </aside>
+      </div>
+    </section>
+
     <section class="calendar-section" id="calendar">
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">Look further ahead</span>
           <h2>Temple Calendar</h2>
-          <p>RHTCC activities are shown first. Turn on Hindu observances when you want the broader Panchang context.</p>
+          <p>Temple calendar entries and current event flyers are brought together here so you can explore each day in one place.</p>
         </div>
         <div class="calendar-experience" data-program-calendar>
           <div class="calendar-panel">
@@ -80,20 +108,15 @@
                 <button type="button" class="calendar-arrow" data-calendar-next aria-label="Next month">→</button>
                 <button type="button" class="calendar-today" data-calendar-today>Today</button>
               </div>
-              <label class="calendar-source-toggle">
-                <input type="checkbox" data-calendar-observances />
-                <span>Show Hindu observances</span>
-              </label>
             </div>
             <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
             <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Monthly temple calendar"></div>
             <div class="calendar-day-detail" data-calendar-day-detail aria-live="polite"></div>
             <div class="calendar-legend">
-              <span><i class="legend-dot temple-dot"></i>RHTCC event</span>
-              <span><i class="legend-dot festival-dot"></i>Hindu observance</span>
+              <span><i class="legend-dot temple-dot"></i>Calendar event</span>
+              <span><i class="legend-flyer"></i>Flyer available</span>
               <span><i class="legend-ring"></i>Today</span>
             </div>
-            <p class="panchang-note">Observance dates are a general reference for Redmond, Washington. Temple programs are listed separately. <a href="https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026&amp;geoname-id=5808079" target="_blank" rel="noopener">Open Drik Panchang <span aria-hidden="true">↗</span></a></p>
           </div>
         </div>
       </div>
@@ -106,7 +129,7 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="../assets/js/site.js"></script>
   <script src="../content/program-schedule.js?v=20260918-4"></script>
-  <script src="../content/calendar-events.generated.js?v=20260918-4"></script>
-  <script src="../assets/js/pages/program-calendar.js?v=20260918-4"></script>
+  <script src="../content/calendar-events.generated.js?v=20260920-2"></script>
+  <script src="../assets/js/pages/program-calendar.js?v=20260920-2"></script>
 </body>
 </html>

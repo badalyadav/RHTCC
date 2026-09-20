@@ -23,16 +23,16 @@
   --hero-height: 600px;
 
   /* Warm temple surfaces cycle automatically according to section order. */
-  --section-surface-1: linear-gradient(145deg, #fff8ee 0%, #ffe7c7 55%, #ffc98f 100%);
+  --section-surface-1: linear-gradient(145deg, #fffefa 0%, #fffaf1 60%, #f7ead2 100%);
   --section-surface-2: linear-gradient(145deg, #fff9e8 0%, #f5dfaa 55%, #e9c578 100%);
   --section-surface-3: linear-gradient(145deg, #fff4e8 0%, #f2d0ad 55%, #e4aa72 100%);
-  --section-surface-4: linear-gradient(145deg, #fff9f0 0%, #eadcc7 55%, #d9bb98 100%);
+  --section-surface-4: linear-gradient(145deg, #fff5f0 0%, #efd4cd 55%, #d6a29d 100%);
   --section-surface-5: linear-gradient(145deg, #fff7e2 0%, #f0d99f 55%, #deb765 100%);
   --section-surface-6: linear-gradient(145deg, #fff3ee 0%, #ead4c8 55%, #d5aa9d 100%);
   --section-accent-1: #7f431b;
   --section-accent-2: #72500f;
   --section-accent-3: #742e17;
-  --section-accent-4: #714225;
+  --section-accent-4: var(--maroon);
   --section-accent-5: #70460d;
   --section-accent-6: #743a35;
   --surface-featured: #e56f0e;

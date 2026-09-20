@@ -14,7 +14,6 @@ flowchart TD
     home --> support["Support Us"]
 
     programs --> calendar["Temple Calendar"]
-    programs -. optional .-> panchang["Panchang Observances"]
     programs --> event["Complex Event Detail"]
     programs --> registration["Registration"]
     event --> registration
@@ -37,9 +36,9 @@ The logo returns to Home. Every page uses the same primary navigation: Temple, E
 2. On mobile, one flyer is the focus. A short date timeline beneath the flyers
    follows the active item and can also select an event.
 3. The Events page starts with confirmed RHTCC activities, then shows daily and
-   weekly programs, followed by the monthly calendar.
-4. Panchang observances are hidden by default and can be enabled as calendar
-   context. They do not imply that RHTCC is hosting a program.
+   weekly programs, recurring programs, and the monthly calendar.
+4. The calendar combines published calendar records with dated files from the
+   selected flyer directory. Matching records are merged rather than duplicated.
 5. Simple events keep their essential facts and attendance action in the card.
    Only complex or multi-day events that need substantial extra content receive
    a separate detail page.
@@ -88,7 +87,7 @@ Phone and email remain fallback options. They should not replace the main form l
 | --- | --- | --- |
 | `index.html` | Updated | Hero followed by a simple flyer carousel and local timeline |
 | `pages/temple.html` | Updated | Puja and volunteer requests now route to Contact |
-| `pages/programs-events.html` | Updated | Upcoming RHTCC events, regular rhythm, and optional Panchang calendar |
+| `pages/programs-events.html` | Updated | Upcoming RHTCC events, regular rhythm, recurring programs, and unified calendar |
 | `pages/puja-services.html` | Updated | Puja and priest queries now route to Contact |
 | `pages/visit-support.html` | Updated | General and puja requests now route to Contact |
 | `pages/donate.html` | Updated | Donation, matching, and sponsorship queries now route to Contact |

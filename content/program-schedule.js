@@ -5,11 +5,6 @@ window.templeProgramSchedule = {
     venue: 'Main Mandir',
     address: '18210 Redmond Way, Suite 3, Redmond, WA 98052',
   },
-  panchang: {
-    name: 'Drik Panchang',
-    url: 'https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026&geoname-id=5808079',
-    description: 'Reference for Hindu festival and tithi dates calculated for Redmond, Washington.',
-  },
   dailyPrograms: [
     { id: 'morning-aarti', title: 'Morning Ārtī', time: '11:30 AM', sortTime: '11:30', category: 'daily' },
     { id: 'evening-aarti', title: 'Evening Ārtī', time: '7:30 PM', sortTime: '19:30', category: 'daily' },

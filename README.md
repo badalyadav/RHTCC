@@ -100,8 +100,8 @@ pages, flyers, news, registration, contact links and external websites. Use
 `published=false` to keep a draft row out of the site.
 
 Use `source=temple` for a confirmed RHTCC activity and `source=panchang` for a
-general Hindu observance. Only temple events appear in the promotional
-timeline. Panchang observances are an optional layer in the detailed calendar.
+general Hindu observance. Only temple and flyer events appear in the promotional
+timeline. All published records appear in the detailed calendar.
 
 - `date` is the required start date.
 - `end_date` is optional and inclusive for multi-day programs.
@@ -124,10 +124,9 @@ After editing a yearly CSV, validate all files and regenerate the browser data:
 
 Commit the yearly `content/calendar-events-YYYY.csv` files and
 `content/calendar-events.generated.js`. The generated JavaScript combines all
-years and keeps the calendar available on GitHub Pages and when the site is
-opened directly from the file system. The observances were transcribed from
-the Drik Panchang Hindu calendar for Redmond, Washington and should be reviewed
-before each annual update.
+years with dated files from `assets/flyers/`, keeping the calendar available on
+GitHub Pages and when the site is opened directly from the file system.
+Observance dates should be reviewed before each annual update.
 
 ### Update the flyer gallery
 

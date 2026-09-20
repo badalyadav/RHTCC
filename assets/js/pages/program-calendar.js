@@ -1,7 +1,8 @@
 (() => {
   const schedule = window.templeProgramSchedule;
-  const events = window.templeCalendarEvents;
-  if (!schedule || !Array.isArray(events)) {
+  const calendarEvents = window.templeCalendarEvents;
+  const flyerEvents = window.templeFlyerEvents || [];
+  if (!schedule || !Array.isArray(calendarEvents) || !Array.isArray(flyerEvents)) {
     console.error('Event data is unavailable. Load the program schedule and generated calendar events before the renderer.');
     return;
   }
@@ -16,6 +17,36 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
+
+  const assetStem = (href = '') => {
+    const pathname = href.split(/[?#]/, 1)[0];
+    const filename = pathname.substring(pathname.lastIndexOf('/') + 1);
+    return filename.replace(/\.[^.]+$/, '').toLowerCase();
+  };
+
+  const normalizeTitle = (title = '') => title.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+  const events = calendarEvents.map((event) => ({ ...event, truths: ['calendar'] }));
+  flyerEvents.forEach((flyerEvent) => {
+    const flyerStem = assetStem(flyerEvent.flyerUrl || flyerEvent.image);
+    const match = events.find((event) => (
+      event.date === flyerEvent.date
+      && (
+        (flyerStem && [event.flyerUrl, event.image].some((href) => assetStem(href) === flyerStem))
+        || normalizeTitle(event.title) === normalizeTitle(flyerEvent.title)
+      )
+    ));
+
+    if (match) {
+      match.image ||= flyerEvent.image;
+      match.imageAlt ||= flyerEvent.imageAlt;
+      match.flyerUrl ||= flyerEvent.flyerUrl;
+      match.truths.push('flyer');
+    } else {
+      events.push({ ...flyerEvent, truths: ['flyer'] });
+    }
+  });
+  events.sort((left, right) => left.date.localeCompare(right.date) || left.title.localeCompare(right.title));
 
   const parseDate = (dateValue) => {
     const [year, month, day] = dateValue.split('-').map(Number);
@@ -64,7 +95,7 @@
     return afterStart && beforeEnd;
   };
   const templeUpcoming = events
-    .filter((event) => event.source === 'temple' && !eventHasEnded(event))
+    .filter((event) => ['temple', 'flyer'].includes(event.source) && !eventHasEnded(event))
     .sort((left, right) => left.date.localeCompare(right.date) || left.title.localeCompare(right.title));
 
   const formatClockTime = (time) => {
@@ -316,14 +347,11 @@
     const grid = calendarRoot.querySelector('[data-calendar-grid]');
     const monthLabel = calendarRoot.querySelector('[data-calendar-month]');
     const dayDetail = calendarRoot.querySelector('[data-calendar-day-detail]');
-    const observanceToggle = calendarRoot.querySelector('[data-calendar-observances]');
     const firstUpcomingDate = templeUpcoming[0] ? parseDate(templeUpcoming[0].date) : today;
     let visibleMonth = new Date(firstUpcomingDate.getFullYear(), firstUpcomingDate.getMonth(), 1);
     let selectedDateKey = toDateKey(firstUpcomingDate);
 
-    const visibleCalendarEvents = () => events.filter((event) => (
-      event.source === 'temple' || observanceToggle?.checked
-    ));
+    const visibleCalendarEvents = () => events;
 
     const renderDayDetail = (dateKey) => {
       const date = parseDate(dateKey);
@@ -335,13 +363,40 @@
       );
       const content = createElement('div', 'calendar-day-detail-events');
       if (dayEvents.length === 0) {
-        content.append(createElement('p', 'calendar-day-empty', 'No temple events on this date.'));
+        content.append(createElement('p', 'calendar-day-empty', 'No events are listed for this date.'));
       } else {
         dayEvents.forEach((event) => {
-          const row = createElement('div', `calendar-detail-event source-${event.source}`);
-          row.append(renderEventIcon(event));
-          const copy = createElement('span', 'calendar-detail-copy');
-          copy.append(createElement('strong', '', event.title), createElement('small', '', event.typeLabel));
+          const row = createElement('article', `calendar-detail-event source-${event.source}`);
+          const imageSource = event.image || event.flyerUrl;
+          if (imageSource) {
+            const image = createElement('img', 'calendar-detail-image');
+            image.src = resolveUrl(imageSource);
+            image.alt = event.imageAlt || `${event.title} flyer`;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            row.append(image);
+          } else {
+            row.append(renderEventIcon(event));
+          }
+          const copy = createElement('div', 'calendar-detail-copy');
+          copy.append(createElement('strong', '', event.title));
+          const displayType = event.source === 'panchang'
+            ? (event.category === 'festival' ? 'Hindu Festival' : 'Calendar Observance')
+            : event.typeLabel;
+          const timing = event.startTime || event.timeLabel ? formatEventTime(event) : '';
+          const meta = [displayType, timing, event.venue].filter(Boolean);
+          copy.append(createElement('small', '', meta.join(' · ')));
+          if (event.description) copy.append(createElement('p', '', event.description));
+          const destination = event.detailUrl || event.flyerUrl || event.registrationUrl || event.contactUrl || event.websiteUrl;
+          if (destination) {
+            const action = createElement('a', 'calendar-detail-link', event.flyerUrl ? 'View flyer' : 'Learn more');
+            action.href = resolveUrl(destination);
+            if (/^https?:/i.test(destination)) {
+              action.target = '_blank';
+              action.rel = 'noopener';
+            }
+            copy.append(action);
+          }
           row.append(copy);
           content.append(row);
         });
@@ -368,24 +423,35 @@
         const date = new Date(year, month, day);
         const dateKey = toDateKey(date);
         const dayEvents = visibleCalendarEvents().filter((event) => eventOccursOn(event, dateKey));
-        const dayCell = createElement(dayEvents.length ? 'button' : 'div', 'calendar-day');
+        const dayCell = createElement('button', 'calendar-day');
         dayCell.dataset.date = dateKey;
         dayCell.setAttribute('role', 'gridcell');
-        if (dayEvents.length) dayCell.type = 'button';
+        dayCell.type = 'button';
         const accessibleDate = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
         const accessibleEvents = dayEvents.map((event) => event.title).join(', ');
         dayCell.setAttribute('aria-label', accessibleEvents ? `${accessibleDate}: ${accessibleEvents}` : accessibleDate);
         if (dateKey === todayKey) dayCell.classList.add('is-today');
         if (dateKey === selectedDateKey) {
           dayCell.classList.add('is-selected');
-          if (dayEvents.length) dayCell.setAttribute('aria-pressed', 'true');
-        } else if (dayEvents.length) {
+          dayCell.setAttribute('aria-pressed', 'true');
+        } else {
           dayCell.setAttribute('aria-pressed', 'false');
+        }
+        const flyerEvent = dayEvents.find((event) => event.image || event.flyerUrl);
+        if (flyerEvent) {
+          const glimpse = createElement('img', 'calendar-day-flyer');
+          glimpse.src = resolveUrl(flyerEvent.image || flyerEvent.flyerUrl);
+          glimpse.alt = '';
+          glimpse.loading = 'lazy';
+          glimpse.decoding = 'async';
+          glimpse.setAttribute('aria-hidden', 'true');
+          dayCell.append(glimpse);
+          dayCell.classList.add('has-flyer');
         }
         dayCell.append(createElement('span', 'calendar-day-number', String(day)));
 
         const labels = createElement('span', 'calendar-day-events');
-        dayEvents.slice(0, 2).forEach((event) => {
+        dayEvents.slice(0, 1).forEach((event) => {
           const label = createElement('span', `calendar-event-label category-${event.category} source-${event.source}`);
           const icon = createElement('i');
           icon.dataset.lucide = event.icon || (event.source === 'panchang' ? 'moon-star' : 'bell');
@@ -397,14 +463,17 @@
           count.setAttribute('aria-hidden', 'true');
           labels.append(count);
         }
-        if (dayEvents.length > 2) labels.append(createElement('span', 'calendar-more', `+${dayEvents.length - 2} more`));
+        if (dayEvents.length > 1) labels.append(createElement('span', 'calendar-more', `+${dayEvents.length - 1} more`));
         dayCell.append(labels);
-        if (dayEvents.length) {
-          dayCell.addEventListener('click', () => {
-            selectedDateKey = dateKey;
-            renderCalendar();
+        dayCell.addEventListener('click', () => {
+          selectedDateKey = dateKey;
+          grid.querySelectorAll('.calendar-day[data-date]').forEach((cell) => {
+            const selected = cell.dataset.date === selectedDateKey;
+            cell.classList.toggle('is-selected', selected);
+            cell.setAttribute('aria-pressed', String(selected));
           });
-        }
+          renderDayDetail(selectedDateKey);
+        });
         cells.push(dayCell);
       }
 
@@ -436,7 +505,6 @@
       selectedDateKey = todayKey;
       renderCalendar();
     });
-    observanceToggle?.addEventListener('change', renderCalendar);
     renderCalendar();
   }
 
