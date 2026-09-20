@@ -62,9 +62,26 @@ Python on private networks so other devices on the local network can connect.
 Daily Ārtī and recurring weekly programs are maintained separately in
 `content/program-schedule.js`. Dated festivals and temple events are maintained
 in yearly files named `content/calendar-events-YYYY.csv`. Each CSV includes
-display metadata for tithi, source, icons, images, detail pages, flyers, news,
-registration links and external websites. Use `published=false` to keep a
-draft row out of the site.
+display metadata for tithi, source, icons, images, date ranges, times, detail
+pages, flyers, news, registration, contact links and external websites. Use
+`published=false` to keep a draft row out of the site.
+
+Use `source=temple` for a confirmed RHTCC activity and `source=panchang` for a
+general Hindu observance. Only temple events appear in the promotional
+timeline. Panchang observances are an optional layer in the detailed calendar.
+
+- `date` is the required start date.
+- `end_date` is optional and inclusive for multi-day programs.
+- `start_time` and `end_time` use 24-hour `HH:mm` values.
+- `time_label` can clarify schedules such as “Every day” or “At moonrise.”
+- `image` should use the matching lightweight WebP when one is available;
+  `flyer_url` may link to the selected full-resolution flyer. Essential event
+  facts must also be present as structured text.
+- `contact_url` is for questions or appointment-based programs.
+
+Recurring flyers belong on the corresponding entry in
+`content/program-schedule.js`; do not create a dated calendar row for every
+weekly occurrence.
 
 After editing a yearly CSV, validate all files and regenerate the browser data:
 
@@ -91,6 +108,11 @@ The flyer directories have separate purposes:
   managed by Git LFS.
 - `assets/flyers/gallary-webp/` contains generated, lightweight gallery images
   that GitHub Pages can serve directly.
+
+Only selected files directly under `assets/flyers/` should be used as
+full-resolution flyer destinations. A matching generated file in
+`gallary-webp/` may be used as the card preview. Other gallery variants are
+design sources, not a list of published events.
 
 After adding or replacing a PNG or JPEG in `gallary-originals`, generate the
 corresponding WebP files:

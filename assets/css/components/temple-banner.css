@@ -2,7 +2,7 @@
   --banner-mobile-height: clamp(220px, 62vw, 280px);
   --banner-pan-duration: 18s;
   position: relative;
-  height: var(--hero-height);
+  height: clamp(380px, calc(100svh - var(--sticky-nav-height) - 122px), var(--hero-height));
   padding: 0;
   overflow: hidden;
   background: transparent;
@@ -87,7 +87,7 @@
 .banner.is-paused img { animation-play-state: paused; }
 
 @media (max-width: 640px) {
-  .banner { height: var(--banner-mobile-height); }
+  .banner { height: clamp(300px, calc(100svh - var(--sticky-nav-height) - 190px), 520px); }
 
   .banner img {
     object-position: left center;

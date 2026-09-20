@@ -1,6 +1,6 @@
 # RHTCC Page Link Flows
 
-Current-state audit: July 23, 2026. Contact/query routes were consolidated into `pages/contact.html` after the original control inventory below was recorded.
+Current-state audit updated September 18, 2026. Contact/query routes are consolidated into `pages/contact.html`, and event actions are rendered from the structured calendar data.
 
 See [PAGE_LINK_DIAGRAMS.md](PAGE_LINK_DIAGRAMS.md) for the icon-based visual version.
 
@@ -32,11 +32,8 @@ Each row represents one visible link or button in page order. Form links also sh
 | Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle menu -> opens/closes mobile navigation |
-| Event | Explore the Mela -> Sravan Mela (`events/sravan-mela/index.html`) |
-| Welcome | Hindu Prayer & Culture Center -> external organization website |
-| Welcome | Discover our mission, deities and community -> Temple (`pages/temple.html`) |
-| Events | Sravan Mela event card -> Sravan Mela (`events/sravan-mela/index.html`) |
-| Events | View All Programs & Events -> Programs & Events (`pages/programs-events.html`) |
+| Events | Timeline date -> matching event card in the horizontal track |
+| Events | Swipe or scroll -> moves through selected event flyers and updates the timeline |
 | Puja | Explore Puja Services -> Puja Services (`pages/puja-services.html`) |
 | Puja | Request a Puja -> temporary Puja Request (`pages/request.html#puja-request`) -> planned Contact (`pages/contact.html?topic=puja`) |
 | Priests | Read about our Acharyas -> Priests (`pages/temple.html#priests`) |
@@ -89,12 +86,15 @@ Each row represents one visible link or button in page order. Form links also sh
 | Header | Visit -> Visit (`pages/visit-support.html`) |
 | Header | Support Us -> Support Us (`pages/donate.html`) |
 | Header | Toggle navigation -> opens/closes mobile navigation |
-| Hero | View the Schedule -> Schedule section (`#schedule`) |
-| Hero | Upcoming Events -> Events section (`#events`) |
-| Events | Explore event details: Sravan Mela -> Sravan Mela (`events/sravan-mela/index.html`) |
-| Events | Registration information: Krishna Janmashtami -> temporary Event Registration (`pages/request.html#event-registration`) -> planned Registration (`registration.html?event=krishna-janmashtami`) |
-| Events | Registration information: Ganesha Chaturthi -> temporary Event Registration (`pages/request.html#event-registration`) -> planned Registration (`registration.html?event=ganesha-chaturthi`) |
-| CTA | Event Registration -> temporary Event Registration (`pages/request.html#event-registration`) -> planned Registration (`registration.html`) |
+| Events | Timeline date -> matching event card in the horizontal track |
+| Events | Primary event action -> registration, complex detail page, or selected flyer as configured in event data |
+| Events | Add to calendar -> prefilled external Google Calendar event |
+| Events | Ask a question -> Contact with event context (`contact.html?topic=<topic>&event=<event>`) |
+| Calendar | Previous / next / Today -> changes the displayed month |
+| Calendar | Show Hindu observances -> reveals or hides the Panchang reference layer |
+| Calendar | Event date -> selected-day details below the mobile calendar grid |
+| Calendar | Open Drik Panchang -> external Redmond-specific Hindu calendar |
+| CTA | Ask about a program -> Contact (`contact.html?topic=general`) |
 | Footer | Temple -> Temple (`pages/temple.html`) |
 | Footer | Programs & Events -> current page (`pages/programs-events.html`) |
 | Footer | Directions & Contact -> Visit (`pages/visit-support.html`) |

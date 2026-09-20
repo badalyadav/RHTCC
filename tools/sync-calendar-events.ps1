@@ -7,7 +7,8 @@ $expectedHeaders = @(
   'date', 'id', 'title', 'category', 'type_label', 'tithi', 'source', 'source_url',
   'icon', 'featured', 'published', 'description', 'venue', 'image', 'image_alt',
   'detail_url', 'flyer_url', 'news_url', 'registration_url', 'website_url',
-  'affected_program_id', 'schedule_status', 'schedule_message'
+  'affected_program_id', 'schedule_status', 'schedule_message', 'end_date',
+  'start_time', 'end_time', 'time_label', 'contact_url'
 )
 
 $sourcePaths = @(
@@ -79,6 +80,57 @@ function Test-LocalReference {
   }
 }
 
+function Get-OptionalDate {
+  param(
+    [pscustomobject]$Row,
+    [string]$Field,
+    [string]$SourceYear
+  )
+
+  $value = ([string]$Row.$Field).Trim()
+  if (-not $value) {
+    return $null
+  }
+
+  $parsedDate = [datetime]::MinValue
+  if (
+    $value -notmatch "^$SourceYear-\d{2}-\d{2}$" -or
+    -not [datetime]::TryParseExact(
+      $value,
+      'yyyy-MM-dd',
+      [Globalization.CultureInfo]::InvariantCulture,
+      [Globalization.DateTimeStyles]::None,
+      [ref]$parsedDate
+    )
+  ) {
+    throw "Row '$($Row.id)' has invalid '$Field' value '$value'. Use a date in $SourceYear."
+  }
+
+  return $parsedDate
+}
+
+function Get-OptionalTime {
+  param([pscustomobject]$Row, [string]$Field)
+
+  $value = ([string]$Row.$Field).Trim()
+  if (-not $value) {
+    return ''
+  }
+
+  $parsedTime = [datetime]::MinValue
+  if (-not [datetime]::TryParseExact(
+    $value,
+    'HH:mm',
+    [Globalization.CultureInfo]::InvariantCulture,
+    [Globalization.DateTimeStyles]::None,
+    [ref]$parsedTime
+  )) {
+    throw "Row '$($Row.id)' has invalid '$Field' value '$value'. Use 24-hour HH:mm format."
+  }
+
+  return $value
+}
+
 $seenIds = @{}
 $events = @()
 
@@ -105,8 +157,19 @@ foreach ($row in $rows) {
     throw "Row '$id' has invalid date '$date'. Use YYYY-MM-DD format."
   }
 
-  foreach ($field in @('image', 'detail_url', 'flyer_url', 'registration_url')) {
+  foreach ($field in @('image', 'detail_url', 'flyer_url', 'registration_url', 'contact_url')) {
     Test-LocalReference -Row $row -Field $field
+  }
+
+  $endDate = Get-OptionalDate -Row $row -Field 'end_date' -SourceYear $date.Substring(0, 4)
+  if ($endDate -and $endDate -lt $parsedDate) {
+    throw "Row '$id' has an end_date before its start date."
+  }
+
+  $startTime = Get-OptionalTime -Row $row -Field 'start_time'
+  $endTime = Get-OptionalTime -Row $row -Field 'end_time'
+  if ($endTime -and -not $startTime) {
+    throw "Row '$id' cannot define end_time without start_time."
   }
 
   $tithi = ([string]$row.tithi).Trim()
@@ -126,6 +189,19 @@ foreach ($row in $rows) {
   if ($tithi) {
     $event.tithi = $tithi
   }
+  if ($endDate) {
+    $event.endDate = $endDate.ToString('yyyy-MM-dd')
+  }
+  if ($startTime) {
+    $event.startTime = $startTime
+  }
+  if ($endTime) {
+    $event.endTime = $endTime
+  }
+  $timeLabel = ([string]$row.time_label).Trim()
+  if ($timeLabel) {
+    $event.timeLabel = $timeLabel
+  }
 
   $optionalFields = [ordered]@{
     icon = 'icon'
@@ -136,6 +212,7 @@ foreach ($row in $rows) {
     newsUrl = 'news_url'
     registrationUrl = 'registration_url'
     websiteUrl = 'website_url'
+    contactUrl = 'contact_url'
   }
   foreach ($property in $optionalFields.Keys) {
     $value = ([string]$row.($optionalFields[$property])).Trim()

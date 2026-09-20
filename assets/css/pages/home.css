@@ -1,7 +1,10 @@
 /* ============================================================
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
 
 body {
   font-family: 'Poppins', system-ui, sans-serif;
@@ -366,7 +369,60 @@ section { padding: 74px 0; }
 /* ============================================================
    Events / Highlights
    ============================================================ */
-.events { padding: 74px 0; background: #fffaf3; }
+.events {
+  height: calc(100svh - var(--sticky-nav-height));
+  min-height: 0;
+  padding: 28px 0 18px;
+  background: #fffaf3;
+}
+.event-discovery {
+  scroll-margin-top: var(--sticky-nav-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.event-discovery > .container {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.event-discovery .section-head {
+  margin: 0 auto 18px;
+  text-align: center;
+}
+.event-discovery .section-head h1 { margin-top: 3px; font-size: clamp(1.75rem, 3vw, 2.3rem); }
+.event-discovery .section-head p { margin-top: 7px; font-size: 0.9rem; }
+.event-discovery .divider { margin-top: 8px; }
+.home-flyer-experience {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.home-flyer-experience .event-slide {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-flyer-experience .event-slide.is-active {
+  border-color: transparent;
+  box-shadow: none;
+}
+.home-flyer-experience .event-slide-body { display: none; }
+.home-flyer-experience .event-track-shell,
+.home-flyer-experience .event-track,
+.home-flyer-experience .event-slide,
+.home-flyer-experience .event-slide-media { height: 100%; min-height: 0; }
+.home-flyer-experience .event-slide-media {
+  background: transparent;
+  border-bottom: 0;
+}
+.home-flyer-experience .event-slide-image {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.home-flyer-experience .timeline-shell { margin: 14px 0 0; }
+.home-flyer-experience .event-track { padding-bottom: 8px; }
 .events-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -823,7 +879,14 @@ footer .fnote { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; }
   .values-list::before { left: 40px; }
   .container { padding-right: 18px; padding-left: 18px; }
   section { padding: 50px 0; }
-  .events { padding: 50px 0; }
+  .events { height: calc(100svh - var(--sticky-nav-height)); min-height: 0; padding: 18px 0 10px; }
+  .events .section-head { margin-bottom: 12px; }
+  .events .section-head .eyebrow,
+  .events .section-head p,
+  .events .section-head .divider { display: none; }
+  .events .section-head h1 { margin: 0; font-size: 1.55rem; }
+  .home-flyer-experience .timeline-shell { margin-top: 8px; }
+  .home-flyer-experience .timeline-caption { display: none; }
   .next-event { margin-top: 0; padding: 0; }
   .next-event-card {
     grid-template-columns: 76px minmax(0, 1fr);

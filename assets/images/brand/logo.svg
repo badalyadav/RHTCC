@@ -1,38 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1057 1057" role="img" aria-labelledby="title desc">
-  <title id="title">Eight-petal lotus with bronze band and Om</title>
+  <title id="title">Original Logo Color and Gradient Match</title>
   <desc id="desc">A polished-gold lotus silhouette, dark-bronze annular band with separated English and Hindi temple names, and a matching traced Om glyph.</desc>
   <defs>
     <path id="temple-name-arc" d="M 258.7 643.0 A 293.1 293.1 0 1 1 798.3 643.0"/>
     <path id="temple-name-hindi-arc" d="M 235.1 665.3 A 323.7 323.7 0 0 0 821.9 665.3"/>
-    <radialGradient id="gold-face" cx="31%" cy="24%" r="86%" fx="24%" fy="17%">
-      <stop offset="0" stop-color="#f6dc86"/>
-      <stop offset=".16" stop-color="#e8c45e"/>
-      <stop offset=".39" stop-color="#c99a3f"/>
-      <stop offset=".64" stop-color="#b87921"/>
-      <stop offset=".84" stop-color="#96510c"/>
-      <stop offset="1" stop-color="#5f2900"/>
-    </radialGradient>
-    <filter id="gold-lustre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="soft-form"/>
-      <feSpecularLighting in="soft-form" surfaceScale="7" specularConstant=".55" specularExponent="18" lighting-color="#fff9cf" result="shine">
-        <feDistantLight azimuth="315" elevation="55"/>
-      </feSpecularLighting>
-      <feComposite in="shine" in2="SourceAlpha" operator="in" result="contained-shine"/>
-      <feBlend in="SourceGraphic" in2="contained-shine" mode="screen"/>
-    </filter>
-    <linearGradient id="bronze-face" x1="284" y1="238" x2="812" y2="856" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#70411f"/>
-      <stop offset=".17" stop-color="#422113"/>
-      <stop offset=".4" stop-color="#1f0d07"/>
-      <stop offset=".62" stop-color="#0d0503"/>
-      <stop offset=".82" stop-color="#2e160c"/>
-      <stop offset="1" stop-color="#573018"/>
+    <linearGradient id="gold-face" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1057">
+      <stop offset="0" stop-color="#a6702f"/>
+      <stop offset=".05" stop-color="#ac762e"/>
+      <stop offset=".14" stop-color="#bb852d"/>
+      <stop offset=".25" stop-color="#dda72d"/>
+      <stop offset=".29" stop-color="#e2aa2f"/>
+      <stop offset=".42" stop-color="#dda729"/>
+      <stop offset=".50" stop-color="#d69f2b"/>
+      <stop offset=".62" stop-color="#bb7e2b"/>
+      <stop offset=".70" stop-color="#aa6e28"/>
+      <stop offset=".80" stop-color="#9f5e26"/>
+      <stop offset=".82" stop-color="#9e5d25"/>
+      <stop offset=".86" stop-color="#ab6c28"/>
+      <stop offset=".90" stop-color="#b97a2d"/>
+      <stop offset=".98" stop-color="#d49a2c"/>
+      <stop offset="1" stop-color="#e7ad35"/>
     </linearGradient>
-    <linearGradient id="om-bronze" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#49200e"/>
-      <stop offset=".28" stop-color="#281007"/>
-      <stop offset=".62" stop-color="#0a0302"/>
-      <stop offset="1" stop-color="#321208"/>
+    <filter id="gold-lustre" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="shape"/>
+      <feSpecularLighting in="shape" surfaceScale="4" specularConstant=".25" specularExponent="14" lighting-color="#fff4c5" result="spec"><feDistantLight azimuth="300" elevation="54"/></feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="lit"/><feBlend in="SourceGraphic" in2="lit" mode="screen"/>
+    </filter>
+    <linearGradient id="bronze-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2908"/><stop offset=".5" stop-color="#2f2004"/><stop offset="1" stop-color="#382505"/>
+    </linearGradient>
+    <linearGradient id="om-bronze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#382505"/><stop offset="1" stop-color="#2d1e03"/>
     </linearGradient>
     <style>
       svg > path:first-of-type {
@@ -59,8 +57,39 @@
       <line x1="224.782904" y1="648.086696" x2="263.862663" y2="632.699286" stroke="black" stroke-width="6"/>
       <line x1="832.217096" y1="648.086696" x2="793.137337" y2="632.699286" stroke="black" stroke-width="6"/>
     </mask>
+
+    <linearGradient id="original-inner-gold" gradientUnits="userSpaceOnUse" x1="0" y1="260.5" x2="0" y2="796.5">
+      <stop offset="0" stop-color="#a46b2d"/>
+      <stop offset=".055" stop-color="#ac762e"/>
+      <stop offset=".111" stop-color="#b57f30"/>
+      <stop offset=".167" stop-color="#c58f2e"/>
+      <stop offset=".223" stop-color="#d69f2a"/>
+      <stop offset=".260" stop-color="#e1aa2e"/>
+      <stop offset=".297" stop-color="#ecc65b"/>
+      <stop offset=".316" stop-color="#f1d375"/>
+      <stop offset=".335" stop-color="#f7e28f"/>
+      <stop offset=".353" stop-color="#fcefa5"/>
+      <stop offset=".372" stop-color="#fbea9a"/>
+      <stop offset=".391" stop-color="#f3d77e"/>
+      <stop offset=".409" stop-color="#ebc660"/>
+      <stop offset=".447" stop-color="#dca52d"/>
+      <stop offset=".521" stop-color="#ca902d"/>
+      <stop offset=".596" stop-color="#b57c2d"/>
+      <stop offset=".671" stop-color="#a76c29"/>
+      <stop offset=".745" stop-color="#a05f29"/>
+      <stop offset=".782" stop-color="#a76828"/>
+      <stop offset=".820" stop-color="#c1842b"/>
+      <stop offset=".857" stop-color="#d9a02e"/>
+      <stop offset=".894" stop-color="#f2ba31"/>
+      <stop offset=".913" stop-color="#f4bf3b"/>
+      <stop offset=".932" stop-color="#f6c548"/>
+      <stop offset=".950" stop-color="#f9cc55"/>
+      <stop offset=".969" stop-color="#f9d160"/>
+      <stop offset="1" stop-color="#f7cf61"/>
+    </linearGradient>
   </defs>
   <path fill="#d89a32" d="M 528.50 0.00 C 537.03 12.67, 556.47 25.33, 576.29 38.00 C 595.60 50.33, 615.28 62.67, 630.33 75.00 C 660.84 100.00, 672.34 125.00, 677.45 150.00 C 678.40 154.67, 680.50 160.50, 679.00 164.00 C 681.24 160.80, 686.84 158.17, 690.82 155.54 C 712.11 141.47, 737.92 131.93, 777.17 135.82 C 796.53 137.75, 819.17 142.94, 841.54 147.87 C 864.52 152.93, 887.22 157.72, 902.21 154.79 C 899.28 169.78, 904.07 192.48, 909.13 215.46 C 914.06 237.83, 919.25 260.47, 921.18 279.83 C 925.07 319.08, 915.53 344.89, 901.46 366.18 C 898.83 370.16, 896.20 375.76, 892.66 377.18 C 896.50 376.50, 902.33 378.60, 907.00 379.55 C 932.00 384.66, 957.00 396.16, 982.00 426.67 C 994.33 441.72, 1006.67 461.40, 1019.00 480.71 C 1031.67 500.53, 1044.33 519.97, 1057.00 528.50 C 1044.33 537.03, 1031.67 556.47, 1019.00 576.29 C 1006.67 595.60, 994.33 615.28, 982.00 630.33 C 957.00 660.84, 932.00 672.34, 907.00 677.45 C 902.33 678.40, 896.50 680.50, 893.00 679.00 C 896.20 681.24, 898.83 686.84, 901.46 690.82 C 915.53 712.11, 925.07 737.92, 921.18 777.17 C 919.25 796.53, 914.06 819.17, 909.13 841.54 C 904.07 864.52, 899.28 887.22, 902.21 902.21 C 887.22 899.28, 864.52 904.07, 841.54 909.13 C 819.17 914.06, 796.53 919.25, 777.17 921.18 C 737.92 925.07, 712.11 915.53, 690.82 901.46 C 686.84 898.83, 681.24 896.20, 679.82 892.66 C 680.50 896.50, 678.40 902.33, 677.45 907.00 C 672.34 932.00, 660.84 957.00, 630.33 982.00 C 615.28 994.33, 595.60 1006.67, 576.29 1019.00 C 556.47 1031.67, 537.03 1044.33, 528.50 1057.00 C 519.97 1044.33, 500.53 1031.67, 480.71 1019.00 C 461.40 1006.67, 441.72 994.33, 426.67 982.00 C 396.16 957.00, 384.66 932.00, 379.55 907.00 C 378.60 902.33, 376.50 896.50, 378.00 893.00 C 375.76 896.20, 370.16 898.83, 366.18 901.46 C 344.89 915.53, 319.08 925.07, 279.83 921.18 C 260.47 919.25, 237.83 914.06, 215.46 909.13 C 192.48 904.07, 169.78 899.28, 154.79 902.21 C 157.72 887.22, 152.93 864.52, 147.87 841.54 C 142.94 819.17, 137.75 796.53, 135.82 777.17 C 131.93 737.92, 141.47 712.11, 155.54 690.82 C 158.17 686.84, 160.80 681.24, 164.34 679.82 C 160.50 680.50, 154.67 678.40, 150.00 677.45 C 125.00 672.34, 100.00 660.84, 75.00 630.33 C 62.67 615.28, 50.33 595.60, 38.00 576.29 C 25.33 556.47, 12.67 537.03, 0.00 528.50 C 12.67 519.97, 25.33 500.53, 38.00 480.71 C 50.33 461.40, 62.67 441.72, 75.00 426.67 C 100.00 396.16, 125.00 384.66, 150.00 379.55 C 154.67 378.60, 160.50 376.50, 164.00 378.00 C 160.80 375.76, 158.17 370.16, 155.54 366.18 C 141.47 344.89, 131.93 319.08, 135.82 279.83 C 137.75 260.47, 142.94 237.83, 147.87 215.46 C 152.93 192.48, 157.72 169.78, 154.79 154.79 C 169.78 157.72, 192.48 152.93, 215.46 147.87 C 237.83 142.94, 260.47 137.75, 279.83 135.82 C 319.08 131.93, 344.89 141.47, 366.18 155.54 C 370.16 158.17, 375.76 160.80, 377.18 164.34 C 376.50 160.50, 378.60 154.67, 379.55 150.00 C 384.66 125.00, 396.16 100.00, 426.67 75.00 C 441.72 62.67, 461.40 50.33, 480.71 38.00 C 500.53 25.33, 519.97 12.67, 528.50 0.00 Z"/>
+  <circle cx="528.5" cy="528.5" r="268" fill="url(#original-inner-gold)"/>
   <path fill="#3a2a0c" fill-rule="evenodd" mask="url(#band-cutouts)" d="M 528.5 180.5 A 348 348 0 1 1 528.5 876.5 A 348 348 0 1 1 528.5 180.5 Z M 528.5 260.5 A 268 268 0 1 0 528.5 796.5 A 268 268 0 1 0 528.5 260.5 Z"/>
   <path d="M0 0 C5.304 3.526 9.173 8.333 11.109 14.402 C12.192 22.342 11.533 28.631 6.965 35.305 C2.988 39.801 -2.235 43.095 -8.309 43.605 C-15.408 43.726 -21.271 43.505 -26.832 38.738 C-31.793 33.539 -34.791 28.095 -34.945 20.82 C-34.398 12.89 -31.901 7.714 -25.891 2.402 C-17.632 -3.544 -9.268 -4.617 0 0 Z " fill="#3a2a0c" transform="translate(552.890625,333.59765625)"/>
   <path d="M0 0 C5.003 2.684 9.148 5.604 13.375 9.375 C14.582 10.431 15.79 11.486 17 12.539 C17.319 12.817 17.319 12.817 18.934 14.224 C22.697 17.459 26.538 20.602 30.375 23.75 C31.131 24.371 31.887 24.991 32.666 25.63 C34.443 27.088 36.221 28.545 38 30 C34.811 34.469 31.235 37.28 26.75 40.312 C26.048 40.79 25.345 41.268 24.622 41.76 C17.408 46.559 9.862 50.393 2 54 C0.85 54.544 -0.3 55.088 -1.484 55.648 C-20.705 64.373 -46.4 71.609 -67.438 65.875 C-68.975 65.292 -70.496 64.665 -72 64 C-72.926 63.633 -73.851 63.265 -74.805 62.887 C-95.055 53.971 -108.008 33.902 -116.199 14.144 C-117.798 9.864 -118.683 5.55 -119 1 C-115.677 2.564 -113.438 4.214 -111 7 C-111 7.66 -111 8.32 -111 9 C-110.425 9.253 -109.85 9.505 -109.258 9.766 C-106.729 11.148 -104.961 12.764 -102.875 14.75 C-89.083 27.192 -72.331 32.717 -53.961 32.25 C-33.892 30.983 -18.31 20.363 -5 6 C-3.27 4.037 -1.622 2.054 0 0 Z " fill="#3a2a0c" transform="translate(596,367)"/>

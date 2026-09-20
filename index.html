@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Redmond Hindu Temple and Culture Center (RHTCC) — a peaceful mandir in Redmond, WA for daily worship, weekly programs, festivals and community. Daily Ārtī, weekly pūjā schedule, upcoming events, timings and directions." />
   <title>Redmond Hindu Temple</title>
-  <link rel="icon" href="assets/images/brand/logo.svg?v=20260918" type="image/svg+xml" />
+  <link rel="icon" href="assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Devanagari:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <link rel="stylesheet" href="assets/css/pages/home.css" />
-  <link rel="stylesheet" href="assets/css/components/temple-banner.css" />
-  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20260918-6" />
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=20260918-7" />
+  <link rel="stylesheet" href="assets/css/components/temple-banner.css?v=20260918-6" />
+  <link rel="stylesheet" href="assets/css/navbar.css?v=20260919" />
 </head>
 <body id="top">
 
@@ -23,7 +23,7 @@
   <header class="nav">
     <div class="nav-inner container">
       <a class="brand" href="index.html" aria-label="RHTCC home">
-        <img src="assets/images/brand/logo.svg?v=20260918" alt="RHTCC logo" />
+        <img src="assets/images/brand/logo.svg?v=20260919" alt="RHTCC logo" />
         <span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
@@ -51,45 +51,27 @@
 
   <main>
     <!-- ============ EVENTS / HIGHLIGHTS ============ -->
-    <section class="events" id="events">
+    <section class="events event-discovery" id="events">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Coming Up</span>
-          <h1>Upcoming Events &amp; Highlights</h1>
+          <h1>Upcoming Events</h1>
           <div class="divider"></div>
-          <p>See the next festivals and special programs at our mandir, with flyers and full event details when available.</p>
+          <p>Swipe through the latest temple flyers.</p>
         </div>
-        <div class="events-grid" data-calendar-highlights="home" data-event-limit="3">
-          <div class="events-coming-soon"><h2>Coming soon</h2><p>Upcoming event details will be posted here.</p></div>
-        </div>
-        <div class="events-foot">
-          <a href="pages/programs-events.html" class="btn btn-primary">Explore Events</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROGRAMS ============ -->
-    <section class="programs" id="programs">
-      <div class="container">
-        <div class="section-head">
-          <h2>Daily Ārtī &amp; Weekly Programs</h2>
-          <div class="divider"></div>
-          <p>Plan your visit without searching further: daily Ārtī times and the regular weekly program are listed here.</p>
-        </div>
-        <div class="programs-grid">
-          <!-- Weekly -->
-          <div class="panel">
-            <h3>Weekly Highlights</h3>
-            <p class="panel-sub">A different devotion for every day</p>
-            <div class="week" data-weekly-programs="home"></div>
+        <div class="event-experience home-flyer-experience" data-event-experience data-event-limit="6">
+          <div class="event-track-shell">
+            <button class="event-track-arrow previous" type="button" data-event-previous aria-label="Show previous event">←</button>
+            <div class="event-track" data-event-track aria-label="Upcoming temple events">
+              <div class="events-coming-soon"><h2>Coming soon</h2><p>Upcoming event details will be posted here.</p></div>
+            </div>
+            <button class="event-track-arrow next" type="button" data-event-next aria-label="Show next event">→</button>
           </div>
-          <!-- Daily ārtī -->
-          <div class="panel aarti">
-            <h3>Daily Ārtī</h3>
-            <p class="panel-sub">Offered every day of the week</p>
-            <div data-daily-programs="home"></div>
-            <p class="aarti-note">All devotees are warmly welcome. Darśana daily during temple hours.</p>
+          <div class="timeline-shell">
+            <span class="timeline-caption">Timeline</span>
+            <div class="event-timeline" data-event-timeline aria-label="Upcoming event dates"></div>
           </div>
+          <p class="event-position visually-hidden" data-event-status aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -252,8 +234,8 @@
   <script async data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/components/temple-banner.js"></script>
-  <script src="content/program-schedule.js"></script>
-  <script src="content/calendar-events.generated.js"></script>
-  <script src="assets/js/pages/program-calendar.js"></script>
+  <script src="content/program-schedule.js?v=20260918-6"></script>
+  <script src="content/calendar-events.generated.js?v=20260918-6"></script>
+  <script src="assets/js/pages/program-calendar.js?v=20260918-6"></script>
 </body>
 </html>

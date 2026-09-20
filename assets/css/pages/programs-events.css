@@ -1,5 +1,17 @@
 html { scroll-snap-type: y proximity; }
 
+.events-intro {
+  padding: 54px 0 34px;
+  color: #fff;
+  background:
+    linear-gradient(105deg, rgba(111, 29, 36, 0.96), rgba(207, 107, 24, 0.91)),
+    url('../../images/brand/temple-hero-desktop-1920x600.webp') center 44% / cover no-repeat;
+  scroll-snap-align: start;
+}
+.events-intro .eyebrow { color: #ffe0a2; }
+.events-intro h1 { color: #fff; font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.events-intro p { max-width: 680px; margin-top: 10px; color: rgba(255, 255, 255, 0.82); }
+
 .page-hero {
   height: min(500px, calc(100vh - 96px));
   min-height: 420px;
@@ -155,7 +167,13 @@ html { scroll-snap-type: y proximity; }
 .daily-note { margin-top: 20px; color: #64271d; font-size: 0.84rem; text-align: center; }
 .weekly-note { margin-top: 18px; padding-top: 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.8rem; }
 
-.upcoming-events { background: #fffaf3; }
+.upcoming-events {
+  min-height: calc(100svh - var(--sticky-nav-height));
+  padding-top: 54px;
+  background: #fffaf3;
+  scroll-margin-top: var(--sticky-nav-height);
+}
+.upcoming-events .section-head { margin-bottom: 30px; }
 .event-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 
 .program-event {
@@ -275,6 +293,36 @@ html { scroll-snap-type: y proximity; }
 }
 .calendar-panchang:hover { background: #f7e7b8; }
 .calendar-panchang svg { width: 17px; height: 17px; }
+.calendar-source-toggle {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  color: #75520f;
+  background: #fff8e6;
+  border: 1px solid #e5cf96;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.calendar-source-toggle input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  accent-color: var(--teal);
+}
+.panchang-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+}
+.panchang-note a { color: var(--teal); font-weight: 700; }
+.panchang-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .calendar-weekdays,
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .calendar-weekdays {
@@ -370,7 +418,11 @@ button.calendar-day:hover { background: #fffaf0; }
 }
 
 @media (max-width: 640px) {
-  html { scroll-snap-type: none; }
+  html { scroll-snap-type: y proximity; }
+  .events-intro { padding: 34px 0 26px; }
+  .events-intro h1 { font-size: 2.35rem; }
+  .events-intro p { font-size: 0.9rem; }
+  .upcoming-events { min-height: calc(100svh - var(--sticky-nav-height)); padding-top: 38px; }
   .page-hero { height: auto; min-height: 420px; }
   .section-jump-grid { grid-template-columns: 1fr; padding: 8px 18px; }
   .section-jump a { padding: 12px 0; }
@@ -394,12 +446,13 @@ button.calendar-day:hover { background: #fffaf0; }
   .calendar-section .section-head p { margin-top: 6px; font-size: 0.9rem; }
   .calendar-experience { border-radius: 8px; }
   .calendar-panel { padding: 12px 8px 14px; }
-  .calendar-toolbar { align-items: stretch; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .calendar-toolbar { align-items: stretch; flex-direction: column; gap: 10px; margin-bottom: 10px; }
   .calendar-navigation { width: 100%; justify-content: space-between; }
   .calendar-navigation h3 { min-width: 0; font-size: 1.15rem; white-space: nowrap; }
   .calendar-arrow,
   .calendar-today { min-height: 40px; }
   .calendar-panchang { align-self: flex-end; min-height: 32px; padding: 4px 8px; }
+  .calendar-source-toggle { align-self: flex-start; min-height: 40px; }
   .calendar-weekdays { font-size: 0.6rem; }
   .calendar-weekdays span { padding: 7px 2px; }
   .calendar-day { min-height: 54px; padding: 5px 4px; }
