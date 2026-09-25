@@ -92,35 +92,43 @@ Python on private networks so other devices on the local network can connect.
 
 ### Update event listings
 
-Daily Aarti and recurring weekly programs are maintained separately in
-`content/program-schedule.js`. Confirmed RHTCC events are maintained in the
-current yearly file named `content/event-listings-YYYY.csv`. The CSV stores the
-dates, times, descriptions and selected flyer paths used by the homepage.
-Use `published=false` to keep a draft row out of the site.
+The selected images directly inside `assets/flyers/` are the source of truth
+for dated Events & Announcements. Add, replace or remove a flyer and push the
+change to `main`. During deployment, GitHub Actions scans the current directory,
+reads each flyer filename, and generates `content/event-listings.generated.js`
+for the deployed site. No OCR, event CSV or manual catalog is used.
 
-- `date` is the required start date.
-- `end_date` is optional and inclusive for multi-day programs.
-- `start_time` and `end_time` use 24-hour `HH:mm` values.
-- `time_label` can clarify schedules such as “Every day” or “At moonrise.”
-- `image` should use the matching lightweight WebP when one is available;
-  `flyer_url` may link to the selected full-resolution flyer. Essential event
-  facts must also be present as structured text.
-- `contact_url` is for questions or appointment-based programs.
+Use these filename formats:
 
-Recurring flyers belong on the corresponding entry in
-`content/program-schedule.js`; do not create a dated event row for every
-weekly occurrence.
+- One-day event: `YYYY-MM-DD-event-name.png`
+- Multi-day event: `YYYY-MM-DD-to-YYYY-MM-DD-event-name.png`
 
-After editing a yearly CSV, validate all files and regenerate the browser data:
+For example, `2026-09-26-shri-sundarkand-path.png` becomes “Shri Sundarkand
+Path” on September 26, 2026. The date range in
+`2026-09-26-to-2026-10-10-shraddha-pitru-paksha.png` keeps that event visible
+through October 10. One-day events appear before multi-day events that start
+on the same date. Complete times and program details remain visible on the
+flyer itself. Deployment fails when a selected event filename does not follow
+one of these formats.
+
+Past flyers may remain in the directory; the browser automatically hides them
+after their filename date or date range.
+
+Daily Aarti and recurring weekly programs remain in
+`content/program-schedule.js`. Files beginning with `every-` or `upon-request-`
+are recurring-program flyers and are not treated as dated events.
+
+Regenerate once during local development with:
 
 ```powershell
-.\tools\sync-event-listings.ps1
+python .\tools\generate-flyer-events.py
 ```
 
-Commit the current yearly CSV and `content/event-listings.generated.js`. The
-generated JavaScript combines confirmed temple events with dated files from
-`assets/flyers/`, keeping homepage event listings available on GitHub Pages and
-when the site is opened directly from the file system.
+Or keep watching the flyer directory and regenerate automatically:
+
+```powershell
+python .\tools\generate-flyer-events.py --watch
+```
 
 ### Update the flyer gallery
 

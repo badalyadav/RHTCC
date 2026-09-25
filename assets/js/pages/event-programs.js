@@ -46,7 +46,15 @@
       events.push({ ...flyerEvent, truths: ['flyer'] });
     }
   });
-  events.sort((left, right) => left.date.localeCompare(right.date) || left.title.localeCompare(right.title));
+  const compareEvents = (left, right) => {
+    const dateComparison = left.date.localeCompare(right.date);
+    if (dateComparison !== 0) return dateComparison;
+    const leftIsMultiDay = (left.endDate || left.date) > left.date;
+    const rightIsMultiDay = (right.endDate || right.date) > right.date;
+    if (leftIsMultiDay !== rightIsMultiDay) return Number(leftIsMultiDay) - Number(rightIsMultiDay);
+    return left.title.localeCompare(right.title);
+  };
+  events.sort(compareEvents);
 
   const parseDate = (dateValue) => {
     const [year, month, day] = dateValue.split('-').map(Number);
@@ -90,7 +98,7 @@
   };
   const templeUpcoming = events
     .filter((event) => ['temple', 'flyer'].includes(event.source) && !eventHasEnded(event))
-    .sort((left, right) => left.date.localeCompare(right.date) || left.title.localeCompare(right.title));
+    .sort(compareEvents);
 
   const formatClockTime = (time) => {
     if (!time) return '';
