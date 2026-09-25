@@ -93,15 +93,10 @@ Python on private networks so other devices on the local network can connect.
 ### Update event listings
 
 Daily Ārtī and recurring weekly programs are maintained separately in
-`content/program-schedule.js`. Dated festivals and temple events are maintained
-in yearly files named `content/event-listings-YYYY.csv`. Each CSV includes
-display metadata for tithi, source, icons, images, date ranges, times, detail
-pages, flyers, news, registration, contact links and external websites. Use
-`published=false` to keep a draft row out of the site.
-
-Use `source=temple` for a confirmed RHTCC activity and `source=panchang` for a
-general Hindu observance. Only temple and flyer events appear in the homepage
-promotional timeline.
+`content/program-schedule.js`. Confirmed RHTCC events are maintained in the
+current yearly file named `content/event-listings-YYYY.csv`. The CSV stores the
+dates, times, descriptions and selected flyer paths used by the homepage.
+Use `published=false` to keep a draft row out of the site.
 
 - `date` is the required start date.
 - `end_date` is optional and inclusive for multi-day programs.
@@ -122,11 +117,10 @@ After editing a yearly CSV, validate all files and regenerate the browser data:
 .\tools\sync-event-listings.ps1
 ```
 
-Commit the yearly `content/event-listings-YYYY.csv` files and
-`content/event-listings.generated.js`. The generated JavaScript combines all
-years with dated files from `assets/flyers/`, keeping homepage event listings
-available on GitHub Pages and when the site is opened directly from the file system.
-Observance dates should be reviewed before each annual update.
+Commit the current yearly CSV and `content/event-listings.generated.js`. The
+generated JavaScript combines confirmed temple events with dated files from
+`assets/flyers/`, keeping homepage event listings available on GitHub Pages and
+when the site is opened directly from the file system.
 
 ### Update the flyer gallery
 

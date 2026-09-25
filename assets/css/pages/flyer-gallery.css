@@ -4,7 +4,6 @@
 
 html {
   scroll-padding-top: calc(var(--gallery-header-height) + 74px);
-  scroll-snap-type: none;
 }
 
 body {
@@ -78,10 +77,8 @@ body {
 
 main > section.gallery-intro {
   padding: 58px 0 46px;
-  color: #fff;
-  background:
-    linear-gradient(115deg, rgba(111, 29, 36, 0.98), rgba(155, 59, 28, 0.94)),
-    url('../../images/brand/temple-hero-desktop-1920x600.webp') center / cover;
+  color: var(--ink);
+  background: var(--section-surface);
 }
 
 .intro-layout {
@@ -91,19 +88,15 @@ main > section.gallery-intro {
   gap: 40px;
 }
 
-.gallery-intro .eyebrow {
-  color: #ffd883;
-}
-
 .gallery-intro h1 {
-  color: #fff;
+  color: var(--indigo);
   font-size: clamp(2.3rem, 5vw, 4rem);
 }
 
 .gallery-intro p {
   max-width: 720px;
   margin-top: 14px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -117,18 +110,18 @@ main > section.gallery-intro {
   min-width: 104px;
   padding: 13px 16px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--muted);
   font-size: 0.72rem;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
   border-radius: 12px;
   backdrop-filter: blur(8px);
 }
 
 .gallery-summary strong {
   display: block;
-  color: #fff;
+  color: var(--indigo);
   font-family: 'Marcellus', serif;
   font-size: 1.5rem;
   line-height: 1;
