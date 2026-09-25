@@ -26,7 +26,7 @@
   --surface-featured-dark: #c84f08;
   --surface-featured-gradient:
     repeating-linear-gradient(135deg, rgba(255, 247, 220, 0.1) 0 1px, transparent 1px 12px),
-    linear-gradient(135deg, #c84f08 0%, #e56f0e 62%, #f29b24 100%);
+    linear-gradient(135deg, rgba(200, 79, 8, 0.82) 0%, rgba(229, 111, 14, 0.82) 62%, rgba(242, 155, 36, 0.82) 100%);
   --surface-announcement: var(--maroon);
 
   /* Compatibility alias for components awaiting semantic names. */
@@ -354,7 +354,7 @@ footer p { font-size: 0.88rem; }
   border: 1px solid var(--line);
 }
 .daily-panel {
-  color: var(--maroon-dark);
+  color: #000;
   background: var(--surface-featured-gradient);
   border-top: 4px solid var(--maroon);
 }
@@ -368,8 +368,8 @@ footer p { font-size: 0.88rem; }
 .panel-heading h3 { font-size: 1.45rem; }
 .panel-heading p { margin-top: 3px; color: var(--muted); font-size: 0.86rem; }
 .daily-panel .panel-heading h2,
-.daily-panel .panel-heading h3 { color: var(--maroon-dark); }
-.daily-panel .panel-heading p { color: #64271d; }
+.daily-panel .panel-heading h3 { color: #000; }
+.daily-panel .panel-heading p { color: #000; }
 .panel-icon,
 .aarti-icon {
   display: grid;
@@ -386,9 +386,9 @@ footer p { font-size: 0.88rem; }
 }
 .daily-panel .panel-icon,
 .aarti-icon {
-  color: var(--maroon-dark);
-  background: rgba(255, 255, 255, 0.26);
-  border: 1px solid rgba(84, 32, 40, 0.2);
+  color: #000;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(0, 0, 0, 0.25);
 }
 .panel-icon svg,
 .aarti-icon svg { width: 21px; height: 21px; stroke-width: 1.8; }
@@ -410,12 +410,12 @@ footer p { font-size: 0.88rem; }
   align-items: center;
   gap: 14px;
   padding: 19px 0;
-  border-bottom: 1px solid rgba(84, 32, 40, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
 }
 .aarti-icon { width: 40px; height: 40px; }
 .aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; }
-.aarti-time strong { color: var(--maroon-dark); white-space: nowrap; }
-.daily-note { margin-top: 20px; color: #64271d; font-size: 0.84rem; text-align: center; }
+.aarti-time strong { color: #000; white-space: nowrap; }
+.daily-note { margin-top: 20px; color: #000; font-size: 0.84rem; text-align: center; }
 .weekly-note { margin-top: 18px; padding-top: 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.8rem; }
 .event-experience,
 .event-track-shell {

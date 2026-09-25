@@ -92,7 +92,7 @@ Python on private networks so other devices on the local network can connect.
 
 ### Update event listings
 
-Daily Ārtī and recurring weekly programs are maintained separately in
+Daily Aarti and recurring weekly programs are maintained separately in
 `content/program-schedule.js`. Confirmed RHTCC events are maintained in the
 current yearly file named `content/event-listings-YYYY.csv`. The CSV stores the
 dates, times, descriptions and selected flyer paths used by the homepage.
