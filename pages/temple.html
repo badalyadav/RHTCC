@@ -6,7 +6,7 @@
   <meta name="description" content="Learn about Redmond Hindu Temple and Culture Center, our mission, vision, values, deities, priests and community." />
   <title>Temple | Redmond Hindu Temple</title>
   <link rel="icon" href="../assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/css/site.css?v=20260924-4" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20260924-9" />
   <link rel="stylesheet" href="../assets/css/navbar.css?v=20260924-1" />
 </head>
 <body>
@@ -108,14 +108,19 @@
     <section id="deities">
       <div class="container">
         <div class="section-head center"><h2>Our Deities</h2><p>Receive darshan of the sacred murtis worshipped at Redmond Hindu Temple.</p></div>
-        <div class="deity-grid">
+        <div class="deity-carousel">
+          <button class="deity-carousel-arrow previous" type="button" data-deity-previous aria-label="Show previous deity">&lt;</button>
+          <div class="deity-grid" data-deity-carousel>
           <figure class="card deity"><img src="../assets/images/deities/ganesha.png" alt="Sri Ganesha Ji" /><figcaption><h3>Sri Ganesha Ji</h3></figcaption></figure>
           <figure class="card deity"><img src="../assets/images/deities/shivling.png" alt="Shivalinga" /><figcaption><h3>Shivalinga</h3></figcaption></figure>
           <figure class="card deity"><img src="../assets/images/deities/ram-darbar.png" alt="Rama Darbara" /><figcaption><h3>Rama Darbara</h3></figcaption></figure>
           <figure class="card deity"><img src="../assets/images/deities/radha-krishna.png" alt="Radha Krishna" /><figcaption><h3>Radha Krishna</h3></figcaption></figure>
           <figure class="card deity"><img src="../assets/images/deities/durga-mata.png" alt="Durga Mata" /><figcaption><h3>Durga Mata</h3></figcaption></figure>
           <figure class="card deity"><img src="../assets/images/deities/hanuman.png" alt="Hanuman Ji" /><figcaption><h3>Hanuman Ji</h3></figcaption></figure>
+          </div>
+          <button class="deity-carousel-arrow next" type="button" data-deity-next aria-label="Show next deity">&gt;</button>
         </div>
+        <p class="deity-carousel-status" data-deity-status aria-live="polite"></p>
       </div>
     </section>
 
@@ -133,7 +138,22 @@
   </main>
 
   <footer><div class="container"><div class="footer-grid"><div><h3>RHTCC</h3><p>A peaceful mandira for worship, learning and community in Redmond.</p></div><div><h4>Explore</h4><a href="temple.html">Temple</a>  <a href="../index.html#events">Events</a></div><div><h4>Visit</h4><p>18210 Redmond Way, Suite 3<br />Redmond, WA 98052</p><a href="../index.html#visit">Directions &amp; Contact</a></div><div><h4>Connect</h4><a href="puja-services.html">Puja Services</a><a href="contact.html?topic=general">Send an Inquiry</a></div></div><div class="copyright">© 2026 Redmond Hindu Temple &amp; Culture Center · Registered 501(c)(3) nonprofit</div></div></footer>
+  <dialog class="deity-theater" data-deity-theater aria-label="Deity image viewer">
+    <div class="deity-theater-shell">
+      <button class="deity-theater-close" type="button" data-deity-close>Close</button>
+      <button class="deity-theater-arrow previous" type="button" data-deity-theater-previous aria-label="Show previous deity">&lt;</button>
+      <figure class="deity-theater-figure">
+        <img class="deity-theater-image" data-deity-image alt="" />
+        <figcaption class="deity-theater-caption">
+          <strong data-deity-title></strong>
+          <span data-deity-theater-status aria-live="polite"></span>
+        </figcaption>
+      </figure>
+      <button class="deity-theater-arrow next" type="button" data-deity-theater-next aria-label="Show next deity">&gt;</button>
+    </div>
+  </dialog>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/pages/temple.js?v=20260924-1"></script>
 </body>
 </html>
