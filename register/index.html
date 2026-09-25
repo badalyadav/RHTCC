@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register for RHTCC events, classes, volunteer opportunities and cultural programs." />
+  <title>Registration | Redmond Hindu Temple</title>
+  <link rel="icon" href="../assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/site.css?v=20260924-9" />
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20260924-1" />
+  <link rel="stylesheet" href="../assets/css/pages/register.css?v=20260925-1" />
+</head>
+<body class="registration-page">
+  <header class="nav registration-header">
+    <div class="nav-inner container">
+      <a class="brand" href="../index.html" aria-label="RHTCC home">
+        <img src="../assets/images/brand/logo.svg?v=20260919" alt="RHTCC logo" />
+        <span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span>
+      </a>
+      <a class="registration-home-link" href="../index.html">Return to website</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="registration-section">
+      <div class="container registration-layout">
+        <form class="form-shell registration-form" id="registration-form" aria-describedby="registration-disabled-note">
+          <div class="form-heading">
+            <span class="registration-step">RHTCC Registration</span>
+            <h1>Registration Details</h1>
+            <p>Register your interest in an event, class, volunteer opportunity or cultural program.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="registration-type">Registration type <span aria-hidden="true">*</span></label>
+              <select id="registration-type" name="registrationType" required>
+                <option value="">Choose a registration type</option>
+                <option value="event">Event</option>
+                <option value="class">Class</option>
+                <option value="volunteer">Volunteer</option>
+                <option value="cultural">Cultural Program</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="program-name" id="program-name-label">Program or event name <span aria-hidden="true">*</span></label>
+              <input id="program-name" name="programName" autocomplete="off" required />
+              <small class="field-help" id="program-name-help">Enter the name shown on the flyer or shared by the temple.</small>
+            </div>
+
+            <div class="field">
+              <label for="registrant-name">Registrant name <span aria-hidden="true">*</span></label>
+              <input id="registrant-name" name="registrantName" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="registrant-email">Email <span aria-hidden="true">*</span></label>
+              <input id="registrant-email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="registrant-phone">Phone <span aria-hidden="true">*</span></label>
+              <input id="registrant-phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="participant-count">Number of participants <span aria-hidden="true">*</span></label>
+              <input id="participant-count" name="participantCount" type="number" min="1" value="1" inputmode="numeric" required />
+            </div>
+
+            <div class="field full">
+              <label for="participant-names">Participant names</label>
+              <textarea id="participant-names" name="participantNames" rows="3" aria-describedby="participant-names-help"></textarea>
+              <small class="field-help" id="participant-names-help">Include each participant’s name and age when the program is age-specific.</small>
+            </div>
+
+            <div class="field full">
+              <label for="registration-notes">Questions, accessibility needs or additional notes</label>
+              <textarea id="registration-notes" name="notes" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="registration-consent">
+            <input id="registration-consent" name="consent" type="checkbox" />
+            <label for="registration-consent">I confirm that the information above is accurate and may be used by RHTCC to contact me about this registration.</label>
+          </div>
+
+          <div class="registration-action">
+            <button class="btn btn-primary registration-submit" type="submit" disabled>
+              <i data-lucide="send" aria-hidden="true"></i>
+              Submission Coming Soon
+            </button>
+            <p id="registration-disabled-note">The form is available for review only. No information entered on this page is sent or saved.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="registration-footer">
+    <div class="container">
+      <p>© 2026 Redmond Hindu Temple &amp; Cultural Center · Registered 501(c)(3) nonprofit</p>
+    </div>
+  </footer>
+
+  <script data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/pages/register.js?v=20260925-1"></script>
+</body>
+</html>

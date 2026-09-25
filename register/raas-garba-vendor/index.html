@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vendor stall registration for RHTCC Raas Garba and Dandia Night." />
+  <title>Raas Garba Vendor Registration | RHTCC</title>
+  <link rel="icon" href="../../assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/css/site.css?v=20260924-9" />
+  <link rel="stylesheet" href="../../assets/css/navbar.css?v=20260924-1" />
+  <link rel="stylesheet" href="../../assets/css/pages/register.css?v=20260925-17" />
+</head>
+<body class="registration-page vendor-registration-page">
+  <header class="nav registration-header">
+    <div class="nav-inner container">
+      <span class="brand" aria-label="Redmond Hindu Temple and Culture Center">
+        <img src="../../assets/images/brand/logo.svg?v=20260919" alt="RHTCC logo" />
+        <span class="nav-brand-name"><b>Redmond Hindu Temple</b><small>&amp; Culture Center</small></span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="registration-section">
+      <div class="container registration-layout">
+        <form class="form-shell registration-form" id="vendor-registration-form">
+          <div class="form-heading">
+            <h1>Raas Garba - Vendor Registration</h1>
+            <p>Join our festive Diwali Bazaar at RHTCC's Raas Garba celebration! We invite local businesses and community organizations to register for a stall, share products or services and connect with our community.</p>
+          </div>
+
+          <div class="event-details" aria-label="Event details">
+            <div>
+              <i data-lucide="calendar-days" aria-hidden="true"></i>
+              <span><strong>Date</strong><small>Saturday, October 24, 2026</small></span>
+            </div>
+            <div>
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span><strong>Venue</strong><small>Lake Washington High School &middot; 12033 NE 80th St, Kirkland, WA 98033</small></span>
+            </div>
+          </div>
+
+          <div class="form-grid registration-fields">
+            <div class="field">
+              <label for="vendor-name">Name <span aria-hidden="true">*</span></label>
+              <input id="vendor-name" name="name" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="vendor-phone">Phone <span aria-hidden="true">*</span></label>
+              <input id="vendor-phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+
+            <div class="field full">
+              <label for="vendor-email">Email <span class="optional-label">(optional)</span></label>
+              <input id="vendor-email" name="email" type="email" autocomplete="email" />
+            </div>
+
+            <div class="field full">
+              <label for="vendor-notes">What kind of stall would you like to set up? <span aria-hidden="true">*</span></label>
+              <textarea id="vendor-notes" name="stallNotes" rows="4" placeholder="Describe your products, food, services or activity." required></textarea>
+            </div>
+          </div>
+
+          <div class="payment-summary" aria-label="Payment summary">
+            <span>Amount due</span>
+            <strong>$100.00</strong>
+          </div>
+
+          <div class="registration-action">
+            <button class="btn btn-primary registration-submit" type="submit" disabled>
+              <i data-lucide="credit-card" aria-hidden="true"></i>
+              Registration Opening Soon
+            </button>
+          </div>
+          <p class="registration-help">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>Questions about vendor registration? <a href="tel:+14257663352">Call (425) 766-3352</a></span>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="registration-footer">
+    <div class="container"><p>© 2026 Redmond Hindu Temple &amp; Cultural Center · Registered 501(c)(3) nonprofit</p></div>
+  </footer>
+
+  <script data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../../assets/js/site.js"></script>
+  <script src="../../assets/js/pages/raas-garba-vendor.js?v=20260925-1"></script>
+</body>
+</html>
