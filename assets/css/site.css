@@ -497,7 +497,7 @@ footer p { font-size: 0.88rem; }
   border-bottom: 1px solid rgba(0, 0, 0, 0.28);
 }
 .aarti-icon { width: 40px; height: 40px; }
-.aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; }
+.aarti-time span:not(.aarti-icon) { font-family: 'Marcellus', serif; font-weight: 700; }
 .aarti-time strong { color: #000; white-space: nowrap; }
 .daily-note { margin-top: 20px; color: #000; font-size: 0.84rem; text-align: center; }
 .weekly-note { margin-top: 18px; padding-top: 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.8rem; }
