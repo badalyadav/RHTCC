@@ -117,6 +117,20 @@ window.templeFlyerEvents = [
     "flyerUrl": "assets/flyers/2026-10-20-vijayadashami-dussehra-saffron-sunrise-centered.png"
   },
   {
+    "id": "flyer-2026-10-24-raas-garba-dandiya-night",
+    "title": "Raas Garba Dandiya Night",
+    "date": "2026-10-24",
+    "category": "temple",
+    "typeLabel": "Temple Event",
+    "source": "flyer",
+    "featured": false,
+    "description": "See the flyer for complete program details.",
+    "venue": "",
+    "image": "assets/flyers/2026-10-24-Raas-Garba-Dandiya-Night.jpeg",
+    "imageAlt": "Raas Garba Dandiya Night event flyer",
+    "flyerUrl": "assets/flyers/2026-10-24-Raas-Garba-Dandiya-Night.jpeg"
+  },
+  {
     "id": "flyer-2026-10-29-karwa-chauth-vrat-samuhik-puja-sandalwood-balanced",
     "title": "Karwa Chauth Vrat Samuhik Puja",
     "date": "2026-10-29",
