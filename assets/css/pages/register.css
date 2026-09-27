@@ -151,10 +151,11 @@ html { scrollbar-gutter: stable; }
 }
 
 .vendor-registration-page .event-details small,
-.attendee-registration-page .event-details small { font-size: 0.78rem; }
+.attendee-registration-page .event-details small { font-size: 0.9rem; }
 .vendor-registration-page .event-details strong,
 .attendee-registration-page .event-details strong {
   color: var(--saffron);
+  font-size: 1.1rem;
   font-weight: 800;
 }
 .vendor-registration-page .event-details small,
@@ -171,6 +172,7 @@ html { scrollbar-gutter: stable; }
 }
 .vendor-registration-page .form-heading p,
 .attendee-registration-page .form-heading p { max-width: 650px; margin-right: auto; margin-left: auto; }
+.vendor-registration-page .form-heading p { font-weight: 700; }
 
 .payment-summary {
   display: flex;
@@ -331,6 +333,28 @@ html { scrollbar-gutter: stable; }
 .registration-submit:disabled { opacity: 0.58; cursor: not-allowed; }
 .registration-action p { max-width: 390px; color: var(--muted); font-size: 0.76rem; line-height: 1.45; }
 
+.vendor-contact-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.vendor-contact-status.is-success {
+  color: #176b35;
+  background: #eefaf2;
+  border-color: #8bcba2;
+}
+
+.vendor-contact-status.is-error {
+  color: #9b1c1c;
+  background: #fff1f1;
+  border-color: #e3a4a4;
+}
+
 .registration-footer {
   padding: 22px 0;
   border-top-width: 3px;
@@ -417,7 +441,7 @@ html { scrollbar-gutter: stable; }
   }
   .vendor-registration-page .event-details small,
   .attendee-registration-page .event-details small {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     line-height: 1.45;
   }
   .vendor-registration-page .registration-form .form-grid,

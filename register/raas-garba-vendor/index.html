@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vendor stall registration for RHTCC Raas Garba and Dandia Night." />
-  <title>Raas Garba Vendor Registration | RHTCC</title>
+  <meta name="description" content="Contact RHTCC about becoming a vendor at the Raas Garba and Dandiya Night Diwali Bazaar." />
+  <title>Raas Garba Vendor Contact Form | RHTCC</title>
   <link rel="icon" href="../../assets/images/brand/logo.svg?v=20260919" type="image/svg+xml" />
   <link rel="stylesheet" href="../../assets/css/site.css?v=20260924-9" />
   <link rel="stylesheet" href="../../assets/css/navbar.css?v=20260924-1" />
-  <link rel="stylesheet" href="../../assets/css/pages/register.css?v=20260925-22" />
+  <link rel="stylesheet" href="../../assets/css/pages/register.css?v=20260927-1" />
 </head>
 <body class="registration-page vendor-registration-page">
   <header class="nav registration-header">
@@ -23,10 +23,12 @@
   <main>
     <section class="registration-section">
       <div class="container registration-layout">
-        <form class="form-shell registration-form" id="vendor-registration-form">
+        <form class="form-shell registration-form" id="vendor-contact-form" action="https://formsubmit.co/aac69e60dd05164fc0269cca33226981" method="POST">
+          <input type="hidden" name="_subject" value="Raas Garba Diwali Bazaar vendor inquiry" />
+          <input type="hidden" name="_template" value="table" />
           <div class="form-heading">
-            <h1>Raas Garba - Vendor Registration</h1>
-            <p>Join our festive Diwali Bazaar at RHTCC's Raas Garba celebration! We invite local businesses and community organizations to register for a stall, share products or services and connect with our community.</p>
+            <h1>Raas Garba - Vendor Contact Form</h1>
+            <p>Interested in showcasing your products or services at our festive Diwali Bazaar? Tell us about your proposed stall and how to reach you. This form is a request for more information, not a vendor registration or reservation, and no payment is collected. The RHTCC team will review your request and contact you to discuss availability and next steps.</p>
           </div>
 
           <div class="event-details" aria-label="Event details">
@@ -62,22 +64,18 @@
             </div>
           </div>
 
-          <div class="payment-summary" aria-label="Payment summary">
-            <span>Amount due</span>
-            <strong>$100.00</strong>
-          </div>
-
           <div class="registration-action">
-            <button class="btn btn-primary registration-submit" type="submit" disabled>
-              <i data-lucide="credit-card" aria-hidden="true"></i>
-              Registration Opening Soon
+            <button class="btn btn-primary registration-submit" type="submit">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Contact RHTCC</span>
             </button>
           </div>
+          <p class="vendor-contact-status" id="vendor-contact-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
           <div class="registration-support-row">
             <p class="registration-switch">Looking for attendee registration? <a href="https://rhtcc.org/register-attendee" target="_top">Go to attendee registration</a>.</p>
             <p class="registration-help">
               <i data-lucide="phone" aria-hidden="true"></i>
-              <span>Questions about vendor registration? <a href="tel:+14257663352">Call (425) 766-3352</a></span>
+              <span>Questions about becoming a vendor? <a href="tel:+14257663352">Call (425) 766-3352</a></span>
             </p>
           </div>
         </form>
@@ -91,6 +89,6 @@
 
   <script data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="../../assets/js/site.js"></script>
-  <script src="../../assets/js/pages/raas-garba-vendor.js?v=20260925-1"></script>
+  <script src="../../assets/js/pages/raas-garba-vendor.js?v=20260927-1"></script>
 </body>
 </html>
