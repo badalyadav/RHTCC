@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Devanagari:wght@500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20260924-6" />
-  <link rel="stylesheet" href="assets/css/pages/home.css?v=20260924-9" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20260927-1" />
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=20260927-3" />
   <link rel="stylesheet" href="assets/css/navbar.css?v=20260924-1" />
 </head>
 <body id="top">
@@ -35,6 +35,37 @@
   </header>
 
   <main>
+    <!-- Remove this self-contained section when there is no featured event. -->
+    <section class="event-spotlight" data-event-spotlight aria-labelledby="spotlight-title">
+      <div class="container">
+        <article class="event-spotlight-card">
+          <div class="event-spotlight-copy">
+            <span class="event-spotlight-kicker">Redmond Hindu Temple &amp; Culture Center Presents</span>
+            <h1 id="spotlight-title">Raas Garba &amp;<br />Dandiya Night</h1>
+            <p class="event-spotlight-lede">An unforgettable evening of dance, music, festive food and Diwali Bazaar shopping with the RHTCC community.</p>
+            <dl class="event-spotlight-details">
+              <div>
+                <dt><i data-lucide="calendar-days" aria-hidden="true"></i><span class="visually-hidden">Date</span></dt>
+                <dd><strong>Saturday, October 24</strong><span>5:00 PM - 9:00 PM</span></dd>
+              </div>
+              <div>
+                <dt><i data-lucide="map-pin" aria-hidden="true"></i><span class="visually-hidden">Location</span></dt>
+                <dd><strong>Lake Washington High School</strong><span>12033 NE 80th St, Kirkland</span></dd>
+              </div>
+            </dl>
+            <div class="event-spotlight-actions">
+              <a class="btn event-spotlight-register" href="https://rhtcc.org/register-attendee" target="_blank" rel="noopener">Register to Attend <span aria-hidden="true">→</span></a>
+              <a class="event-spotlight-flyer-link" data-spotlight-flyer href="assets/flyers/2026-10-24-Raas-Garba-Dandiya-Night.jpeg" aria-haspopup="dialog">Open main flyer</a>
+            </div>
+          </div>
+          <a class="event-spotlight-art" data-spotlight-flyer href="assets/flyers/2026-10-24-Raas-Garba-Dandiya-Night.jpeg" aria-label="Open the Raas Garba and Dandiya Night flyer" aria-haspopup="dialog">
+            <img src="assets/flyers/2026-10-24-Raas-Garba-Dandiya-Night.jpeg" alt="Raas Garba and Dandiya Night celebration with dancers, music and Diwali Bazaar" />
+            <span class="event-spotlight-art-label">Dance <b>·</b> Celebrate <b>·</b> Belong</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ EVENTS / HIGHLIGHTS ============ -->
     <section class="events event-discovery" id="events">
       <div class="container">
@@ -263,8 +294,8 @@
 
   <script async data-lucide-script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="content/program-schedule.js?v=20260918-6"></script>
+  <script src="content/program-schedule.js?v=20260927-2"></script>
   <script src="content/event-listings.generated.js?v=20260920-1"></script>
-  <script src="assets/js/pages/event-programs.js?v=20260920-3"></script>
+  <script src="assets/js/pages/event-programs.js?v=20260927-7"></script>
 </body>
 </html>

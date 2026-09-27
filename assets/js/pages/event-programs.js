@@ -9,6 +9,7 @@
 
   const siteRootUrl = new URL('../../../', document.currentScript.src);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const carouselInterval = 2000;
   const now = new Date();
 
   const createElement = (tagName, className, text) => {
@@ -177,6 +178,7 @@
     theaterImage.alt = event.imageAlt || `${event.title} flyer`;
     theaterTitle.textContent = event.title;
     theaterStatus.textContent = `${theaterIndex + 1} of ${theaterEvents.length}`;
+    theaterCaption.hidden = event.hideTheaterCaption === true;
     const hasMultipleFlyers = theaterEvents.length > 1;
     theaterPrevious.hidden = !hasMultipleFlyers;
     theaterNext.hidden = !hasMultipleFlyers;
@@ -231,6 +233,24 @@
     pointerStartX = null;
   });
 
+  const spotlight = document.querySelector('[data-event-spotlight]');
+  if (spotlight) {
+    const spotlightImage = spotlight.querySelector('.event-spotlight-art img');
+    const spotlightEvent = {
+      title: spotlight.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim() || 'Featured event',
+      image: spotlightImage?.getAttribute('src'),
+      imageAlt: spotlightImage?.alt,
+      hideTheaterCaption: true,
+    };
+
+    spotlight.querySelectorAll('[data-spotlight-flyer]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        openTheater([spotlightEvent], 0, trigger);
+      });
+    });
+  }
+
   const renderEventCard = (event, index) => {
     const destination = event.flyerUrl || event.detailUrl || event.registrationUrl;
     const imageSource = event.image || event.flyerUrl;
@@ -275,29 +295,40 @@
     return card;
   };
 
+  const getCarouselPositions = (track, cards) => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    return cards.reduce((positions, card, index) => {
+      const left = Math.min(maxScroll, Math.max(0, card.offsetLeft - cards[0].offsetLeft));
+      const previous = positions[positions.length - 1];
+      if (!previous || Math.abs(previous.left - left) > 1) positions.push({ index, left });
+      return positions;
+    }, []);
+  };
+
   const setActiveEvent = (experience, index, { scrollCard = false } = {}) => {
     const cards = [...experience.querySelectorAll('.event-slide')];
-    if (!cards[index]) return;
+    if (!cards.length) return;
+    const track = cards[0].parentElement;
+    const positions = getCarouselPositions(track, cards);
+    const position = positions.find((item) => item.index === index) || positions[positions.length - 1];
+    const activeIndex = position.index;
 
-    cards.forEach((card, cardIndex) => card.classList.toggle('is-active', cardIndex === index));
+    cards.forEach((card, cardIndex) => card.classList.toggle('is-active', cardIndex === activeIndex));
 
     const status = experience.querySelector('[data-event-status]');
-    if (status) status.textContent = `${index + 1} of ${cards.length}: ${cards[index].dataset.eventTitle}`;
-    const track = cards[0].parentElement;
-    const hasOverflow = track.scrollWidth > track.clientWidth + 1;
+    if (status) status.textContent = `${activeIndex + 1} of ${cards.length}: ${cards[activeIndex].dataset.eventTitle}`;
+    const hasOverflow = positions.length > 1;
     const previous = experience.querySelector('[data-event-previous]');
     const next = experience.querySelector('[data-event-next]');
     previous?.toggleAttribute('hidden', !hasOverflow);
     next?.toggleAttribute('hidden', !hasOverflow);
-    previous?.toggleAttribute('disabled', index === 0);
-    next?.toggleAttribute('disabled', index === cards.length - 1);
-    experience.dataset.activeEvent = String(index);
+    previous?.toggleAttribute('disabled', activeIndex === positions[0].index);
+    next?.toggleAttribute('disabled', activeIndex === positions[positions.length - 1].index);
+    experience.dataset.activeEvent = String(activeIndex);
 
     if (scrollCard) {
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetScroll = cards.length === 1 ? 0 : (index / (cards.length - 1)) * maxScroll;
       track.scrollTo({
-        left: targetScroll,
+        left: position.left,
         behavior: reducedMotion.matches ? 'auto' : 'smooth',
       });
     }
@@ -342,10 +373,12 @@
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
         const cards = [...track.querySelectorAll('.event-slide')];
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        const activeIndex = maxScroll === 0
-          ? 0
-          : Math.round((track.scrollLeft / maxScroll) * (cards.length - 1));
+        const positions = getCarouselPositions(track, cards);
+        const activeIndex = positions.reduce((nearest, position) => (
+          Math.abs(position.left - track.scrollLeft) < Math.abs(nearest.left - track.scrollLeft)
+            ? position
+            : nearest
+        )).index;
         if (activeIndex !== Number(experience.dataset.activeEvent)) {
           setActiveEvent(experience, activeIndex);
         }
@@ -353,8 +386,14 @@
     }, { passive: true });
 
     const move = (direction) => {
+      const cards = [...track.querySelectorAll('.event-slide')];
+      const positions = getCarouselPositions(track, cards);
       const current = Number(experience.dataset.activeEvent || 0);
-      setActiveEvent(experience, Math.max(0, Math.min(visibleEvents.length - 1, current + direction)), { scrollCard: true });
+      const currentPosition = positions.reduce((found, position, index) => (
+        position.index <= current ? index : found
+      ), 0);
+      const nextPosition = Math.max(0, Math.min(positions.length - 1, currentPosition + direction));
+      setActiveEvent(experience, positions[nextPosition].index, { scrollCard: true });
     };
     experience.querySelector('[data-event-previous]')?.addEventListener('click', () => move(-1));
     experience.querySelector('[data-event-next]')?.addEventListener('click', () => move(1));
@@ -365,6 +404,55 @@
     });
 
     setActiveEvent(experience, 0);
+
+    let autoplayTimer;
+    let interactionPaused = false;
+    const stopAutoplay = () => {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = undefined;
+    };
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      const hasOverflow = track.scrollWidth > track.clientWidth + 1;
+      if (reducedMotion.matches || interactionPaused || document.hidden || theater.open || !hasOverflow) return;
+
+      autoplayTimer = window.setTimeout(() => {
+        if (reducedMotion.matches || interactionPaused || document.hidden || theater.open) {
+          scheduleAutoplay();
+          return;
+        }
+        const cards = [...track.querySelectorAll('.event-slide')];
+        const positions = getCarouselPositions(track, cards);
+        const current = Number(experience.dataset.activeEvent || 0);
+        const currentPosition = positions.reduce((found, position, index) => (
+          position.index <= current ? index : found
+        ), 0);
+        const nextPosition = currentPosition === positions.length - 1 ? 0 : currentPosition + 1;
+        setActiveEvent(experience, positions[nextPosition].index, { scrollCard: true });
+        scheduleAutoplay();
+      }, carouselInterval);
+    };
+    const pauseAutoplay = () => {
+      interactionPaused = true;
+      stopAutoplay();
+    };
+    const resumeAutoplay = () => {
+      interactionPaused = false;
+      scheduleAutoplay();
+    };
+
+    experience.addEventListener('pointerenter', pauseAutoplay);
+    experience.addEventListener('pointerleave', resumeAutoplay);
+    experience.addEventListener('focusin', pauseAutoplay);
+    experience.addEventListener('focusout', () => {
+      window.requestAnimationFrame(() => {
+        if (!experience.contains(document.activeElement)) resumeAutoplay();
+      });
+    });
+    document.addEventListener('visibilitychange', scheduleAutoplay);
+    theater.addEventListener('close', resumeAutoplay);
+    reducedMotion.addEventListener('change', scheduleAutoplay);
+    scheduleAutoplay();
   };
 
   document.querySelectorAll('[data-event-experience]').forEach(initializeEventExperience);

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Morning Arti</title>
+  <desc id="desc">A glowing diya beneath the morning sun</desc>
+  <defs>
+    <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFDC69"/><stop offset=".52" stop-color="#F7A32E"/><stop offset="1" stop-color="#E8751D"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2=".45" y2="0"><stop stop-color="#EF8120"/><stop offset=".55" stop-color="#FFC648"/><stop offset="1" stop-color="#FFF2A6"/></linearGradient>
+  </defs>
+  <g fill="#F5AD29" opacity=".95">
+    <circle cx="70" cy="61" r="22" fill="#FFE06C"/>
+    <path d="M70 23v-9M70 108v-9M32 61h-9M117 61h-9M43 34l-7-7M104 95l-7-7M43 88l-7 7M104 27l-7 7" fill="none" stroke="#F5AD29" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M128 81c2 18-15 30-15 46 0 13 7 21 15 23 11-3 19-13 19-25 0-16-13-28-19-44Z" fill="url(#flame)"/>
+  <path d="M129 111c-1 10-8 16-8 24 0 6 3 11 8 13 6-3 9-8 9-14 0-8-6-14-9-23Z" fill="#FFF5BE"/>
+  <ellipse cx="128" cy="159" rx="67" ry="15" fill="#B9561E"/>
+  <ellipse cx="128" cy="156" rx="57" ry="8" fill="#803A22"/>
+  <path d="M57 160c3 28 29 49 71 49s68-21 71-49c-20 12-44 17-71 17s-51-5-71-17Z" fill="url(#bowl)"/>
+  <path d="M74 175c14 12 32 18 54 18s40-6 54-18" fill="none" stroke="#FFE1A0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <path d="M105 206h46l9 13H96l9-13Z" fill="#C56B26"/>
+  <path d="M87 221h82" fill="none" stroke="#AC5523" stroke-width="7" stroke-linecap="round"/>
+</svg>
